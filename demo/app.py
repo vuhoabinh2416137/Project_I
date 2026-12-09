@@ -96,6 +96,11 @@ class OULAD5FoldCVEngine:
 
     NOMINAL_COLS: List[str] = ["gender", "disability", "region", "code_module"]
     ORDINAL_COLS: List[str] = ["highest_education", "imd_band", "age_band"]
+    ORDINAL_DEFAULTS: Dict[str, float] = {
+        "highest_education": 2.0,  # A Level or Equivalent (mode OULAD)
+        "imd_band": 4.0,           # Unknown / 40-50%
+        "age_band": 0.0,           # 0-35 (mode OULAD)
+    }
     FLAG_COLS: List[str] = ["imd_was_missing", "has_no_submissions", "has_no_clicks"]
 
     @classmethod
@@ -164,7 +169,8 @@ class OULAD5FoldCVEngine:
                 d[c] = d[c].fillna(0.0)
 
         for col, mapping in cls.ORDINAL_MAPPINGS.items():
-            d[col] = d[col].map(mapping).fillna(mapping.get("Unknown", 2)).astype(float)
+            default_val = cls.ORDINAL_DEFAULTS.get(col, 0.0)
+            d[col] = d[col].map(mapping).fillna(default_val).astype(float)
 
         for col, (low, high) in state["bounds"].items():
             if col in d.columns:
@@ -370,7 +376,9 @@ def get_milestone_artifacts(bundle_4m: Dict[str, Any], pct: int) -> Dict[str, An
     milestones_dict = bundle_4m["milestones"]
     if key in milestones_dict:
         return milestones_dict[key]
-    return milestones_dict["25%"]
+    raise KeyError(
+        f"Gói mô hình không chứa mốc '{key}' (chỉ có các mốc: {list(milestones_dict.keys())})."
+    )
 
 
 def transform_with_state(df_in: pd.DataFrame, state: Dict[str, Any]) -> pd.DataFrame:
@@ -465,23 +473,24 @@ def _score_full_snapshot_base(pct: int) -> Tuple[pd.DataFrame, pd.DataFrame, np.
     df_full["risk_score"] = oof_probs
     df_full["oof_fold_idx"] = oof_folds
     df_full["oof_fold_tau"] = oof_taus
+    df_full["is_active_at_cutoff"] = (
+        df_full["date_unregistration"].isna() | (df_full["date_unregistration"] > df_full["cutoff_day"])
+    ).astype(bool)
     return df_full, X_oof, oof_folds
 
 
-@st.cache_data(show_spinner="Đang lọc lát cắt dữ liệu 5-Fold OOF...")
 def load_and_score_snapshot(pct: int, cohort_type: str) -> Tuple[pd.DataFrame, pd.DataFrame, np.ndarray]:
     """
-    Trả về tập dữ liệu, ma trận 114 đặc trưng và dự báo 100% Out-of-Fold (0% Leakage)
+    Trả về tập dữ liệu, ma trận 114 đặc trưng và dự báo 5-Fold OOF
     cho CẢ dynamic_active lẫn full cohort từ cùng bộ đệm Full Cohort của từng mốc.
     """
     df_full, X_full, folds_full = _score_full_snapshot_base(pct)
 
     if cohort_type == "full":
-        return df_full.copy(), X_full.copy(), folds_full.copy()
+        return df_full, X_full, folds_full
 
     if cohort_type == "dynamic_active":
-        mask_act = df_full["date_unregistration"].isna() | (df_full["date_unregistration"] > df_full["cutoff_day"])
-        mask_arr = mask_act.to_numpy()
+        mask_arr = df_full["is_active_at_cutoff"].to_numpy()
         df_cohort = df_full.loc[mask_arr].copy().reset_index(drop=True)
         X_oof = X_full.loc[mask_arr].copy().reset_index(drop=True)
         oof_folds = folds_full[mask_arr].copy()
@@ -521,7 +530,7 @@ def classify_risk_tier(prob: float, tau: float) -> str:
         return "Nguy cơ Cao"
     if prob >= low_cut:
         return "Theo dõi"
-    return "An toàn"
+    return "Rủi ro thấp"
 
 
 def get_risk_badge_html(tier: str) -> str:
@@ -529,7 +538,7 @@ def get_risk_badge_html(tier: str) -> str:
         "Nguy cơ Rất cao": "risk-badge-very-high",
         "Nguy cơ Cao": "risk-badge-high",
         "Theo dõi": "risk-badge-watch",
-        "An toàn": "risk-badge-safe",
+        "Rủi ro thấp": "risk-badge-safe",
     }
     cls = css_map.get(tier, "risk-badge-watch")
     return f'<span class="{cls}">{tier}</span>'
@@ -547,63 +556,200 @@ def compute_exact_treeshap_row(
     return base_val, shap_vals
 
 
+SEDL_EXACT_FEATURE_MAP: Dict[str, str] = {
+    # Social
+    "clicks_forumng": "Social",
+    "clicks_oucollaborate": "Social",
+    "clicks_ouelluminate": "Social",
+    "clicks_ouwiki": "Social",
+    "clicks_sharedsubpage": "Social",
+    "forumng": "Social",
+    "oucollaborate": "Social",
+    "ouelluminate": "Social",
+    "ouwiki": "Social",
+    "sharedsubpage": "Social",
+    "social_clicks": "Social",
+    "social_ratio": "Social",
+    "forumng_ratio": "Social",
+    # Cognitive
+    "avg_score": "Cognitive",
+    "weighted_avg_score": "Cognitive",
+    "earned_weight_score": "Cognitive",
+    "min_score": "Cognitive",
+    "max_score": "Cognitive",
+    "score_std": "Cognitive",
+    "first_score": "Cognitive",
+    "tma1_score": "Cognitive",
+    "last_minus_first_score": "Cognitive",
+    "score_trend_slope": "Cognitive",
+    "clicks_oucontent": "Cognitive",
+    "clicks_quiz": "Cognitive",
+    "clicks_resource": "Cognitive",
+    "clicks_glossary": "Cognitive",
+    "clicks_dataplus": "Cognitive",
+    "clicks_dualpane": "Cognitive",
+    "clicks_externalquiz": "Cognitive",
+    "clicks_htmlactivity": "Cognitive",
+    "clicks_page": "Cognitive",
+    "clicks_repeatactivity": "Cognitive",
+    "clicks_url": "Cognitive",
+    "oucontent": "Cognitive",
+    "quiz": "Cognitive",
+    "resource": "Cognitive",
+    "glossary": "Cognitive",
+    "dataplus": "Cognitive",
+    "dualpane": "Cognitive",
+    "externalquiz": "Cognitive",
+    "htmlactivity": "Cognitive",
+    "page": "Cognitive",
+    "repeatactivity": "Cognitive",
+    "url": "Cognitive",
+    "oucontent_ratio": "Cognitive",
+    "quiz_ratio": "Cognitive",
+    "resource_ratio": "Cognitive",
+    "glossary_ratio": "Cognitive",
+    "cognitive_clicks": "Cognitive",
+    "cognitive_ratio": "Cognitive",
+    "activity_diversity": "Cognitive",
+    "activity_entropy": "Cognitive",
+    # Demographic & Context
+    "gender": "Demographic & Context",
+    "disability": "Demographic & Context",
+    "region": "Demographic & Context",
+    "code_module": "Demographic & Context",
+    "imd_band": "Demographic & Context",
+    "imd_was_missing": "Demographic & Context",
+    "age_band": "Demographic & Context",
+    "highest_education": "Demographic & Context",
+    "studied_credits": "Demographic & Context",
+    "credit_overload": "Demographic & Context",
+    "num_of_prev_attempts": "Demographic & Context",
+    "is_repeat_student": "Demographic & Context",
+    "module_presentation_length": "Demographic & Context",
+    "due_course_assessments": "Demographic & Context",
+    "total_course_assessments": "Demographic & Context",
+    # Behavioural (gồm Navigation, Persistence, Task & SRL proxy trong 4D SEDL)
+    "total_clicks": "Behavioural",
+    "active_days": "Behavioural",
+    "clicks_per_day": "Behavioural",
+    "clicks_per_active_day": "Behavioural",
+    "click_std": "Behavioural",
+    "click_cv": "Behavioural",
+    "active_days_in_course": "Behavioural",
+    "active_days_ratio": "Behavioural",
+    "pre_course_clicks": "Behavioural",
+    "has_pre_course_clicks": "Behavioural",
+    "active_span_days": "Behavioural",
+    "clicks_homepage": "Behavioural",
+    "clicks_subpage": "Behavioural",
+    "clicks_folder": "Behavioural",
+    "clicks_questionnaire": "Behavioural",
+    "homepage": "Behavioural",
+    "subpage": "Behavioural",
+    "folder": "Behavioural",
+    "questionnaire": "Behavioural",
+    "num_submissions": "Behavioural",
+    "num_submissions_raw": "Behavioural",
+    "submission_rate": "Behavioural",
+    "course_progress_submission_rate": "Behavioural",
+    "avg_days_before_deadline": "Behavioural",
+    "late_submissions": "Behavioural",
+    "late_submission_rate": "Behavioural",
+    "tma1_days_early": "Behavioural",
+    "submitted_tma1": "Behavioural",
+    "days_before_start": "Behavioural",
+    "is_late_registration": "Behavioural",
+    "clicks_week_1_to_4": "Behavioural",
+    "clicks_last_2_weeks": "Behavioural",
+    "clicks_trend": "Behavioural",
+    "engagement_decay": "Behavioural",
+    "days_since_last_activity": "Behavioural",
+    "inactivity_ratio": "Behavioural",
+    "max_inactivity_streak": "Behavioural",
+    "consistency_score": "Behavioural",
+    "active_weeks": "Behavioural",
+    "login_regularity": "Behavioural",
+    "weekend_clicks": "Behavioural",
+    "weekend_ratio": "Behavioural",
+    "burst_count": "Behavioural",
+    "burst_ratio": "Behavioural",
+    "has_no_submissions": "Behavioural",
+    "has_no_clicks": "Behavioural",
+}
+
+
 def map_feature_to_sedl_4dim(feat: str) -> str:
-    """Ánh xạ 114 đặc trưng về 4 nhóm Adapted 3D-SEDL + Context: Behavioural, Cognitive, Social, Demographic & Context."""
-    if any(
-        k in feat
-        for k in [
-            "forumng",
-            "oucollaborate",
-            "ouelluminate",
-            "ouwiki",
-            "sharedsubpage",
-            "social",
-        ]
-    ):
-        return "Social"
-    if any(
-        k in feat
-        for k in [
-            "score",
-            "quiz",
-            "oucontent",
-            "resource",
-            "glossary",
-            "dataplus",
-            "dualpane",
-            "externalquiz",
-            "htmlactivity",
-            "page",
-            "repeatactivity",
-            "cognitive",
-            "activity_diversity",
-            "activity_entropy",
-        ]
-    ):
-        return "Cognitive"
-    if any(
-        k in feat
-        for k in [
-            "gender_",
-            "disability_",
-            "region_",
-            "code_module_",
-            "imd_",
-            "age_band",
-            "highest_education",
-            "studied_credits",
-            "credit_overload",
-            "num_of_prev_attempts",
-            "is_repeat_student",
-            "module_presentation_length",
-            "due_course_assessments",
-            "total_course_assessments",
-            "days_before_start",
-            "is_late_registration",
-        ]
-    ):
+    """Ánh xạ tường minh 114 đặc trưng về 4 nhóm Adapted 3D-SEDL + Context (đồng bộ catalog & Week 8 XAI)."""
+    if feat in SEDL_EXACT_FEATURE_MAP:
+        return SEDL_EXACT_FEATURE_MAP[feat]
+    if feat.startswith(("gender_", "disability_", "region_", "code_module_")):
         return "Demographic & Context"
     return "Behavioural"
+
+
+def format_feature_label_vi(feat: str) -> str:
+    """Trả về nhãn tiếng Việt cho cả biến gốc lẫn biến dummy OHE (region_*, code_module_*, ...)."""
+    if feat in FEATURE_LABELS_VI:
+        return FEATURE_LABELS_VI[feat]
+    for prefix, label_root in (
+        ("region_", "Khu vực địa lý"),
+        ("code_module_", "Mã học phần"),
+        ("gender_", "Giới tính"),
+        ("disability_", "Tình trạng khuyết tật"),
+    ):
+        if feat.startswith(prefix):
+            cat_val = feat[len(prefix):]
+            return f"{label_root}: {cat_val}"
+    return feat
+
+
+def group_ohe_shap_df(shap_df_raw: pd.DataFrame) -> pd.DataFrame:
+    """
+    Gộp đóng góp Exact TreeSHAP các cột dummy OHE về biến gốc (region, code_module, gender, disability)
+    bảo toàn tính cộng tính log-odds 100% để nhất quán với Parent-Grouped OHE ở Tab 1.
+    """
+    ohe_prefixes = ("region_", "code_module_", "gender_", "disability_")
+    grouped_rows: Dict[str, Dict[str, Any]] = {}
+
+    for _, r in shap_df_raw.iterrows():
+        feat = str(r["feature"])
+        parent = feat
+        active_cat = ""
+        for pfx in ohe_prefixes:
+            if feat.startswith(pfx):
+                parent = pfx.rstrip("_")
+                if float(r.get("scaled_value", 0.0)) > 0.5:
+                    active_cat = feat[len(pfx):]
+                break
+
+        if parent not in grouped_rows:
+            grouped_rows[parent] = {
+                "feature": parent,
+                "shap_val": float(r["shap_val"]),
+                "label_vi": FEATURE_LABELS_VI.get(parent, parent),
+                "sedl_dimension": map_feature_to_sedl_4dim(parent),
+                "active_cat": active_cat,
+            }
+        else:
+            grouped_rows[parent]["shap_val"] += float(r["shap_val"])
+            if active_cat and not grouped_rows[parent]["active_cat"]:
+                grouped_rows[parent]["active_cat"] = active_cat
+
+    out_records = []
+    for item in grouped_rows.values():
+        sv = float(item["shap_val"])
+        disp_feat = f"{item['feature']}={item['active_cat']}" if item["active_cat"] else item["feature"]
+        out_records.append(
+            {
+                "feature": item["feature"],
+                "display_feature": disp_feat,
+                "shap_val": sv,
+                "abs_shap": abs(sv),
+                "label_vi": item["label_vi"],
+                "sedl_dimension": item["sedl_dimension"],
+            }
+        )
+    return pd.DataFrame(out_records).sort_values("abs_shap", ascending=False).reset_index(drop=True)
 
 
 def compute_sedl_radar_profile(
@@ -698,80 +844,142 @@ def compute_sedl_radar_profile(
     return dims, stu_vals, safe_vals
 
 
+MILESTONE_REC_THRESHOLDS: Dict[int, Dict[str, float]] = {
+    25: {"days_inactive": 7.0, "sub_rate": 0.85, "w_score": 55.0, "forum_clicks": 15.0, "consistency": 0.50},
+    50: {"days_inactive": 14.0, "sub_rate": 0.75, "w_score": 55.0, "forum_clicks": 25.0, "consistency": 0.45},
+    75: {"days_inactive": 21.0, "sub_rate": 0.70, "w_score": 55.0, "forum_clicks": 30.0, "consistency": 0.45},
+    100: {"days_inactive": 28.0, "sub_rate": 0.65, "w_score": 55.0, "forum_clicks": 30.0, "consistency": 0.40},
+}
+
+
 def generate_pedagogical_recommendations(
-    row: pd.Series, top_drivers: pd.DataFrame, risk_score: float, tau: float
+    row: pd.Series,
+    top_drivers: pd.DataFrame,
+    risk_score: float,
+    tau: float,
+    pct: int = 25,
 ) -> List[Tuple[str, str]]:
-    """Sinh khuyến nghị can thiệp sư phạm tự động dựa trên tác nhân SHAP & chỉ số SEDL."""
-    recs: List[Tuple[str, str]] = []
-    pos_feats = (
-        set(top_drivers[top_drivers["shap_val"] > 0]["feature"].tolist())
-        if not top_drivers.empty
-        else set()
-    )
+    """
+    Sinh khuyến nghị can thiệp sư phạm tự động dựa trên tác nhân SHAP dương mạnh nhất
+    và ngưỡng thích ứng theo từng mốc thời lượng khóa học (25%–100%).
+    """
+    th = MILESTONE_REC_THRESHOLDS.get(int(pct), MILESTONE_REC_THRESHOLDS[25])
+    pos_shap_map: Dict[str, float] = {}
+    if not top_drivers.empty:
+        for _, dr in top_drivers.iterrows():
+            sv = float(dr["shap_val"])
+            if sv > 0:
+                fname = str(dr["feature"])
+                pos_shap_map[fname] = max(pos_shap_map.get(fname, 0.0), sv)
 
-    days_inactive = float(row.get("days_since_last_activity", 0.0))
-    sub_rate = float(row.get("submission_rate", 0.0))
-    w_score = float(row.get("weighted_avg_score", 0.0)) if pd.notna(row.get("weighted_avg_score")) else 0.0
-    forum_clicks = float(row.get("clicks_forumng", 0.0))
-    overload = int(row.get("credit_overload", 0)) if pd.notna(row.get("credit_overload", 0)) else 0
-    consistency = float(row.get("consistency_score", 0.0))
+    def _group_shap_score(feat_keys: Tuple[str, ...]) -> float:
+        return max((pos_shap_map.get(k, 0.0) for k in feat_keys), default=0.0)
 
-    if days_inactive >= 14 or "days_since_last_activity" in pos_feats or "max_inactivity_streak" in pos_feats:
-        recs.append(
+    days_inactive = float(row.get("days_since_last_activity", 0.0)) if pd.notna(row.get("days_since_last_activity")) else 0.0
+    sub_rate = float(row.get("submission_rate", 0.0)) if pd.notna(row.get("submission_rate")) else 0.0
+    w_score_raw = row.get("weighted_avg_score", np.nan)
+    has_w_score = pd.notna(w_score_raw)
+    w_score = float(w_score_raw) if has_w_score else np.nan
+    forum_clicks = float(row.get("clicks_forumng", 0.0)) if pd.notna(row.get("clicks_forumng")) else 0.0
+    overload = int(float(row["credit_overload"])) if pd.notna(row.get("credit_overload")) else 0
+    consistency = float(row.get("consistency_score", 0.0)) if pd.notna(row.get("consistency_score")) else 0.0
+
+    scored_recs: List[Tuple[float, int, str, str]] = []
+
+    beh_shap = _group_shap_score(("days_since_last_activity", "max_inactivity_streak", "inactivity_ratio", "total_clicks"))
+    if days_inactive >= th["days_inactive"] or beh_shap > 0:
+        scored_recs.append(
             (
+                beh_shap,
+                1,
                 "Can thiệp Hành vi — Tái gắn kết khẩn cấp",
-                f"Sinh viên đã ngưng hoạt động {days_inactive:.0f} ngày gần nhất. Cố vấn học tập nên gửi thông báo nhắc nhở cá nhân hóa qua email/LMS trong 48 giờ và kiểm tra rào cản kỹ thuật/cá nhân.",
+                f"Sinh viên đã ngưng hoạt động {days_inactive:.0f} ngày gần nhất (ngưỡng mốc {pct}%: ≥ {th['days_inactive']:.0f} ngày). Cố vấn học tập nên gửi nhắc nhở cá nhân hóa trong 48 giờ và kiểm tra rào cản tiếp cận.",
             )
         )
-    if sub_rate < 0.75 or "submission_rate" in pos_feats or "has_no_submissions" in pos_feats:
-        recs.append(
+
+    task_shap = _group_shap_score(("submission_rate", "course_progress_submission_rate", "has_no_submissions", "late_submission_rate"))
+    if sub_rate < th["sub_rate"] or task_shap > 0:
+        scored_recs.append(
             (
+                task_shap,
+                2,
                 "Hỗ trợ Nhiệm vụ Học tập (Task Completion)",
-                f"Tỷ lệ nộp bài tập mới đạt {sub_rate:.0%}. Đề xuất rà soát các bài TMA/CMA quá hạn, cung cấp hướng dẫn từng bước và nhắc lịch deadline kế tiếp.",
+                f"Tỷ lệ nộp bài tập đạt {sub_rate:.0%} (mục tiêu mốc {pct}%: ≥ {th['sub_rate']:.0%}). Đề xuất rà soát các bài TMA/CMA đến hạn, cung cấp hướng dẫn từng bước và nhắc lịch deadline kế tiếp.",
             )
         )
-    if w_score < 55.0 or "weighted_avg_score" in pos_feats or "avg_score" in pos_feats:
-        recs.append(
+
+    cog_shap = _group_shap_score(("weighted_avg_score", "avg_score", "earned_weight_score", "min_score", "tma1_score"))
+    if not has_w_score:
+        if cog_shap > 0 or sub_rate == 0 or risk_score >= tau:
+            scored_recs.append(
+                (
+                    cog_shap,
+                    3,
+                    "Theo dõi Điểm số Ban đầu (Chưa có điểm)",
+                    "Sinh viên chưa có điểm bài nộp có trọng số nào được ghi nhận đến mốc hiện tại. Cần kiểm tra tình trạng nộp bài TMA đầu tiên hoặc hỗ trợ làm bài kiểm tra luyện tập.",
+                )
+            )
+    elif w_score < th["w_score"] or cog_shap > 0:
+        scored_recs.append(
             (
+                cog_shap,
+                3,
                 "Phụ đạo Nhận thức (Cognitive Support)",
-                f"Điểm trung bình trọng số hiện tại ({w_score:.1f}/100) ở mức thấp. Khuyến nghị sinh viên ôn lại học liệu lõi `oucontent` và làm lại `quiz` luyện tập cùng trợ giảng.",
+                f"Điểm trung bình trọng số hiện tại ({w_score:.1f}/100) ở mức cần cải thiện. Khuyến nghị ôn lại học liệu lõi `oucontent` và làm lại `quiz` luyện tập cùng trợ giảng.",
             )
         )
-    if forum_clicks < 10 or "clicks_forumng" in pos_feats or "social_clicks" in pos_feats:
-        recs.append(
+
+    soc_shap = _group_shap_score(("clicks_forumng", "social_clicks", "forumng_ratio", "social_ratio"))
+    if forum_clicks < th["forum_clicks"] or soc_shap > 0:
+        scored_recs.append(
             (
+                soc_shap,
+                4,
                 "Kết nối Xã hội (Social Engagement)",
-                f"Mức độ tương tác diễn đàn còn hạn chế ({forum_clicks:.0f} lượt). Mời sinh viên tham gia nhóm thảo luận nhỏ hoặc phiên giải đáp trực tuyến để giảm cô lập.",
+                f"Tương tác diễn đàn đạt {forum_clicks:.0f} lượt (mốc {pct}% tham chiếu: {th['forum_clicks']:.0f}). Mời sinh viên tham gia nhóm thảo luận nhỏ hoặc phiên giải đáp trực tuyến để giảm cô lập.",
             )
         )
-    if consistency < 0.45 or "consistency_score" in pos_feats or "engagement_decay" in pos_feats:
-        recs.append(
+
+    srl_shap = _group_shap_score(("consistency_score", "engagement_decay", "login_regularity", "active_weeks"))
+    if consistency < th["consistency"] or srl_shap > 0:
+        scored_recs.append(
             (
+                srl_shap,
+                5,
                 "Huấn luyện Tự điều chỉnh (SRL)",
-                f"Nhịp độ học tập thiếu ổn định (Consistency = {consistency:.2f}). Đề xuất chia nhỏ mục tiêu học 3–4 buổi/tuần thay vì học dồn sát hạn.",
+                f"Nhịp độ học tập thiếu ổn định (Consistency = {consistency:.2f}, ngưỡng mốc {pct}%: {th['consistency']:.2f}). Đề xuất chia nhỏ mục tiêu học 3–4 buổi/tuần thay vì học dồn sát hạn.",
             )
         )
-    if overload == 1:
-        recs.append(
+
+    ctx_shap = _group_shap_score(("credit_overload", "studied_credits"))
+    if overload == 1 or ctx_shap > 0:
+        credits_val = int(float(row["studied_credits"])) if pd.notna(row.get("studied_credits")) else 0
+        scored_recs.append(
             (
+                ctx_shap,
+                6,
                 "Tư vấn Khối lượng Tín chỉ",
-                f"Sinh viên đang đăng ký {int(row.get('studied_credits', 0))} tín chỉ (> ngưỡng 60 tín chỉ). Xem xét điều chỉnh lộ trình học kỳ nếu quá tải.",
+                f"Sinh viên đang đăng ký {credits_val} tín chỉ. Xem xét điều chỉnh lộ trình học kỳ nếu có dấu hiệu quá tải (> 60 tín chỉ).",
             )
         )
+
+    # Sắp xếp ưu tiên theo đóng góp SHAP dương lớn nhất (nếu bằng 0 thì giữ thứ tự nghiệp vụ)
+    scored_recs.sort(key=lambda item: (-item[0], item[1]))
+    recs: List[Tuple[str, str]] = [(title, body) for _, _, title, body in scored_recs]
 
     if not recs:
         if risk_score >= tau:
             recs.append(
                 (
                     "Theo dõi Chủ động",
-                    "Xác suất rủi ro vượt ngưỡng cảnh báo nhẹ; tiếp tục theo dõi định kỳ hàng tuần và duy trì phản hồi tích cực cho bài nộp kế tiếp.",
+                    "Xác suất rủi ro vượt ngưỡng cảnh báo τ nhưng chưa xuất hiện dấu hiệu ngưỡng cứng đơn lẻ; tiếp tục theo dõi định kỳ hàng tuần và phản hồi sớm cho bài nộp kế tiếp.",
                 )
             )
         else:
             recs.append(
                 (
                     "Duy trì Nhịp độ Học tập Tốt",
-                    "Sinh viên đang duy trì tiến độ ổn định và an toàn. Khuyến khích tiếp tục giữ thói quen tương tác đều đặn.",
+                    "Sinh viên đang duy trì tiến độ ổn định (Rủi ro thấp theo mô hình). Khuyến khích tiếp tục giữ thói quen tương tác đều đặn.",
                 )
             )
     return recs[:4]
@@ -786,22 +994,39 @@ def score_cold_start_batch(
     """
     Chấm điểm lô sinh viên mới ngoài dữ liệu OULAD (Cold-Start Batch Scoring — MED-04)
     bằng tổ hợp 5-Fold XGBoost + Exact TreeSHAP trung bình 5 fold.
+    Lưu ý: risk_score là trung bình xác suất 5 fold, còn SHAP là trung bình log-odds 5 fold
+    (do bất đẳng thức Jensen nên expit(mean_base + Σ mean_shap) có thể lệch nhẹ so với risk_score),
+    và ngưỡng τ được áp lên xác suất trung bình của ensemble.
     """
     m_art = get_milestone_artifacts(bundle_4m, pct)
     feature_names_114 = bundle_4m["feature_names_114"]
     work_df = upload_df.copy().reset_index(drop=True)
+
+    core_signal_cols = {"total_clicks", "active_days", "submission_rate", "avg_score", "weighted_avg_score"}
+    if not any(col in work_df.columns for col in core_signal_cols):
+        raise ValueError(
+            "Tệp CSV tải lên thiếu các cột hành vi/học tập cốt lõi (cần ít nhất một trong: "
+            "total_clicks, active_days, submission_rate, avg_score, weighted_avg_score). "
+            "Vui lòng tải 'Tệp CSV mẫu' để xem đúng cấu trúc."
+        )
+
+    missing_imputed_cols: List[str] = []
 
     # Bảo đảm đầy đủ các cột đầu vào tối thiểu trước khi qua OULAD5FoldCVEngine
     default_nans = {"imd_band": np.nan, "date_registration": np.nan}
     for col_nan, val_nan in default_nans.items():
         if col_nan not in work_df.columns:
             work_df[col_nan] = val_nan
+            missing_imputed_cols.append(col_nan)
     for col_nom in NOMINAL_COLS:
         if col_nom not in work_df.columns:
             work_df[col_nom] = "Missing"
+            missing_imputed_cols.append(col_nom)
     for col_ord in OULAD5FoldCVEngine.ORDINAL_COLS:
         if col_ord not in work_df.columns:
             work_df[col_ord] = np.nan
+            if col_ord not in missing_imputed_cols:
+                missing_imputed_cols.append(col_ord)
 
     score_nan_cols = {
         "avg_score", "weighted_avg_score", "earned_weight_score",
@@ -811,6 +1036,7 @@ def score_cold_start_batch(
     for col_num in OULAD5FoldCVEngine.get_week6_numeric_cols():
         if col_num not in work_df.columns:
             work_df[col_num] = np.nan if col_num in score_nan_cols else 0.0
+            missing_imputed_cols.append(col_num)
 
     fold_probs: List[np.ndarray] = []
     fold_shaps: List[np.ndarray] = []
@@ -832,18 +1058,25 @@ def score_cold_start_batch(
 
     for i in range(len(work_df)):
         sv = mean_shaps[i]
-        order = np.argsort(np.abs(sv))[::-1][:3]
+        order_all = np.argsort(np.abs(sv))[::-1]
+        order = order_all[:3]
         f1, f2, f3 = feature_names_114[order[0]], feature_names_114[order[1]], feature_names_114[order[2]]
         s1, s2, s3 = float(sv[order[0]]), float(sv[order[1]]), float(sv[order[2]])
-        top_drivers_1.append(f"{FEATURE_LABELS_VI.get(f1, f1)} ({f1})")
+        top_drivers_1.append(f"{format_feature_label_vi(f1)} ({f1})")
         top_shap_1.append(round(s1, 4))
-        top_drivers_2.append(f"{FEATURE_LABELS_VI.get(f2, f2)} ({f2})")
+        top_drivers_2.append(f"{format_feature_label_vi(f2)} ({f2})")
         top_shap_2.append(round(s2, 4))
-        top_drivers_3.append(f"{FEATURE_LABELS_VI.get(f3, f3)} ({f3})")
+        top_drivers_3.append(f"{format_feature_label_vi(f3)} ({f3})")
         top_shap_3.append(round(s3, 4))
 
-        mini_top = pd.DataFrame({"feature": [f1, f2, f3], "shap_val": [s1, s2, s3]})
-        recs = generate_pedagogical_recommendations(work_df.iloc[i], mini_top, float(mean_probs[i]), tau)
+        all_pos_idx = [idx for idx in order_all if sv[idx] > 0]
+        drivers_df = pd.DataFrame(
+            {
+                "feature": [feature_names_114[idx] for idx in all_pos_idx],
+                "shap_val": [float(sv[idx]) for idx in all_pos_idx],
+            }
+        )
+        recs = generate_pedagogical_recommendations(work_df.iloc[i], drivers_df, float(mean_probs[i]), tau, pct=pct)
         rec_actions.append(recs[0][0] if recs else "Theo dõi Chủ động")
 
     out_cols: Dict[str, Any] = {}
@@ -867,7 +1100,9 @@ def score_cold_start_batch(
     res_df["top3_driver"] = top_drivers_3
     res_df["top3_shap"] = top_shap_3
     res_df["recommended_action"] = rec_actions
-    return res_df.sort_values("risk_score", ascending=False).reset_index(drop=True)
+    res_df = res_df.sort_values("risk_score", ascending=False).reset_index(drop=True)
+    res_df.attrs["missing_cols"] = missing_imputed_cols
+    return res_df
 
 
 # ---------------------------------------------------------------------------
@@ -892,7 +1127,7 @@ VLE_ACTIVITY_INFO: Dict[str, Tuple[str, str]] = {
     "homepage": ("Trang chủ khóa học (Homepage)", "Behavioural"),
     "subpage": ("Trang điều hướng con (Subpage)", "Behavioural"),
     "folder": ("Thư mục tài liệu (Folder)", "Behavioural"),
-    "url": ("Liên kết ngoài (URL)", "Behavioural"),
+    "url": ("Liên kết ngoài (URL)", "Cognitive"),
     "questionnaire": ("Phiếu khảo sát (Questionnaire)", "Behavioural"),
 }
 
@@ -956,13 +1191,23 @@ def load_student_vle_logs(id_student: int) -> pd.DataFrame:
 
     if df_logs is None and vle_log_path.exists():
         try:
+            import pyarrow as pa
             import pyarrow.compute as pc
             import pyarrow.csv as pacsv
 
-            tb = pacsv.read_csv(vle_log_path)
-            mask = pc.equal(tb["id_student"], sid)
-            df_logs = tb.filter(mask).to_pandas()
-            del tb
+            reader = pacsv.open_csv(vle_log_path)
+            matched_batches = []
+            for batch in reader:
+                mask = pc.equal(batch["id_student"], sid)
+                sub_batch = batch.filter(mask)
+                if sub_batch.num_rows > 0:
+                    matched_batches.append(sub_batch)
+            if matched_batches:
+                df_logs = pa.Table.from_batches(matched_batches).to_pandas()
+            else:
+                df_logs = pd.DataFrame(
+                    columns=["code_module", "code_presentation", "id_student", "id_site", "date", "sum_click"]
+                )
         except Exception:
             chunks: List[pd.DataFrame] = []
             for chunk in pd.read_csv(vle_log_path, chunksize=500_000):
@@ -1073,6 +1318,8 @@ def render_tab4_student_profile(
     selected_module: str,
     selected_pres: str,
     df_view: pd.DataFrame,
+    tau: Optional[float] = None,
+    use_per_fold_tau: bool = True,
 ) -> None:
     """Hiển thị Tab 4: Tra cứu Hồ sơ 360° Sinh viên theo ID độc lập với bộ lọc Sidebar."""
     bundle_4m = artifacts["bundle_4m"]
@@ -1087,7 +1334,7 @@ def render_tab4_student_profile(
     all_id_strs = raw_tables["all_student_id_strs"]
     all_ids_set = set(int(x) for x in all_ids)
 
-    st.subheader("🪪 Hồ sơ 360° Sinh viên theo ID (Tra cứu Toàn cục OULAD × SEDL)")
+    st.subheader("🪪 Hồ sơ Sinh viên theo ID (Tra cứu Toàn cục OULAD × SEDL)")
     st.caption(
         "Tra cứu toàn diện trên toàn bộ 28,785 sinh viên / 32,593 lượt đăng ký của OULAD (Full Cohort, 5-Fold OOF, 0% Data Leakage), "
         "độc lập với bộ lọc Học phần, Kỳ học hay Cohort ở thanh bên."
@@ -1095,38 +1342,6 @@ def render_tab4_student_profile(
 
     if "tab4_id_input" not in st.session_state:
         st.session_state["tab4_id_input"] = "504824"
-
-    # Hàng nút chọn nhanh mẫu điển hình
-    st.markdown("**Mẫu sinh viên điển hình (chọn nhanh):**")
-    q1, q2, q3, q4 = st.columns(4)
-    q1.button(
-        "⚠️ 504824 · Nguy cơ Rất cao",
-        key="tab4_sample_504824",
-        on_click=_set_tab4_id_callback,
-        args=("504824",),
-        **st_width_kwargs(),
-    )
-    q2.button(
-        "✅ 11391 · SV An toàn",
-        key="tab4_sample_11391",
-        on_click=_set_tab4_id_callback,
-        args=("11391",),
-        **st_width_kwargs(),
-    )
-    q3.button(
-        "📚 584077 · Đa khóa (5 lượt)",
-        key="tab4_sample_584077",
-        on_click=_set_tab4_id_callback,
-        args=("584077",),
-        **st_width_kwargs(),
-    )
-    q4.button(
-        "🚪 292923 · Rút môn sớm (-121)",
-        key="tab4_sample_292923",
-        on_click=_set_tab4_id_callback,
-        args=("292923",),
-        **st_width_kwargs(),
-    )
 
     in_col1, in_col2 = st.columns([2.2, 1.8])
     with in_col1:
@@ -1143,7 +1358,7 @@ def render_tab4_student_profile(
 
     query_clean = str(id_raw).strip()
     if not query_clean:
-        st.info("Vui lòng nhập mã `id_student` vào ô phía trên hoặc bấm một nút mẫu điển hình để xem hồ sơ 360°.")
+        st.info("Vui lòng nhập mã `id_student` vào ô phía trên để xem hồ sơ sinh viên.")
         return
 
     try:
@@ -1179,7 +1394,7 @@ def render_tab4_student_profile(
 
     stu_regs = (
         reg_merged[reg_merged["id_student"] == target_id]
-        .sort_values(["code_module", "code_presentation"])
+        .sort_values(["code_presentation", "code_module"])
         .reset_index(drop=True)
     )
     if stu_regs.empty:
@@ -1196,8 +1411,8 @@ def render_tab4_student_profile(
             reasons.append("chế độ `Dynamic Active` loại sinh viên đã rút môn trước/tại mốc cắt")
         reason_txt = " và ".join(reasons) if reasons else "bộ lọc hiện tại ở thanh bên"
         st.info(
-            f"Lưu ý minh bạch: Sinh viên `{target_id}` hiện đang bị ẩn khỏi góc nhìn Tab 1–3 do {reason_txt}. "
-            "Tab 4 tra cứu trực tiếp trên **Full Cohort (toàn bộ 32,593 lượt đăng ký)** nên vẫn hiển thị đầy đủ 100% hồ sơ."
+            f"Lưu ý minh bạch: Sinh viên `{target_id}` hiện đang bị ẩn khỏi góc nhìn Tab 1–2 do {reason_txt}. "
+            "Tab 3 tra cứu trực tiếp trên **Full Cohort (toàn bộ 32,593 lượt đăng ký)** nên vẫn hiển thị đầy đủ 100% hồ sơ."
         )
 
     # Nạp hồ sơ OOF 4 mốc từ cache Full Cohort
@@ -1245,10 +1460,13 @@ def render_tab4_student_profile(
         f'<div class="kpi-sub">{unique_modules} học phần khác nhau</div></div>',
         unsafe_allow_html=True,
     )
+    latest_reg = stu_regs.iloc[-1]
+    latest_pres = str(latest_reg.get("code_presentation", ""))
+    latest_credits = int(latest_reg["studied_credits"]) if pd.notna(latest_reg.get("studied_credits")) else 0
     d5.markdown(
         f'<div class="kpi-card" style="border-left-color:#d97706;"><div class="kpi-label">Tổng Tín chỉ Các lượt</div>'
         f'<div class="kpi-val">{total_credits_sum}</div>'
-        f'<div class="kpi-sub">Lần học gần nhất: {int(stu_regs.iloc[-1]["studied_credits"])} tín chỉ</div></div>',
+        f'<div class="kpi-sub">Lần học gần nhất ({latest_pres}): {latest_credits} tín chỉ</div></div>',
         unsafe_allow_html=True,
     )
 
@@ -1293,15 +1511,18 @@ def render_tab4_student_profile(
     ctrl_c1, ctrl_c2 = st.columns([2.2, 1.0])
     with ctrl_c1:
         chosen_enroll_lbl = st.selectbox(
-            "Chọn Lượt đăng ký khóa học để phân tích 360°",
+            "Chọn Lượt đăng ký khóa học để phân tích",
             options=enroll_labels,
             index=0,
             key=f"tab4_enroll_select_{target_id}",
         )
     with ctrl_c2:
         default_pct_idx = MILESTONES.index(selected_pct) if selected_pct in MILESTONES else 0
+        if "last_tab4_sidebar_pct" not in st.session_state or st.session_state["last_tab4_sidebar_pct"] != selected_pct:
+            st.session_state["last_tab4_sidebar_pct"] = selected_pct
+            st.session_state["tab4_local_pct"] = selected_pct
         tab4_pct = st.selectbox(
-            "Mốc thời gian khảo sát chi tiết (Tab 4)",
+            "Mốc thời gian khảo sát chi tiết",
             options=MILESTONES,
             index=default_pct_idx,
             format_func=lambda p: f"Mốc {p}% thời lượng khóa",
@@ -1325,37 +1546,49 @@ def render_tab4_student_profile(
     stu_X_row = sub_X_m.loc[[stu_row.name]]
 
     # -----------------------------------------------------------------------
-    # KHỐI 2: CHẨN ĐOÁN RỦI RO ĐA MỐC, EXACT TREESHAP, SEDL & KHUYẾN NGHỊ
+    # KHỐI 2: CHẨN ĐOÁN RỦI RO ĐA MỐC, EXACT TREESHAP & SEDL
     # -----------------------------------------------------------------------
     st.markdown("---")
-    st.markdown(f"### 2️⃣ Chẩn đoán Rủi ro OOF Đa mốc, Exact TreeSHAP & Khuyến nghị ({sel_mod}-{sel_pres} · Mốc {tab4_m_key})")
+    st.markdown(f"### 2️⃣ Chẩn đoán Rủi ro OOF Đa mốc & Exact TreeSHAP ({sel_mod}-{sel_pres} · Mốc {tab4_m_key})")
 
-    m_art_t4 = get_milestone_artifacts(bundle_4m, tab4_pct)
+    try:
+        m_art_t4 = get_milestone_artifacts(bundle_4m, tab4_pct)
+    except KeyError as exc:
+        st.error(str(exc))
+        st.stop()
     fold_idx = int(stu_row.get("oof_fold_idx", 0))
     active_model = m_art_t4["fold_models"][fold_idx]
-    tau_eff = float(stu_row.get("oof_fold_tau", m_art_t4.get("mean_threshold", 0.344)))
+    fold_tau_val = float(stu_row.get("oof_fold_tau", m_art_t4.get("mean_threshold", 0.344)))
+    using_custom_tau = (tab4_pct == selected_pct) and (not use_per_fold_tau) and (tau is not None)
+    tau_eff = float(tau) if using_custom_tau else fold_tau_val
     stu_risk = float(stu_row["risk_score"])
     stu_tier = classify_risk_tier(stu_risk, tau_eff)
     cutoff_d = float(stu_row.get("cutoff_day", 0.0))
     date_unreg_val = stu_row.get("date_unregistration", np.nan)
+    is_active_row = bool(stu_row.get("is_active_at_cutoff", pd.isna(date_unreg_val) or float(date_unreg_val) > cutoff_d))
 
-    if pd.notna(date_unreg_val) and float(date_unreg_val) <= cutoff_d:
+    if not is_active_row:
         status_at_cutoff = f"Đã rút môn (ngày {int(date_unreg_val)})"
-        status_sub = f"Trước/tại mốc cắt {int(cutoff_d)}"
+        status_sub = f"Trước/tại mốc cắt {int(cutoff_d)} (Ngoài OOF)"
     else:
-        status_at_cutoff = f"Đang học tại mốc cắt"
+        status_at_cutoff = "Đang học tại mốc cắt"
         status_sub = (
             f"Sẽ rút sau (ngày {int(date_unreg_val)})"
             if pd.notna(date_unreg_val)
             else f"Ngày cắt: {int(cutoff_d)}/{int(stu_row.get('module_presentation_length', 0))}"
         )
 
+    tau_mode_sub = (
+        f"Ngưỡng tùy chỉnh τ = {tau_eff:.3f}"
+        if using_custom_tau
+        else (f"OOF Fold {fold_idx + 1}/5 · τ* = {tau_eff:.3f}" if is_active_row else f"Ngoài OOF (rút ≤ cutoff) · τ* = {tau_eff:.3f}")
+    )
     k1, k2, k3, k4 = st.columns(4)
     k1.markdown(
         f'<div class="kpi-card" style="border-left-color:{"#dc2626" if stu_risk >= tau_eff else "#16a34a"};">'
-        f'<div class="kpi-label">Risk Score OOF (@{tab4_m_key})</div>'
+        f'<div class="kpi-label">Risk Score {"OOF" if is_active_row else "Ngoài OOF"} (@{tab4_m_key})</div>'
         f'<div class="kpi-val">{stu_risk:.2%}</div>'
-        f'<div class="kpi-sub">OOF Fold {fold_idx + 1}/5 · τ* = {tau_eff:.3f}</div></div>',
+        f'<div class="kpi-sub">{tau_mode_sub}</div></div>',
         unsafe_allow_html=True,
     )
     k2.markdown(
@@ -1398,14 +1631,16 @@ def render_tab4_student_profile(
             continue
         rp = sub_p.iloc[0]
         f_p = int(rp.get("oof_fold_idx", 0))
-        tau_p = float(rp.get("oof_fold_tau", 0.344))
+        tau_p = float(tau) if (pct == selected_pct and not use_per_fold_tau and tau is not None) else float(rp.get("oof_fold_tau", 0.344))
         risk_p = float(rp["risk_score"])
+        is_act_p = bool(rp.get("is_active_at_cutoff", True))
         traj_rows_t4.append(
             {
                 "Mốc (%)": f"{pct}%",
                 "cutoff_day": int(rp["cutoff_day"]),
-                "Fold": f"Fold {f_p + 1}/5",
-                "Ngưỡng τ*": round(tau_p, 3),
+                "Trạng thái": "Active (OOF)" if is_act_p else "Đã rút ≤ cutoff (Ngoài OOF)",
+                "Fold": f"Fold {f_p + 1}/5" if is_act_p else "Ngoài OOF",
+                "Ngưỡng τ": round(tau_p, 3),
                 "Risk Score": risk_p,
                 "Phân tầng": classify_risk_tier(risk_p, tau_p),
                 "total_clicks": int(rp["total_clicks"]),
@@ -1440,9 +1675,9 @@ def render_tab4_student_profile(
             fig_t4_traj.add_trace(
                 go.Scatter(
                     x=traj_df_t4["Mốc (%)"],
-                    y=traj_df_t4["Ngưỡng τ*"],
+                    y=traj_df_t4["Ngưỡng τ"],
                     mode="lines+markers",
-                    name="Ngưỡng τ* (Fold OOF)",
+                    name="Ngưỡng τ (OOF / Tùy chỉnh)",
                     line=dict(color="#0f172a", width=2, dash="dash"),
                     marker=dict(size=7),
                 )
@@ -1469,27 +1704,28 @@ def render_tab4_student_profile(
             disp_traj["consistency_score"] = disp_traj["consistency_score"].round(3)
             st.dataframe(disp_traj, **st_width_kwargs(), height=310, hide_index=True)
 
-    # Exact TreeSHAP Top 15 + SEDL Radar
+    # Exact TreeSHAP Top 15 (Gộp biến gốc OHE) + SEDL Radar
     base_val, shap_vals = compute_exact_treeshap_row(active_model, stu_X_row)
     shap_df_t4 = pd.DataFrame(
         {
             "feature": feature_names_114,
             "shap_val": shap_vals,
             "abs_shap": np.abs(shap_vals),
-            "label_vi": [FEATURE_LABELS_VI.get(f, f) for f in feature_names_114],
+            "label_vi": [format_feature_label_vi(f) for f in feature_names_114],
             "sedl_dimension": [map_feature_to_sedl_4dim(f) for f in feature_names_114],
             "scaled_value": stu_X_row.iloc[0].values,
         }
     ).sort_values("abs_shap", ascending=False).reset_index(drop=True)
+    shap_grouped_t4 = group_ohe_shap_df(shap_df_t4)
 
     sh1, sh2 = st.columns([1.3, 1.0])
     with sh1:
-        st.markdown(f"##### 📊 Giải thích Exact TreeSHAP @{tab4_m_key} (Top 15 Đặc trưng Ảnh hưởng Nhất)")
-        top15 = shap_df_t4.head(15).iloc[::-1]
+        st.markdown(f"##### 📊 Giải thích Exact TreeSHAP @{tab4_m_key} (Top 15 Biến gốc — Parent-Grouped OHE)")
+        top15 = shap_grouped_t4.head(15).iloc[::-1]
         fig_sh5 = go.Figure(
             go.Bar(
                 x=top15["shap_val"],
-                y=top15["label_vi"] + " (" + top15["feature"] + ")",
+                y=top15["label_vi"] + " (" + top15["display_feature"] + ")",
                 orientation="h",
                 marker_color=["#dc2626" if v > 0 else "#2563eb" for v in top15["shap_val"]],
                 text=[f"{v:+.3f}" for v in top15["shap_val"]],
@@ -1510,21 +1746,40 @@ def render_tab4_student_profile(
         )
         st.plotly_chart(fig_sh5, **st_width_kwargs())
         shap_prob_chk = float(expit(base_val + shap_vals.sum()))
+        diff_chk = abs(shap_prob_chk - stu_risk)
+        chk_txt = (
+            f"khớp predict_proba ({stu_risk:.2%}, |Δ| = {diff_chk:.2e})"
+            if diff_chk < 1e-4
+            else f"lệch {diff_chk:.4f} so với predict_proba ({stu_risk:.2%})"
+        )
         st.caption(
             f"Base value $E[f(X)] = {base_val:+.3f}$ → Logit $f(x) = {base_val + shap_vals.sum():+.3f}$ → "
-            f"$\\sigma(f(x)) =$ **{shap_prob_chk:.2%}** (khớp Exact TreeSHAP OOF Fold {fold_idx + 1}/5)."
+            f"$\\sigma(f(x)) =$ **{shap_prob_chk:.2%}** ({chk_txt}, OOF Fold {fold_idx + 1}/5)."
         )
 
     with sh2:
         st.markdown(f"##### 🕸️ Hồ sơ 4 Chiều Adapted SEDL + SRL (@{tab4_m_key})")
-        dims, stu_vals_r, safe_vals_r = compute_sedl_radar_profile(stu_row, df_full_m)
+        radar_scope = st.radio(
+            "Phạm vi tham chiếu phân vị Radar",
+            options=[f"Cùng học phần ({sel_mod})", "Toàn Cohort"],
+            horizontal=True,
+            key=f"tab4_radar_scope_{target_id}_{sel_mod}_{sel_pres}",
+        )
+        df_rad_ref = (
+            df_full_m[df_full_m["code_module"] == sel_mod]
+            if radar_scope.startswith("Cùng học phần")
+            else df_full_m
+        )
+        if df_rad_ref.empty:
+            df_rad_ref = df_full_m
+        dims, stu_vals_r, safe_vals_r = compute_sedl_radar_profile(stu_row, df_rad_ref)
         fig_rad5 = go.Figure()
         fig_rad5.add_trace(
             go.Scatterpolar(
                 r=safe_vals_r + [safe_vals_r[0]],
                 theta=dims + [dims[0]],
                 fill="toself",
-                name="Trung vị Nhóm An toàn (Full)",
+                name="Trung vị Đạt cuối kỳ (hậu kiểm)",
                 line_color="#16a34a",
                 fillcolor="rgba(22, 163, 74, 0.18)",
             )
@@ -1541,18 +1796,11 @@ def render_tab4_student_profile(
         )
         fig_rad5.update_layout(
             polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
-            height=460,
+            height=420,
             margin=dict(t=82, b=76, l=100, r=100),
             legend=dict(orientation="h", yanchor="bottom", y=1.14, x=0.5, xanchor="center"),
         )
         st.plotly_chart(fig_rad5, **st_width_kwargs())
-
-    st.markdown("##### 💡 Khuyến nghị Can thiệp Sư phạm Cá nhân hóa")
-    recs_t4 = generate_pedagogical_recommendations(stu_row, shap_df_t4.head(15), stu_risk, tau_eff)
-    rec_cols = st.columns(len(recs_t4))
-    for col_obj, (title_r, desc_r) in zip(rec_cols, recs_t4):
-        with col_obj:
-            st.info(f"**{title_r}**\n\n{desc_r}")
 
     # -----------------------------------------------------------------------
     # KHỐI 3: HỒ SƠ CHI TIẾT TOÀN BỘ BÀI KIỂM TRA / ĐÁNH GIÁ
@@ -2054,9 +2302,9 @@ def render_tab4_student_profile(
     dl1, dl2 = st.columns(2)
     with dl1:
         st.download_button(
-            label=f"⬇️ Tải trọn bộ Hồ sơ 360° SV {target_id} (JSON)",
+            label=f"⬇️ Tải trọn bộ Hồ sơ SV {target_id} (JSON)",
             data=json.dumps(export_payload, ensure_ascii=False, indent=2).encode("utf-8"),
-            file_name=f"ho_so_360_sv_{target_id}_{sel_mod}_{sel_pres}.json",
+            file_name=f"ho_so_sv_{target_id}_{sel_mod}_{sel_pres}.json",
             mime="application/json",
             key=f"tab4_dl_json_{target_id}_{sel_mod}_{sel_pres}",
             **st_width_kwargs(),
@@ -2089,11 +2337,6 @@ def render_app() -> None:
         """
         <div class="hero-banner">
             <div class="hero-title">🎓 Hệ thống Cảnh báo Sớm Sinh viên &amp; Giải thích XAI Đa mốc (OULAD × SEDL)</div>
-            <div class="hero-sub">
-                Đồ án Project I · Tác giả: <b>Vũ Hoà Bình (MSSV 202416137)</b> ·
-                Mô hình chuẩn hóa: <b>XGBoost (Tuned) 5-Fold Stratified Group OOF (25%–100%)</b> ·
-                Giải thích nhân quả: <b>Exact TreeSHAP &amp; Khuyến nghị Sư phạm</b>
-            </div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -2108,7 +2351,11 @@ def render_app() -> None:
         help="Mốc 25% (~60 ngày đầu) là mốc cảnh báo sớm trọng tâm; hệ thống hỗ trợ chấm điểm 5-Fold OOF chuẩn cho cả 4 mốc 25%–100%.",
     )
     milestone_key = f"{selected_pct}%"
-    m_art = get_milestone_artifacts(bundle_4m, selected_pct)
+    try:
+        m_art = get_milestone_artifacts(bundle_4m, selected_pct)
+    except KeyError as exc:
+        st.error(str(exc))
+        st.stop()
     milestone_default_tau = float(m_art.get("mean_threshold", metadata.get("mean_threshold", 0.344)))
 
     # Tự động đồng bộ ngưỡng τ* tối ưu khi chuyển mốc thời gian
@@ -2139,9 +2386,10 @@ def render_app() -> None:
     selected_pres = st.sidebar.selectbox("Kỳ học (code_presentation)", pres_list, index=0)
     tau = st.sidebar.slider(
         "Ngưỡng quyết định cảnh báo (τ)",
-        min_value=0.10,
-        max_value=0.90,
-        step=0.005,
+        min_value=0.100,
+        max_value=0.900,
+        step=0.001,
+        format="%.3f",
         key="tau_slider",
         help=f"Ngưỡng tối ưu 5-Fold CV cho mốc {milestone_key} là τ̄* = {milestone_default_tau:.3f} (khi ở mặc định, hệ thống dùng chính xác ngưỡng τ*_k từng fold).",
     )
@@ -2154,13 +2402,19 @@ def render_app() -> None:
         mask_filter &= df_scored["code_presentation"] == selected_pres
 
     df_view = df_scored[mask_filter].copy()
-    X_view = X_scored.loc[df_view.index]
 
     if df_view.empty:
         st.warning("Không có sinh viên nào khớp với tổ hợp bộ lọc Học phần & Kỳ học hiện tại. Vui lòng chọn lại bộ lọc.")
         st.stop()
 
     use_per_fold_tau = abs(float(tau) - round(milestone_default_tau, 3)) < 1e-6 and "oof_fold_tau" in df_view.columns
+    if not use_per_fold_tau:
+        st.sidebar.button(
+            f"↺ Đặt lại τ* tối ưu ({milestone_default_tau:.3f} · Per-fold)",
+            key="reset_tau_perfold_btn",
+            on_click=lambda: st.session_state.update({"tau_slider": round(milestone_default_tau, 3)}),
+            **st_width_kwargs(),
+        )
     if use_per_fold_tau:
         df_view["effective_tau"] = df_view["oof_fold_tau"].astype(float)
     else:
@@ -2175,69 +2429,93 @@ def render_app() -> None:
     oof_4m_dict = w8_metrics.get("oof_performance_verification_4milestones", {})
     m_cv_stats = oof_4m_dict.get(milestone_key, {})
 
-    st.sidebar.markdown("---")
-    tau_mode_label = (
-        f"Per-fold τ*_k (TB `{milestone_default_tau:.3f}`)"
-        if use_per_fold_tau
-        else f"Tùy chỉnh `{tau:.3f}`"
-    )
-    cohort_mode_label = (
-        f"5-Fold Out-of-Fold (`dynamic_active`, 0% Leakage)"
-        if selected_cohort == "dynamic_active"
-        else f"5-Fold Out-of-Fold (`Full Cohort`, 0% Leakage)"
-    )
-    st.sidebar.info(
-        f"**Chế độ chấm điểm ({milestone_key}):** {cohort_mode_label}\n\n"
-        f"**Số lượt đăng ký lọc:** `{len(df_view):,}`\n\n"
-        f"**Số SV duy nhất:** `{df_view['id_student'].nunique():,}`\n\n"
-        f"**Ngưỡng quyết định:** {tau_mode_label}"
-    )
-
     # ---------------------------------------------------------------------------
-    # 4 Tab Chức năng Chính
+    # 3 Tab Chức năng Chính (Lazy Rendering — chỉ chạy tab đang mở)
     # ---------------------------------------------------------------------------
-    tab1, tab2, tab3, tab4 = st.tabs(
-        [
-            "📊 1. Tổng quan & XAI",
-            "🚨 2. Ưu tiên Can thiệp",
-            "🔍 3. Chẩn đoán TreeSHAP",
-            "🪪 4. Hồ sơ SV (ID)",
-        ]
-    )
+    tab_options = [
+        "📊 1. Tổng quan & XAI",
+        "🚨 2. Ưu tiên Can thiệp",
+        "🪪 3. Hồ sơ SV (ID)",
+    ]
+    if "active_main_tab" not in st.session_state or st.session_state["active_main_tab"] not in tab_options:
+        st.session_state["active_main_tab"] = tab_options[0]
+    if hasattr(st, "segmented_control"):
+        chosen_tab = st.segmented_control(
+            "Điều hướng chức năng",
+            options=tab_options,
+            default=st.session_state["active_main_tab"],
+            label_visibility="collapsed",
+        )
+        if chosen_tab:
+            st.session_state["active_main_tab"] = chosen_tab
+        active_tab = st.session_state["active_main_tab"]
+    else:
+        active_tab = st.radio(
+            "Điều hướng chức năng",
+            options=tab_options,
+            horizontal=True,
+            label_visibility="collapsed",
+            key="active_main_tab",
+        )
 
     # ===========================================================================
     # TAB 1: DASHBOARD TỔNG QUAN & GLOBAL CONSENSUS XAI
     # ===========================================================================
-    with tab1:
+    if active_tab == tab_options[0]:
         total_n = len(df_view)
         n_pred_risk = int(df_view["pred_at_risk"].sum())
         pct_pred_risk = n_pred_risk / total_n * 100.0
         actual_risk_rate = float(df_view["at_risk"].mean()) * 100.0
 
-        y_true_v = df_view["at_risk"].values
-        y_prob_v = df_view["risk_score"].values
-        y_pred_v = df_view["pred_at_risk"].values
+        has_active_col = "is_active_at_cutoff" in df_view.columns
+        if selected_cohort == "full" and has_active_col:
+            df_eval = df_view[df_view["is_active_at_cutoff"]]
+            n_early_withdrawn = total_n - len(df_eval)
+            if n_early_withdrawn > 0:
+                st.warning(
+                    f"Chế độ **Full Cohort** đang bao gồm **{n_early_withdrawn:,}** lượt đăng ký đã rút môn trước/tại mốc cắt "
+                    f"(ngoài phân phối huấn luyện `dynamic_active`, gắn fold định danh `id_student % 5` và có `at_risk = 100%`). "
+                    f"Để tránh thổi phồng metric, các chỉ số đánh giá (Recall, Precision, F1, AUC, Brier, Ma trận nhầm lẫn) "
+                    f"bên dưới được tính riêng trên **{len(df_eval):,}** sinh viên OOF hợp lệ (`is_active_at_cutoff`)."
+                )
+        else:
+            df_eval = df_view
 
-        rec_v = recall_score(y_true_v, y_pred_v, zero_division=0)
-        prec_v = precision_score(y_true_v, y_pred_v, zero_division=0)
-        f1_v = f1_score(y_true_v, y_pred_v, zero_division=0)
-        auc_v = roc_auc_score(y_true_v, y_prob_v) if len(np.unique(y_true_v)) > 1 else 0.0
-        pr_auc_v = average_precision_score(y_true_v, y_prob_v) if len(np.unique(y_true_v)) > 1 else 0.0
-        acc_v = accuracy_score(y_true_v, y_pred_v)
-        brier_v = brier_score_loss(y_true_v, y_prob_v)
+        if not df_eval.empty:
+            y_true_v = df_eval["at_risk"].values
+            y_prob_v = df_eval["risk_score"].values
+            y_pred_v = df_eval["pred_at_risk"].values
 
+            rec_v = recall_score(y_true_v, y_pred_v, zero_division=0)
+            prec_v = precision_score(y_true_v, y_pred_v, zero_division=0)
+            f1_v = f1_score(y_true_v, y_pred_v, zero_division=0)
+            has_two_classes = len(np.unique(y_true_v)) > 1
+            auc_v = roc_auc_score(y_true_v, y_prob_v) if has_two_classes else np.nan
+            pr_auc_v = average_precision_score(y_true_v, y_prob_v) if has_two_classes else np.nan
+            acc_v = accuracy_score(y_true_v, y_pred_v)
+            brier_v = brier_score_loss(y_true_v, y_prob_v)
+        else:
+            y_true_v = np.array([], dtype=int)
+            y_pred_v = np.array([], dtype=int)
+            rec_v = prec_v = f1_v = acc_v = 0.0
+            auc_v = pr_auc_v = brier_v = np.nan
+
+        auc_str = f"{auc_v:.4f}" if pd.notna(auc_v) else "N/A"
+        pr_auc_str = f"{pr_auc_v:.4f}" if pd.notna(pr_auc_v) else "N/A"
+        brier_str = f"{brier_v:.4f}" if pd.notna(brier_v) else "N/A"
         cv_auc_str = f"{m_cv_stats['roc_auc_mean']:.4f}" if "roc_auc_mean" in m_cv_stats else "N/A"
         cv_rec_str = f"{m_cv_stats['recall_mean']:.1%}" if "recall_mean" in m_cv_stats else "N/A"
-        cv_brier_str = f"{m_cv_stats['brier_mean']:.4f}" if "brier_mean" in m_cv_stats else f"{brier_v:.4f}"
+        cv_brier_str = f"{m_cv_stats['brier_mean']:.4f}" if "brier_mean" in m_cv_stats else "N/A"
         shap_err_val = m_cv_stats.get("max_treeshap_additivity_error", None)
-        shap_err_str = f"{shap_err_val:.2e}" if shap_err_val is not None else "< 1e-6"
+        shap_err_str = f"{shap_err_val:.2e}" if shap_err_val is not None else "N/A"
 
+        eval_scope_txt = f" (OOF hợp lệ: {len(df_eval):,})" if (selected_cohort == "full" and len(df_eval) != total_n) else ""
         k1, k2, k3, k4, k5 = st.columns(5)
         with k1:
             st.markdown(
                 f'<div class="kpi-card"><div class="kpi-label">Cohort Mốc {milestone_key}</div>'
                 f'<div class="kpi-val">{total_n:,}</div>'
-                f'<div class="kpi-sub">{df_view["id_student"].nunique():,} sinh viên duy nhất</div></div>',
+                f'<div class="kpi-sub">{df_view["id_student"].nunique():,} SV duy nhất{eval_scope_txt}</div></div>',
                 unsafe_allow_html=True,
             )
         with k2:
@@ -2259,14 +2537,14 @@ def render_app() -> None:
             st.markdown(
                 f'<div class="kpi-card" style="border-left-color:#2563eb;"><div class="kpi-label">Precision / F1-Score</div>'
                 f'<div class="kpi-val">{prec_v:.1%} / {f1_v:.3f}</div>'
-                f'<div class="kpi-sub">Acc: {acc_v:.1%} · Brier: {brier_v:.4f} (CV: {cv_brier_str})</div></div>',
+                f'<div class="kpi-sub">Acc: {acc_v:.1%} · Brier: {brier_str} (CV: {cv_brier_str})</div></div>',
                 unsafe_allow_html=True,
             )
         with k5:
             st.markdown(
                 f'<div class="kpi-card" style="border-left-color:#7c3aed;"><div class="kpi-label">ROC-AUC / PR-AUC</div>'
-                f'<div class="kpi-val">{auc_v:.4f}</div>'
-                f'<div class="kpi-sub">CV @{milestone_key}: {cv_auc_str} · PR: {pr_auc_v:.4f} · SHAP Err: {shap_err_str}</div></div>',
+                f'<div class="kpi-val">{auc_str}</div>'
+                f'<div class="kpi-sub">CV @{milestone_key}: {cv_auc_str} · PR: {pr_auc_str} · SHAP Err: {shap_err_str}</div></div>',
                 unsafe_allow_html=True,
             )
 
@@ -2275,12 +2553,12 @@ def render_app() -> None:
 
         with col_left:
             st.subheader(f"Phân tầng Mức độ Rủi ro ({milestone_key})")
-            tier_order = ["Nguy cơ Rất cao", "Nguy cơ Cao", "Theo dõi", "An toàn"]
+            tier_order = ["Nguy cơ Rất cao", "Nguy cơ Cao", "Theo dõi", "Rủi ro thấp"]
             tier_colors = {
                 "Nguy cơ Rất cao": "#dc2626",
                 "Nguy cơ Cao": "#f97316",
                 "Theo dõi": "#eab308",
-                "An toàn": "#16a34a",
+                "Rủi ro thấp": "#16a34a",
             }
             tier_counts = (
                 df_view["risk_tier"].value_counts().reindex(tier_order, fill_value=0).reset_index()
@@ -2300,6 +2578,10 @@ def render_app() -> None:
             fig_tier.update_layout(height=340, margin=dict(t=15, b=10, l=10, r=10), showlegend=False)
             st.plotly_chart(fig_tier, **st_width_kwargs())
             st.dataframe(tier_counts, **st_width_kwargs(), hide_index=True)
+            st.caption(
+                "Ngưỡng phụ (0.65·τ và τ + 0.5·(1−τ)) là quy ước heuristic phục vụ điều phối can thiệp; "
+                "nhóm 'Rủi ro thấp' vẫn có thể chứa tỷ lệ bỏ sót (FN = 1 − Recall)."
+            )
 
         with col_right:
             st.subheader(f"Tỷ lệ Nguy cơ theo Học phần ({milestone_key})")
@@ -2359,8 +2641,8 @@ def render_app() -> None:
                 fig_cm = px.imshow(
                     cm,
                     text_auto=True,
-                    x=["Dự báo An toàn", "Dự báo Nguy cơ"],
-                    y=["Thực tế An toàn", "Thực tế Nguy cơ"],
+                    x=["Dự báo Rủi ro thấp", "Dự báo Nguy cơ"],
+                    y=["Thực tế Đạt", "Thực tế Nguy cơ"],
                     color_continuous_scale="Blues",
                 )
                 fig_cm.update_layout(height=210, margin=dict(t=10, b=10, l=10, r=10), coloraxis_showscale=False)
@@ -2463,7 +2745,7 @@ def render_app() -> None:
     # ===========================================================================
     # TAB 2: DANH SÁCH CẢNH BÁO, ƯU TIÊN CAN THIỆP & COLD-START CSV UPLOAD
     # ===========================================================================
-    with tab2:
+    elif active_tab == tab_options[1]:
         st.subheader(f"🚨 Danh sách Cảnh báo & Điều phối Can thiệp Sớm (Mốc {milestone_key})")
         st.caption(
             "Sắp xếp giảm dần theo xác suất rủi ro Out-of-Fold (Risk Score) để cố vấn học tập ưu tiên các trường hợp cấp bách nhất."
@@ -2475,7 +2757,7 @@ def render_app() -> None:
         with f2:
             selected_tiers = st.multiselect(
                 "Lọc theo Mức độ Rủi ro",
-                options=["Nguy cơ Rất cao", "Nguy cơ Cao", "Theo dõi", "An toàn"],
+                options=["Nguy cơ Rất cao", "Nguy cơ Cao", "Theo dõi", "Rủi ro thấp"],
                 default=["Nguy cơ Rất cao", "Nguy cơ Cao"],
             )
         with f3:
@@ -2493,7 +2775,7 @@ def render_app() -> None:
             triage_df = triage_df[triage_df["risk_tier"].isin(selected_tiers)]
         if search_id.strip():
             triage_df = triage_df[
-                triage_df["id_student"].astype(str).str.contains(search_id.strip(), case=False, na=False)
+                triage_df["id_student"].astype(str).str.contains(search_id.strip(), case=False, na=False, regex=False)
             ]
 
         triage_df = triage_df.sort_values("risk_score", ascending=False).reset_index(drop=True)
@@ -2556,7 +2838,9 @@ def render_app() -> None:
         with st.expander("📤 Dự báo Lô Sinh viên Mới (CSV Upload - Cold Start)", expanded=False):
             st.caption(
                 f"Tải lên tệp CSV chứa hồ sơ hành vi & học tập của sinh viên mới tại mốc **{milestone_key}** "
-                f"để chấm điểm bằng Ensemble 5-Fold XGBoost + trích xuất Top-3 tác nhân Exact TreeSHAP."
+                f"để chấm điểm bằng Ensemble 5-Fold XGBoost + trích xuất Top-3 tác nhân Exact TreeSHAP. "
+                f"(Lưu ý: `risk_score` là trung bình xác suất 5 fold, còn SHAP là trung bình log-odds 5 fold theo bất đẳng thức Jensen, "
+                f"và ngưỡng τ được áp lên xác suất trung bình ensemble.)"
             )
             drop_target_cols = [c for c in ["final_result", "at_risk", "risk_score", "oof_fold_idx", "oof_fold_tau", "effective_tau", "pred_at_risk", "risk_tier"] if c in df_view.columns]
             template_df = df_view.drop(columns=drop_target_cols).head(5).copy()
@@ -2585,6 +2869,14 @@ def render_app() -> None:
                     else:
                         batch_scored = score_cold_start_batch(batch_raw, selected_pct, float(tau), bundle_4m)
                         n_warn = int(batch_scored["pred_at_risk"].sum())
+                        missing_cols_info = batch_scored.attrs.get("missing_cols", [])
+                        if missing_cols_info:
+                            preview_cols = ", ".join(missing_cols_info[:8])
+                            more_txt = f" (+{len(missing_cols_info) - 8} cột khác)" if len(missing_cols_info) > 8 else ""
+                            st.warning(
+                                f"Tệp CSV tải lên thiếu **{len(missing_cols_info)}** cột đầu vào so với chuẩn 114 biến "
+                                f"({preview_cols}{more_txt}) và đã được điền giá trị mặc định. Kết quả có thể giảm độ tin cậy nếu thiếu nhiều cột."
+                            )
                         st.success(
                             f"Đã chấm điểm **{len(batch_scored):,}** sinh viên mới bằng 5-Fold Ensemble @{milestone_key}: "
                             f"**{n_warn:,}** sinh viên vượt ngưỡng cảnh báo (τ = {tau:.3f})."
@@ -2601,206 +2893,9 @@ def render_app() -> None:
                     st.error(f"Không thể xử lý tệp CSV tải lên: {exc}")
 
     # ===========================================================================
-    # TAB 3: CHẨN ĐOÁN CÁ NHÂN & EXACT TREESHAP
+    # TAB 3: TRA CỨU HỒ SƠ SINH VIÊN THEO ID (TOÀN CỤC OULAD × SEDL)
     # ===========================================================================
-    with tab3:
-        st.subheader(f"🔍 Chẩn đoán Cá nhân hóa ({milestone_key}): Exact TreeSHAP & Hồ sơ SEDL")
-
-        cs_by_m = week8_xai.get("case_studies", {}).get("by_milestone", {}).get(milestone_key, {})
-        cs_ids: List[int] = []
-        cs_tags: Dict[Tuple[int, str, str], str] = {}
-        for q_name in ["TP", "FP", "TN", "FN"]:
-            q_item = cs_by_m.get(q_name)
-            if q_item:
-                key_stu = (int(q_item["id_student"]), str(q_item["code_module"]), str(q_item["code_presentation"]))
-                cs_ids.append(key_stu[0])
-                cs_tags[key_stu] = f"[{q_name} Điển hình]"
-
-        sorted_candidates = df_view.sort_values("risk_score", ascending=False)
-        case_matches = df_view[df_view["id_student"].isin(cs_ids)] if cs_ids else df_view.iloc[0:0]
-        top_risk_sample = sorted_candidates.head(70)
-        mid_sample = sorted_candidates[
-            (sorted_candidates["risk_score"] >= 0.35) & (sorted_candidates["risk_score"] <= 0.65)
-        ].head(40)
-        safe_sample = sorted_candidates[sorted_candidates["risk_score"] < 0.25].head(30)
-        candidate_pool = pd.concat([case_matches, top_risk_sample, mid_sample, safe_sample]).drop_duplicates(
-            subset=["id_student", "code_module", "code_presentation"]
-        )
-
-        sel_c1, sel_c2 = st.columns([2.2, 1.0])
-        with sel_c2:
-            manual_stu_id = st.text_input(
-                "Tra cứu nhanh Mã SV cụ thể (tùy chọn)",
-                placeholder="Nhập id_student...",
-                key="tab3_manual_id",
-            )
-
-        if manual_stu_id.strip():
-            matched = df_view[df_view["id_student"].astype(str) == manual_stu_id.strip()]
-            if not matched.empty:
-                candidate_pool = matched
-
-        candidate_pool = candidate_pool.reset_index()
-        options_labels = []
-        for _, r in candidate_pool.iterrows():
-            tag = cs_tags.get((int(r["id_student"]), str(r["code_module"]), str(r["code_presentation"])), "")
-            prefix = f"{tag} " if tag else ""
-            options_labels.append(
-                f"{prefix}SV {int(r['id_student'])} | {r['code_module']}-{r['code_presentation']} | Risk: {r['risk_score']:.1%} ({r['risk_tier']}) | KQ: {r['final_result']}"
-            )
-
-        with sel_c1:
-            chosen_label = st.selectbox(
-                "Chọn Sinh viên cần phân tích chuyên sâu (gồm Case Studies TP/FP/TN/FN)",
-                options=options_labels,
-                index=0,
-            )
-
-        chosen_idx_pos = options_labels.index(chosen_label)
-        orig_index = int(candidate_pool.loc[chosen_idx_pos, "index"])
-        stu_row = df_view.loc[orig_index]
-        stu_X_row = X_view.loc[[orig_index]]
-
-        fold_idx = int(stu_row.get("oof_fold_idx", 0))
-        active_model = m_art["fold_models"][fold_idx]
-        model_note = f"OOF Fold {fold_idx + 1}/5 @{milestone_key}"
-        stu_tau_eff = float(stu_row.get("effective_tau", tau))
-
-        base_val, shap_vals = compute_exact_treeshap_row(active_model, stu_X_row)
-        stu_risk = float(stu_row["risk_score"])
-        stu_tier = classify_risk_tier(stu_risk, stu_tau_eff)
-        low_cut_g, tau_cut_g, high_cut_g = get_risk_tier_bounds(stu_tau_eff)
-
-        g_col, info_col = st.columns([1.05, 1.95])
-        with g_col:
-            fig_gauge = go.Figure(
-                go.Indicator(
-                    mode="gauge+number+delta",
-                    value=stu_risk * 100.0,
-                    number={"suffix": "%", "font": {"size": 34}},
-                    delta={"reference": stu_tau_eff * 100.0, "suffix": "% vs τ*"},
-                    title={"text": f"Xác suất Nguy cơ ({model_note})", "font": {"size": 13}},
-                    gauge={
-                        "axis": {"range": [0, 100]},
-                        "bar": {"color": "#dc2626" if stu_risk >= stu_tau_eff else "#16a34a"},
-                        "steps": [
-                            {"range": [0, low_cut_g * 100.0], "color": "#dcfce7"},
-                            {"range": [low_cut_g * 100.0, tau_cut_g * 100.0], "color": "#fef9c3"},
-                            {"range": [tau_cut_g * 100.0, high_cut_g * 100.0], "color": "#ffedd5"},
-                            {"range": [high_cut_g * 100.0, 100], "color": "#fee2e2"},
-                        ],
-                        "threshold": {"line": {"color": "#0f172a", "width": 3}, "thickness": 0.8, "value": stu_tau_eff * 100.0},
-                    },
-                )
-            )
-            fig_gauge.update_layout(height=255, margin=dict(t=42, b=10, l=32, r=38))
-            st.plotly_chart(fig_gauge, **st_width_kwargs())
-
-        with info_col:
-            st.markdown(
-                f"#### Hồ sơ Sinh viên `{int(stu_row['id_student'])}` — Khóa `{stu_row['code_module']}-{stu_row['code_presentation']}` ({milestone_key}) &nbsp; {get_risk_badge_html(stu_tier)}",
-                unsafe_allow_html=True,
-            )
-            m1, m2, m3, m4 = st.columns(4)
-            m1.metric("Tổng Clicks", f"{int(stu_row['total_clicks']):,}")
-            m2.metric("Ngày vắng gần nhất", f"{int(stu_row['days_since_last_activity'])} ngày")
-            m3.metric("Tỷ lệ nộp bài", f"{float(stu_row['submission_rate']):.1%}")
-            w_sc = stu_row["weighted_avg_score"]
-            m4.metric("Điểm TB trọng số", f"{w_sc:.1f}" if pd.notna(w_sc) else "Chưa có")
-
-            st.markdown(
-                f"- **Nhân khẩu & Tải học tập:** Độ tuổi `{stu_row['age_band']}` · Học vấn `{stu_row['highest_education']}` · "
-                f"Vùng IMD `{stu_row['imd_band']}` · Tín chỉ `{int(stu_row['studied_credits'])}` · Số lần học lại `{int(stu_row['num_of_prev_attempts'])}`.\n"
-                f"- **Kết quả cuối kỳ thực tế (OULAD Ground Truth):** `{stu_row['final_result']}` (`at_risk = {int(stu_row['at_risk'])}`)."
-            )
-
-        shap_df = pd.DataFrame(
-            {
-                "feature": feature_names_114,
-                "shap_val": shap_vals,
-                "abs_shap": np.abs(shap_vals),
-                "label_vi": [FEATURE_LABELS_VI.get(f, f) for f in feature_names_114],
-            }
-        ).sort_values("abs_shap", ascending=False)
-
-        top_k = shap_df.head(12).iloc[::-1]
-
-        c_shap, c_sedl = st.columns([1.3, 1.0])
-        with c_shap:
-            st.markdown(f"##### 📊 Giải thích Cục bộ Exact TreeSHAP @{milestone_key} (Top 12 tác nhân Log-Odds)")
-            colors_bar = ["#dc2626" if v > 0 else "#2563eb" for v in top_k["shap_val"]]
-            fig_shap = go.Figure(
-                go.Bar(
-                    x=top_k["shap_val"],
-                    y=top_k["label_vi"] + " (" + top_k["feature"] + ")",
-                    orientation="h",
-                    marker_color=colors_bar,
-                    text=[f"{v:+.3f}" for v in top_k["shap_val"]],
-                    textposition="outside",
-                    cliponaxis=False,
-                )
-            )
-            fig_shap.add_vline(x=0, line_width=1.5, line_color="#334155")
-            max_abs_x = max(0.2, float(top_k["abs_shap"].max()))
-            min_x = min(0.0, float(top_k["shap_val"].min()))
-            max_x = max(0.0, float(top_k["shap_val"].max()))
-            fig_shap.update_layout(
-                height=420,
-                xaxis_title="Shapley (Đỏ = Tăng nguy cơ, Xanh = Giảm)",
-                yaxis_title="",
-                xaxis=dict(range=[min_x - 0.45 * max_abs_x if min_x < 0 else -0.05, max_x + 0.45 * max_abs_x]),
-                margin=dict(t=15, b=25, l=15, r=90),
-            )
-            st.plotly_chart(fig_shap, **st_width_kwargs())
-            shap_prob_chk = float(expit(base_val + shap_vals.sum()))
-            st.caption(
-                f"Base value $E[f(X)] = {base_val:+.3f}$ → Tổng đóng góp $f(x) = {base_val + shap_vals.sum():+.3f}$ → $\\sigma(f(x)) =$ **{shap_prob_chk * 100:.2f}%**."
-            )
-
-        with c_sedl:
-            st.markdown("##### 🕸️ Hồ sơ 4 Chiều Adapted SEDL + SRL (Phân vị so với Nhóm An toàn)")
-            dims, stu_vals_r, safe_vals_r = compute_sedl_radar_profile(stu_row, df_view)
-            fig_radar = go.Figure()
-            fig_radar.add_trace(
-                go.Scatterpolar(
-                    r=safe_vals_r + [safe_vals_r[0]],
-                    theta=dims + [dims[0]],
-                    fill="toself",
-                    name="Trung vị Nhóm An toàn",
-                    line_color="#16a34a",
-                    fillcolor="rgba(22, 163, 74, 0.18)",
-                )
-            )
-            fig_radar.add_trace(
-                go.Scatterpolar(
-                    r=stu_vals_r + [stu_vals_r[0]],
-                    theta=dims + [dims[0]],
-                    fill="toself",
-                    name=f"SV {int(stu_row['id_student'])}",
-                    line_color="#dc2626" if stu_risk >= stu_tau_eff else "#2563eb",
-                    fillcolor="rgba(220, 38, 38, 0.22)" if stu_risk >= stu_tau_eff else "rgba(37, 99, 235, 0.22)",
-                )
-            )
-            fig_radar.update_layout(
-                polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
-                height=430,
-                margin=dict(t=82, b=76, l=105, r=105),
-                legend=dict(orientation="h", yanchor="bottom", y=1.14, x=0.5, xanchor="center"),
-            )
-            st.plotly_chart(fig_radar, **st_width_kwargs())
-
-        # Khuyến nghị Sư phạm Tự động
-        st.markdown("##### 💡 Khuyến nghị Can thiệp Sư phạm Cá nhân hóa")
-        recs = generate_pedagogical_recommendations(stu_row, shap_df.head(12), stu_risk, stu_tau_eff)
-        rec_cols = st.columns(len(recs))
-        for col_obj, (title_r, desc_r) in zip(rec_cols, recs):
-            with col_obj:
-                st.info(f"**{title_r}**\n\n{desc_r}")
-
-    # ===========================================================================
-    # TAB 4: TRA CỨU HỒ SƠ 360° SINH VIÊN THEO ID (TOÀN CỤC OULAD × SEDL)
-    # ===========================================================================
-    with tab4:
+    else:
         render_tab4_student_profile(
             artifacts=artifacts,
             selected_pct=selected_pct,
@@ -2808,6 +2903,8 @@ def render_app() -> None:
             selected_module=selected_module,
             selected_pres=selected_pres,
             df_view=df_view,
+            tau=float(tau),
+            use_per_fold_tau=use_per_fold_tau,
         )
 
     st.markdown("---")

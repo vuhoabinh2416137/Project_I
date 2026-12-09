@@ -9,7 +9,7 @@ Tuần 1 đã hoàn thành toàn bộ các mục tiêu đề ra theo kế hoạc
 
 | STT | Nhiệm vụ | Trạng thái | Tài liệu / Sản phẩm bàn giao |
 |:---:|---|:---:|---|
-| **1.1** | Nghiên cứu bài báo Bergdahl et al. (2024) và khung SEDL (4 chiều tương tác) | **HOÀN THÀNH** | [01_literature_review_summary.md](../references/01_literature_review_summary.md) |
+| **1.1** | Nghiên cứu bài báo Bergdahl et al. (2024) và khung SEDL (4 chiều gốc; điều chỉnh thành Adapted SEDL + Context trên OULAD) | **HOÀN THÀNH** | [01_literature_review_summary.md](../references/01_literature_review_summary.md) |
 | **1.2** | Tổng hợp 4 bài báo kinh điển về OULAD & Early Prediction (Kuzilek 2017, Hlosta 2017, Umer 2017, Jayaprakash 2014) | **HOÀN THÀNH** | [01_literature_review_summary.md](../references/01_literature_review_summary.md) (Mục 2 & 3) |
 | **1.3** | Tìm hiểu cấu trúc OULAD và xây dựng sơ đồ thực thể liên kết | **HOÀN THÀNH** | [02_oulad_data_architecture.md](../references/02_oulad_data_architecture.md) (Kèm Mermaid ERD) |
 | **1.4** | Xác định câu hỏi nghiên cứu, giả thuyết và vận hành hóa biến đo lường | **HOÀN THÀNH** | [03_research_questions_and_methodology.md](../references/03_research_questions_and_methodology.md) |
@@ -38,7 +38,7 @@ Project_I/
 │   ├── figures/             # Biểu đồ EDA, SHAP plots xuất bản    
 │   └── WEEK1_EXECUTIVE_SUMMARY.md    
 ├── requirements.txt         # Danh mục thư viện Python    
-└── KE_HOACH_DU_AN_LMS_LEARNING_ANALYTICS.md  # Kế hoạch chi tiết 12 tuần    
+└── KE_HOACH_DU_AN_LMS_LEARNING_ANALYTICS.md  # Kế hoạch chi tiết 9 tuần (rút gọn từ 12 tuần)
 ```
 
 ### 2.2. Môi trường công nghệ

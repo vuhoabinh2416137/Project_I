@@ -1,24 +1,24 @@
 {
   "top20_by_rf_100pct": [
     {
-      "feature_name": "active_span_days",
-      "feature_group": "5.1 Click-based",
-      "sedl_dimension": "Behavioural",
-      "point_biserial_r_100": -0.7767253488211752,
-      "cohens_d_100": 2.470214588534341,
-      "mutual_info_100": 0.4244989440584177,
-      "rf_gini_importance_100": 0.13339842911307145,
-      "rf_perm_importance_100": 0.017072472627524603
-    },
-    {
       "feature_name": "course_progress_submission_rate",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
       "point_biserial_r_100": -0.8117044335366033,
       "cohens_d_100": 2.7837566005935037,
       "mutual_info_100": 0.44829687082220704,
-      "rf_gini_importance_100": 0.131356597645327,
-      "rf_perm_importance_100": 0.006719887686724824
+      "rf_gini_importance_100": 0.1383004506751553,
+      "rf_perm_importance_100": 0.007661536366566324
+    },
+    {
+      "feature_name": "active_span_days",
+      "feature_group": "5.1 Click-based",
+      "sedl_dimension": "Behavioural",
+      "point_biserial_r_100": -0.7767253488211752,
+      "cohens_d_100": 2.470214588534341,
+      "mutual_info_100": 0.4244989440584177,
+      "rf_gini_importance_100": 0.12593832523800952,
+      "rf_perm_importance_100": 0.01739453331266063
     },
     {
       "feature_name": "earned_weight_score",
@@ -27,8 +27,8 @@
       "point_biserial_r_100": -0.7389556242697124,
       "cohens_d_100": 2.196918779706354,
       "mutual_info_100": 0.3725309051774468,
-      "rf_gini_importance_100": 0.11215138959164032,
-      "rf_perm_importance_100": 0.005560065881179366
+      "rf_gini_importance_100": 0.10854150658838978,
+      "rf_perm_importance_100": 0.005232621174708241
     },
     {
       "feature_name": "submission_rate",
@@ -37,8 +37,8 @@
       "point_biserial_r_100": -0.8117044335366033,
       "cohens_d_100": 2.7837566005935037,
       "mutual_info_100": 0.4458194140034879,
-      "rf_gini_importance_100": 0.08012604784970491,
-      "rf_perm_importance_100": 0.00673533668265105
+      "rf_gini_importance_100": 0.08576925929300772,
+      "rf_perm_importance_100": 0.006614908521592055
     },
     {
       "feature_name": "num_submissions_raw",
@@ -47,8 +47,8 @@
       "point_biserial_r_100": -0.699536001433884,
       "cohens_d_100": 1.96085611595912,
       "mutual_info_100": 0.36490858741956544,
-      "rf_gini_importance_100": 0.0664360978499662,
-      "rf_perm_importance_100": 0.0013877638771763845
+      "rf_gini_importance_100": 0.06237653092209205,
+      "rf_perm_importance_100": 0.0017359120883674972
     },
     {
       "feature_name": "num_submissions",
@@ -57,8 +57,8 @@
       "point_biserial_r_100": -0.7002312059159337,
       "cohens_d_100": 1.9646777276985756,
       "mutual_info_100": 0.3652292707583411,
-      "rf_gini_importance_100": 0.058159153645610216,
-      "rf_perm_importance_100": 0.0014034163928094312
+      "rf_gini_importance_100": 0.051202470045180866,
+      "rf_perm_importance_100": 0.000965571496287998
     },
     {
       "feature_name": "active_days_ratio",
@@ -67,8 +67,8 @@
       "point_biserial_r_100": -0.6326683107554392,
       "cohens_d_100": 1.6364207008652942,
       "mutual_info_100": 0.31255706145804485,
-      "rf_gini_importance_100": 0.04218159015490444,
-      "rf_perm_importance_100": 0.0006704309178258594
+      "rf_gini_importance_100": 0.041168612747642046,
+      "rf_perm_importance_100": 0.0008022376806745779
     },
     {
       "feature_name": "active_days_in_course",
@@ -76,29 +76,29 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_100": -0.6353321086859076,
       "cohens_d_100": 1.6479579356762515,
-      "mutual_info_100": 0.30250334162441295,
-      "rf_gini_importance_100": 0.03332431967062202,
-      "rf_perm_importance_100": 0.0005979408986172441
+      "mutual_info_100": 0.3031559725712907,
+      "rf_gini_importance_100": 0.039275614058477216,
+      "rf_perm_importance_100": 0.0007457332093466329
     },
     {
       "feature_name": "max_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_100": -0.6131478768787211,
-      "cohens_d_100": 1.554721872572961,
+      "point_biserial_r_100": -0.48696602860566324,
+      "cohens_d_100": 1.1360444360925444,
       "mutual_info_100": 0.26416601144102136,
-      "rf_gini_importance_100": 0.02777699529859711,
-      "rf_perm_importance_100": 0.0008120806337678533
+      "rf_gini_importance_100": 0.028522439587294102,
+      "rf_perm_importance_100": 0.0009108616987382412
     },
     {
       "feature_name": "weighted_avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_100": -0.6050484679166505,
-      "cohens_d_100": 1.5221983642254406,
+      "point_biserial_r_100": -0.43634822829806985,
+      "cohens_d_100": 0.9881392403549079,
       "mutual_info_100": 0.3015401020675066,
-      "rf_gini_importance_100": 0.02623318025615174,
-      "rf_perm_importance_100": 0.0032814962472817568
+      "rf_gini_importance_100": 0.02763573823083549,
+      "rf_perm_importance_100": 0.0038306294198466205
     },
     {
       "feature_name": "active_days",
@@ -106,9 +106,9 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_100": -0.625963962719871,
       "cohens_d_100": 1.6078080996510213,
-      "mutual_info_100": 0.29070533079192384,
-      "rf_gini_importance_100": 0.023838760575737222,
-      "rf_perm_importance_100": 0.0003197849647782469
+      "mutual_info_100": 0.29082405376113196,
+      "rf_gini_importance_100": 0.022405667878546785,
+      "rf_perm_importance_100": 0.0007197936976237162
     },
     {
       "feature_name": "clicks_per_day",
@@ -116,9 +116,9 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_100": -0.47483325129780274,
       "cohens_d_100": 1.08073226071998,
-      "mutual_info_100": 0.24898329224136573,
-      "rf_gini_importance_100": 0.021345176339975905,
-      "rf_perm_importance_100": 0.00044607819375153124
+      "mutual_info_100": 0.2490841982024441,
+      "rf_gini_importance_100": 0.022299457249939363,
+      "rf_perm_importance_100": 0.0006569616135929657
     },
     {
       "feature_name": "score_std",
@@ -127,38 +127,28 @@
       "point_biserial_r_100": -0.2907979345269329,
       "cohens_d_100": 0.6087994524911678,
       "mutual_info_100": 0.3044222881919598,
-      "rf_gini_importance_100": 0.020245621556405465,
-      "rf_perm_importance_100": 0.0002173035415020008
+      "rf_gini_importance_100": 0.02037158009263767,
+      "rf_perm_importance_100": 0.0004280574488026989
     },
     {
       "feature_name": "avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_100": -0.6014621858746662,
-      "cohens_d_100": 1.5080379796689647,
+      "point_biserial_r_100": -0.43394945727913115,
+      "cohens_d_100": 0.9814425006996265,
       "mutual_info_100": 0.2995959904925778,
-      "rf_gini_importance_100": 0.019943888177398564,
-      "rf_perm_importance_100": 0.002869775880398606
+      "rf_gini_importance_100": 0.02031585494471202,
+      "rf_perm_importance_100": 0.0030410839681606293
     },
     {
       "feature_name": "min_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_100": -0.4803041539030825,
-      "cohens_d_100": 1.096890571455223,
+      "point_biserial_r_100": -0.20037809985153562,
+      "cohens_d_100": 0.41674377467726237,
       "mutual_info_100": 0.17470838026831625,
-      "rf_gini_importance_100": 0.015383077496596766,
-      "rf_perm_importance_100": 0.000986552527881357
-    },
-    {
-      "feature_name": "tma1_score",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_100": -0.5199872633429126,
-      "cohens_d_100": 1.219392202593301,
-      "mutual_info_100": 0.1842408742281505,
-      "rf_gini_importance_100": 0.012572330354445244,
-      "rf_perm_importance_100": 0.0002676839198340941
+      "rf_gini_importance_100": 0.014513489133982782,
+      "rf_perm_importance_100": 0.0009191690031345124
     },
     {
       "feature_name": "total_clicks",
@@ -167,18 +157,18 @@
       "point_biserial_r_100": -0.4765738617643689,
       "cohens_d_100": 1.0858553877332395,
       "mutual_info_100": 0.2530129933283034,
-      "rf_gini_importance_100": 0.012510221359533719,
-      "rf_perm_importance_100": 0.0004739048882103747
+      "rf_gini_importance_100": 0.013767871683636758,
+      "rf_perm_importance_100": 0.000884700165517005
     },
     {
-      "feature_name": "clicks_resource",
-      "feature_group": "5.2 Activity-based",
-      "sedl_dimension": "Cognitive (Proxy)",
-      "point_biserial_r_100": -0.2566122220704394,
-      "cohens_d_100": 0.5318216974057056,
-      "mutual_info_100": 0.18706505140850216,
-      "rf_gini_importance_100": 0.011802088351398907,
-      "rf_perm_importance_100": 0.00027961757536991704
+      "feature_name": "tma1_score",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Cognitive (Early Signal)",
+      "point_biserial_r_100": -0.24062707398573924,
+      "cohens_d_100": 0.5084977684645529,
+      "mutual_info_100": 0.1842408742281505,
+      "rf_gini_importance_100": 0.012693584805106389,
+      "rf_perm_importance_100": 0.0004782898128026014
     },
     {
       "feature_name": "clicks_homepage",
@@ -187,21 +177,41 @@
       "point_biserial_r_100": -0.4350789679834203,
       "cohens_d_100": 0.9679064422125847,
       "mutual_info_100": 0.2567575422798525,
-      "rf_gini_importance_100": 0.011022042309158491,
-      "rf_perm_importance_100": 6.346114494273358e-05
+      "rf_gini_importance_100": 0.012515402999744721,
+      "rf_perm_importance_100": 0.00029462252829937086
     },
     {
-      "feature_name": "first_score",
+      "feature_name": "avg_days_before_deadline",
       "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_100": -0.5322861512761898,
-      "cohens_d_100": 1.2594536132031755,
-      "mutual_info_100": 0.19564026812725266,
-      "rf_gini_importance_100": 0.010799077736944138,
-      "rf_perm_importance_100": 0.0003120142123362868
+      "sedl_dimension": "Behavioural / Self-Regulation",
+      "point_biserial_r_100": -0.1214731676012691,
+      "cohens_d_100": 0.2498804435532425,
+      "mutual_info_100": 0.25161960189588095,
+      "rf_gini_importance_100": 0.011147845188690218,
+      "rf_perm_importance_100": 0.0005136467364134755
+    },
+    {
+      "feature_name": "clicks_resource",
+      "feature_group": "5.2 Activity-based",
+      "sedl_dimension": "Cognitive (Proxy)",
+      "point_biserial_r_100": -0.2566122220704394,
+      "cohens_d_100": 0.5318216974057056,
+      "mutual_info_100": 0.18706505140850216,
+      "rf_gini_importance_100": 0.008877980423349655,
+      "rf_perm_importance_100": 0.000344096318846554
     }
   ],
   "top20_by_rf_75pct": [
+    {
+      "feature_name": "earned_weight_score",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Cognitive (Achievement)",
+      "point_biserial_r_75": -0.7047204011121739,
+      "cohens_d_75": 1.989622145639743,
+      "mutual_info_75": 0.330179210811423,
+      "rf_gini_importance_75": 0.11452589797626861,
+      "rf_perm_importance_75": 0.011745547821395674
+    },
     {
       "feature_name": "active_span_days",
       "feature_group": "5.1 Click-based",
@@ -209,78 +219,68 @@
       "point_biserial_r_75": -0.725409915083939,
       "cohens_d_75": 2.1110182089946514,
       "mutual_info_75": 0.3706101853715431,
-      "rf_gini_importance_75": 0.1150243800978847,
-      "rf_perm_importance_75": 0.012832731593400171
-    },
-    {
-      "feature_name": "earned_weight_score",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Cognitive (Achievement)",
-      "point_biserial_r_75": -0.7045917330162687,
-      "cohens_d_75": 1.9889006715920554,
-      "mutual_info_75": 0.3297355966699018,
-      "rf_gini_importance_75": 0.11159457225247656,
-      "rf_perm_importance_75": 0.01091666756091989
-    },
-    {
-      "feature_name": "course_progress_submission_rate",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_75": -0.7475699866443422,
-      "cohens_d_75": 2.2545565640580865,
-      "mutual_info_75": 0.387722911694933,
-      "rf_gini_importance_75": 0.10058534921517791,
-      "rf_perm_importance_75": 0.005708616765361318
+      "rf_gini_importance_75": 0.11250634570107083,
+      "rf_perm_importance_75": 0.013583793318707117
     },
     {
       "feature_name": "submission_rate",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_75": -0.7489795921573764,
-      "cohens_d_75": 2.2642280197089293,
-      "mutual_info_75": 0.38717991026358867,
-      "rf_gini_importance_75": 0.0876240355123892,
-      "rf_perm_importance_75": 0.007127001107517206
+      "point_biserial_r_75": -0.7497855450770222,
+      "cohens_d_75": 2.2697891520071756,
+      "mutual_info_75": 0.3883394751582343,
+      "rf_gini_importance_75": 0.09660746346115341,
+      "rf_perm_importance_75": 0.008405160371678844
+    },
+    {
+      "feature_name": "course_progress_submission_rate",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Behavioural (Task Completion)",
+      "point_biserial_r_75": -0.7480162533786426,
+      "cohens_d_75": 2.2576109318029767,
+      "mutual_info_75": 0.3886135882262949,
+      "rf_gini_importance_75": 0.09552893661297122,
+      "rf_perm_importance_75": 0.004346015324663943
     },
     {
       "feature_name": "num_submissions_raw",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_75": -0.6661040201156853,
-      "cohens_d_75": 1.7888851792459437,
-      "mutual_info_75": 0.33289213776397286,
-      "rf_gini_importance_75": 0.06768196304201658,
-      "rf_perm_importance_75": 0.003066301910013913
+      "point_biserial_r_75": -0.6673308528051811,
+      "cohens_d_75": 1.7948208701805817,
+      "mutual_info_75": 0.3343360254786738,
+      "rf_gini_importance_75": 0.06602300076020415,
+      "rf_perm_importance_75": 0.0020714420777365296
     },
     {
       "feature_name": "num_submissions",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_75": -0.6667523569262647,
-      "cohens_d_75": 1.7920187104774585,
-      "mutual_info_75": 0.33458089172396854,
-      "rf_gini_importance_75": 0.055094702232835614,
-      "rf_perm_importance_75": 0.002273407634061164
+      "point_biserial_r_75": -0.6679795766652104,
+      "cohens_d_75": 1.7979701731242126,
+      "mutual_info_75": 0.33597215010113635,
+      "rf_gini_importance_75": 0.05258024927128403,
+      "rf_perm_importance_75": 0.0017122667987942153
     },
     {
       "feature_name": "active_days_ratio",
       "feature_group": "5.1 Click-based",
       "sedl_dimension": "Behavioural",
-      "point_biserial_r_75": -0.6035419832011828,
-      "cohens_d_75": 1.5162324202263269,
-      "mutual_info_75": 0.28421621263970587,
-      "rf_gini_importance_75": 0.0396836423975346,
-      "rf_perm_importance_75": 0.001443121237429379
+      "point_biserial_r_75": -0.6036467725046535,
+      "cohens_d_75": 1.516646574859527,
+      "mutual_info_75": 0.2868437301820166,
+      "rf_gini_importance_75": 0.04044438205374066,
+      "rf_perm_importance_75": 0.0009013147743097028
     },
     {
       "feature_name": "weighted_avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_75": -0.605014708382166,
-      "cohens_d_75": 1.5220643889709518,
-      "mutual_info_75": 0.2951776548945637,
-      "rf_gini_importance_75": 0.03555789691209164,
-      "rf_perm_importance_75": 0.005074874900136539
+      "point_biserial_r_75": -0.4371968855896386,
+      "cohens_d_75": 0.9905296058692538,
+      "mutual_info_75": 0.2951041554664262,
+      "rf_gini_importance_75": 0.03414950238012083,
+      "rf_perm_importance_75": 0.004462410095169589
     },
     {
       "feature_name": "active_days_in_course",
@@ -288,49 +288,39 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_75": -0.6062181692931068,
       "cohens_d_75": 1.526848360866905,
-      "mutual_info_75": 0.2695249791098784,
-      "rf_gini_importance_75": 0.03012941964720703,
-      "rf_perm_importance_75": 0.0007348356541363454
+      "mutual_info_75": 0.2703700853205553,
+      "rf_gini_importance_75": 0.030624863953408535,
+      "rf_perm_importance_75": 0.0011218931329121328
     },
     {
       "feature_name": "score_std",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Consistency)",
-      "point_biserial_r_75": -0.2733994958295328,
-      "cohens_d_75": 0.5693306799597793,
-      "mutual_info_75": 0.3053917096682357,
-      "rf_gini_importance_75": 0.027971438813825366,
-      "rf_perm_importance_75": 0.0004218778504322396
+      "point_biserial_r_75": -0.2736238443857085,
+      "cohens_d_75": 0.5698356585766522,
+      "mutual_info_75": 0.30696949612035973,
+      "rf_gini_importance_75": 0.026811177388073953,
+      "rf_perm_importance_75": 0.0
     },
     {
       "feature_name": "max_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_75": -0.6079678543593432,
-      "cohens_d_75": 1.5338332872001708,
-      "mutual_info_75": 0.2578560293569738,
-      "rf_gini_importance_75": 0.027891122725544906,
-      "rf_perm_importance_75": 0.0009342109596471859
+      "point_biserial_r_75": -0.4705167387558946,
+      "cohens_d_75": 1.0865275812121484,
+      "mutual_info_75": 0.2580899862735939,
+      "rf_gini_importance_75": 0.02490812083714987,
+      "rf_perm_importance_75": 0.000683733705934797
     },
     {
       "feature_name": "avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_75": -0.6007295143352784,
-      "cohens_d_75": 1.5051627156511225,
-      "mutual_info_75": 0.2835634511342717,
-      "rf_gini_importance_75": 0.02178217395400398,
-      "rf_perm_importance_75": 0.002676654180424265
-    },
-    {
-      "feature_name": "clicks_per_day",
-      "feature_group": "5.1 Click-based",
-      "sedl_dimension": "Behavioural",
-      "point_biserial_r_75": -0.441338803577204,
-      "cohens_d_75": 0.9851715979890944,
-      "mutual_info_75": 0.22884063558955958,
-      "rf_gini_importance_75": 0.020822693246661444,
-      "rf_perm_importance_75": 0.0005980889129494349
+      "point_biserial_r_75": -0.4316897342016958,
+      "cohens_d_75": 0.9751721637860201,
+      "mutual_info_75": 0.285197929079529,
+      "rf_gini_importance_75": 0.022475508924110717,
+      "rf_perm_importance_75": 0.002976642228267057
     },
     {
       "feature_name": "active_days",
@@ -338,49 +328,59 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_75": -0.595403398958919,
       "cohens_d_75": 1.4844377855469308,
-      "mutual_info_75": 0.26369434416345605,
-      "rf_gini_importance_75": 0.01942345212638443,
-      "rf_perm_importance_75": 0.0009340259417319086
+      "mutual_info_75": 0.2631421707903867,
+      "rf_gini_importance_75": 0.02069569594882765,
+      "rf_perm_importance_75": 0.0005893745691396112
     },
     {
-      "feature_name": "min_score",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_75": -0.508458104192112,
-      "cohens_d_75": 1.1827837246818769,
-      "mutual_info_75": 0.1870895873137859,
-      "rf_gini_importance_75": 0.018208924178497968,
-      "rf_perm_importance_75": 0.001295587951781374
+      "feature_name": "clicks_per_day",
+      "feature_group": "5.1 Click-based",
+      "sedl_dimension": "Behavioural",
+      "point_biserial_r_75": -0.4414726710357316,
+      "cohens_d_75": 0.9855427467438869,
+      "mutual_info_75": 0.22601409944204076,
+      "rf_gini_importance_75": 0.019484254633479487,
+      "rf_perm_importance_75": 0.00013543311398844793
     },
     {
       "feature_name": "first_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_75": -0.5322039723739799,
-      "cohens_d_75": 1.2591823208940038,
+      "point_biserial_r_75": -0.2651630900747944,
+      "cohens_d_75": 0.5603651454864946,
       "mutual_info_75": 0.19564026812725266,
-      "rf_gini_importance_75": 0.016887722951324808,
-      "rf_perm_importance_75": 0.000254991690845352
+      "rf_gini_importance_75": 0.016982560686839766,
+      "rf_perm_importance_75": 5.513533875496357e-05
+    },
+    {
+      "feature_name": "min_score",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Cognitive (Performance)",
+      "point_biserial_r_75": -0.24286056383067514,
+      "cohens_d_75": 0.5101344372830942,
+      "mutual_info_75": 0.18698188602062582,
+      "rf_gini_importance_75": 0.016499136987730072,
+      "rf_perm_importance_75": 0.0008889555775686286
     },
     {
       "feature_name": "avg_days_before_deadline",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural / Self-Regulation",
-      "point_biserial_r_75": -0.2628866527182671,
-      "cohens_d_75": 0.545778313353471,
-      "mutual_info_75": 0.22960200167546385,
-      "rf_gini_importance_75": 0.013981877349436733,
-      "rf_perm_importance_75": 0.0009477727728375074
+      "point_biserial_r_75": -0.14092242665889332,
+      "cohens_d_75": 0.29065160342974183,
+      "mutual_info_75": 0.23371920497926135,
+      "rf_gini_importance_75": 0.01451703678208334,
+      "rf_perm_importance_75": 0.000723734579219415
     },
     {
       "feature_name": "tma1_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_75": -0.5199872633429126,
-      "cohens_d_75": 1.219392202593301,
+      "point_biserial_r_75": -0.24062707398573924,
+      "cohens_d_75": 0.5084977684645529,
       "mutual_info_75": 0.1842408742281505,
-      "rf_gini_importance_75": 0.012715860465444458,
-      "rf_perm_importance_75": 0.00029079265745306503
+      "rf_gini_importance_75": 0.012596799031077851,
+      "rf_perm_importance_75": 0.0003696287911559404
     },
     {
       "feature_name": "total_clicks",
@@ -389,8 +389,8 @@
       "point_biserial_r_75": -0.44279064800280415,
       "cohens_d_75": 0.9892012226793956,
       "mutual_info_75": 0.22563041969121156,
-      "rf_gini_importance_75": 0.01067863362088498,
-      "rf_perm_importance_75": 0.0005164775105173103
+      "rf_gini_importance_75": 0.010302614695834864,
+      "rf_perm_importance_75": 9.46181618767028e-05
     },
     {
       "feature_name": "clicks_homepage",
@@ -399,8 +399,8 @@
       "point_biserial_r_75": -0.4095818483367568,
       "cohens_d_75": 0.8993169197257375,
       "mutual_info_75": 0.2124969077143053,
-      "rf_gini_importance_75": 0.00864086701568221,
-      "rf_perm_importance_75": 0.00013996605291286546
+      "rf_gini_importance_75": 0.010124203868751059,
+      "rf_perm_importance_75": 0.00024810902439691417
     }
   ],
   "top20_by_rf_50pct": [
@@ -411,118 +411,118 @@
       "point_biserial_r_50": -0.6395226836053317,
       "cohens_d_50": 1.66630819541328,
       "mutual_info_50": 0.2691255949957667,
-      "rf_gini_importance_50": 0.09435923616694909,
-      "rf_perm_importance_50": 0.01180305138946618
+      "rf_gini_importance_50": 0.09510341526642768,
+      "rf_perm_importance_50": 0.011594554700731763
     },
     {
       "feature_name": "earned_weight_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Achievement)",
-      "point_biserial_r_50": -0.6235424865845924,
-      "cohens_d_50": 1.5976193032408499,
-      "mutual_info_50": 0.24902962742863677,
-      "rf_gini_importance_50": 0.09297873599305637,
-      "rf_perm_importance_50": 0.016965865304737537
+      "point_biserial_r_50": -0.6256876148349128,
+      "cohens_d_50": 1.6066414742006745,
+      "mutual_info_50": 0.2505686284161215,
+      "rf_gini_importance_50": 0.08343463763925892,
+      "rf_perm_importance_50": 0.016654942698101506
     },
     {
       "feature_name": "submission_rate",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_50": -0.6705699626831387,
-      "cohens_d_50": 1.810619637929813,
-      "mutual_info_50": 0.2976285284154421,
-      "rf_gini_importance_50": 0.07957356392553366,
-      "rf_perm_importance_50": 0.010586262567804483
+      "point_biserial_r_50": -0.6715042141382797,
+      "cohens_d_50": 1.8152112135973084,
+      "mutual_info_50": 0.29955982496881384,
+      "rf_gini_importance_50": 0.07609081047281428,
+      "rf_perm_importance_50": 0.009722691448213028
     },
     {
       "feature_name": "course_progress_submission_rate",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_50": -0.6387453867594963,
-      "cohens_d_50": 1.6628856940678174,
-      "mutual_info_50": 0.3048540956478598,
-      "rf_gini_importance_50": 0.07118407474632052,
-      "rf_perm_importance_50": 0.005100666397527376
+      "point_biserial_r_50": -0.6417324905238666,
+      "cohens_d_50": 1.6760855482426877,
+      "mutual_info_50": 0.30582910451035894,
+      "rf_gini_importance_50": 0.07133321697862671,
+      "rf_perm_importance_50": 0.0046781039808085675
     },
     {
       "feature_name": "num_submissions_raw",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_50": -0.5805216957222843,
-      "cohens_d_50": 1.428106299651839,
-      "mutual_info_50": 0.2527372053359107,
-      "rf_gini_importance_50": 0.05688105898157257,
-      "rf_perm_importance_50": 0.00279088424132119
-    },
-    {
-      "feature_name": "num_submissions",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_50": -0.5813322571399909,
-      "cohens_d_50": 1.431117092721203,
-      "mutual_info_50": 0.2541935396037778,
-      "rf_gini_importance_50": 0.047316570354706385,
-      "rf_perm_importance_50": 0.002756063869664538
+      "point_biserial_r_50": -0.5844336803743877,
+      "cohens_d_50": 1.442696886645472,
+      "mutual_info_50": 0.252370286549896,
+      "rf_gini_importance_50": 0.06281028850668316,
+      "rf_perm_importance_50": 0.003224621740123146
     },
     {
       "feature_name": "weighted_avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_50": -0.6008521986601768,
-      "cohens_d_50": 1.505643758244894,
-      "mutual_info_50": 0.2669491320739026,
-      "rf_gini_importance_50": 0.04680655298926414,
-      "rf_perm_importance_50": 0.0046854306902538
+      "point_biserial_r_50": -0.4297312422021794,
+      "cohens_d_50": 0.9698163602896263,
+      "mutual_info_50": 0.26602624382110185,
+      "rf_gini_importance_50": 0.053165174259420515,
+      "rf_perm_importance_50": 0.00557712453296857
+    },
+    {
+      "feature_name": "num_submissions",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Behavioural (Task Completion)",
+      "point_biserial_r_50": -0.585250398167637,
+      "cohens_d_50": 1.4457621673318357,
+      "mutual_info_50": 0.25428780417612074,
+      "rf_gini_importance_50": 0.046642763195781096,
+      "rf_perm_importance_50": 0.002564662836302567
     },
     {
       "feature_name": "score_std",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Consistency)",
-      "point_biserial_r_50": -0.2520841464403224,
-      "cohens_d_50": 0.5217944655220484,
-      "mutual_info_50": 0.25057036728506743,
-      "rf_gini_importance_50": 0.04278070312847526,
-      "rf_perm_importance_50": 0.00046062060189298035
-    },
-    {
-      "feature_name": "avg_score",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_50": -0.5954571178054755,
-      "cohens_d_50": 1.4846452849771452,
-      "mutual_info_50": 0.25616391534316185,
-      "rf_gini_importance_50": 0.035596681747427264,
-      "rf_perm_importance_50": 0.003659432342833835
+      "point_biserial_r_50": -0.2524586486371081,
+      "cohens_d_50": 0.5226223843524646,
+      "mutual_info_50": 0.24937750068305142,
+      "rf_gini_importance_50": 0.04062527331861964,
+      "rf_perm_importance_50": 0.0
     },
     {
       "feature_name": "max_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_50": -0.5986209460599791,
-      "cohens_d_50": 1.496920959867409,
-      "mutual_info_50": 0.23961851086319008,
-      "rf_gini_importance_50": 0.03373880054002078,
-      "rf_perm_importance_50": 0.0018589675038235055
+      "point_biserial_r_50": -0.4421634468981644,
+      "cohens_d_50": 1.0045734170436544,
+      "mutual_info_50": 0.24006101367936594,
+      "rf_gini_importance_50": 0.037647652118763475,
+      "rf_perm_importance_50": 0.001264153407974522
     },
     {
-      "feature_name": "min_score",
+      "feature_name": "avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_50": -0.5390384722846601,
-      "cohens_d_50": 1.2819165278651417,
-      "mutual_info_50": 0.19648980440101793,
-      "rf_gini_importance_50": 0.030594737641844495,
-      "rf_perm_importance_50": 0.0017189089419529457
+      "point_biserial_r_50": -0.4188093333165528,
+      "cohens_d_50": 0.9398414356483338,
+      "mutual_info_50": 0.2557967055395327,
+      "rf_gini_importance_50": 0.03205303837403707,
+      "rf_perm_importance_50": 0.0038085012771787554
     },
     {
       "feature_name": "active_days_ratio",
       "feature_group": "5.1 Click-based",
       "sedl_dimension": "Behavioural",
-      "point_biserial_r_50": -0.548050789822189,
-      "cohens_d_50": 1.3124430031114223,
-      "mutual_info_50": 0.21747442654147942,
-      "rf_gini_importance_50": 0.028473108889518983,
-      "rf_perm_importance_50": 0.0017630912201229032
+      "point_biserial_r_50": -0.5480747792895454,
+      "cohens_d_50": 1.312525117195748,
+      "mutual_info_50": 0.2262920199642684,
+      "rf_gini_importance_50": 0.03083022439586478,
+      "rf_perm_importance_50": 0.0013518333980280684
+    },
+    {
+      "feature_name": "min_score",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Cognitive (Performance)",
+      "point_biserial_r_50": -0.29017421715782804,
+      "cohens_d_50": 0.6179001886854091,
+      "mutual_info_50": 0.19562350536054418,
+      "rf_gini_importance_50": 0.029667494510625905,
+      "rf_perm_importance_50": 0.002199826009152539
     },
     {
       "feature_name": "active_days_in_course",
@@ -530,39 +530,39 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_50": -0.5513791856426041,
       "cohens_d_50": 1.323880362581069,
-      "mutual_info_50": 0.22182686940086915,
-      "rf_gini_importance_50": 0.027691916092940118,
-      "rf_perm_importance_50": 0.001547193814777148
+      "mutual_info_50": 0.22207379655139325,
+      "rf_gini_importance_50": 0.027615984188173133,
+      "rf_perm_importance_50": 0.001723349371919758
     },
     {
       "feature_name": "tma1_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_50": -0.519919502085515,
-      "cohens_d_50": 1.2191744276061514,
+      "point_biserial_r_50": -0.24057213477912293,
+      "cohens_d_50": 0.5083847961328607,
       "mutual_info_50": 0.18437418511993275,
-      "rf_gini_importance_50": 0.02249303695812622,
-      "rf_perm_importance_50": 0.0005428610652369991
-    },
-    {
-      "feature_name": "avg_days_before_deadline",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Behavioural / Self-Regulation",
-      "point_biserial_r_50": -0.2660112603306901,
-      "cohens_d_50": 0.5527561718092829,
-      "mutual_info_50": 0.20572850170719792,
-      "rf_gini_importance_50": 0.018366554832427016,
-      "rf_perm_importance_50": 0.0009696418904243664
+      "rf_gini_importance_50": 0.021276192681581665,
+      "rf_perm_importance_50": 0.0005109454748504439
     },
     {
       "feature_name": "first_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_50": -0.5318268607366106,
-      "cohens_d_50": 1.2579380211670508,
+      "point_biserial_r_50": -0.26505210596649864,
+      "cohens_d_50": 0.5601551693169364,
       "mutual_info_50": 0.19379106049371764,
-      "rf_gini_importance_50": 0.018077891726382404,
-      "rf_perm_importance_50": 0.0002064614916663876
+      "rf_gini_importance_50": 0.018844612321246925,
+      "rf_perm_importance_50": 0.0
+    },
+    {
+      "feature_name": "avg_days_before_deadline",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Behavioural / Self-Regulation",
+      "point_biserial_r_50": -0.15045196817963546,
+      "cohens_d_50": 0.3107459820461141,
+      "mutual_info_50": 0.20705946700498412,
+      "rf_gini_importance_50": 0.018775031244405996,
+      "rf_perm_importance_50": 0.0011114951260731143
     },
     {
       "feature_name": "active_days",
@@ -570,19 +570,29 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_50": -0.5381383834643595,
       "cohens_d_50": 1.2789023685570229,
-      "mutual_info_50": 0.19539400937445284,
-      "rf_gini_importance_50": 0.016587812543253987,
-      "rf_perm_importance_50": 0.0007484529727014522
+      "mutual_info_50": 0.19537521346956033,
+      "rf_gini_importance_50": 0.01734657529706114,
+      "rf_perm_importance_50": 0.0009611680699042058
     },
     {
       "feature_name": "clicks_per_day",
       "feature_group": "5.1 Click-based",
       "sedl_dimension": "Behavioural",
-      "point_biserial_r_50": -0.3912466463987818,
-      "cohens_d_50": 0.8515789974058395,
-      "mutual_info_50": 0.18349604212188364,
-      "rf_gini_importance_50": 0.010193097893121911,
-      "rf_perm_importance_50": 0.0006385338292307141
+      "point_biserial_r_50": -0.39129300922715693,
+      "cohens_d_50": 0.8516981525214186,
+      "mutual_info_50": 0.18467991535769412,
+      "rf_gini_importance_50": 0.009633881317395867,
+      "rf_perm_importance_50": 0.00025908058677333036
+    },
+    {
+      "feature_name": "tma1_days_early",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Behavioural / Self-Regulation",
+      "point_biserial_r_50": -0.1834583869222056,
+      "cohens_d_50": 0.3838189216711446,
+      "mutual_info_50": 0.1644836801725169,
+      "rf_gini_importance_50": 0.009355419750901987,
+      "rf_perm_importance_50": 0.00013071515714873082
     },
     {
       "feature_name": "cognitive_clicks",
@@ -591,18 +601,8 @@
       "point_biserial_r_50": -0.3551982987601945,
       "cohens_d_50": 0.7611205156215355,
       "mutual_info_50": 0.16761982885036497,
-      "rf_gini_importance_50": 0.009445230748113036,
-      "rf_perm_importance_50": 0.0004571237632940983
-    },
-    {
-      "feature_name": "clicks_homepage",
-      "feature_group": "5.2 Activity-based",
-      "sedl_dimension": "Behavioural (Navigation)",
-      "point_biserial_r_50": -0.3653360492630166,
-      "cohens_d_50": 0.7861363834668171,
-      "mutual_info_50": 0.17817838824378684,
-      "rf_gini_importance_50": 0.009150682982729787,
-      "rf_perm_importance_50": 0.00014298184493211075
+      "rf_gini_importance_50": 0.009184072433071892,
+      "rf_perm_importance_50": 0.00052826315172112
     }
   ],
   "top20_by_rf_25pct": [
@@ -610,81 +610,81 @@
       "feature_name": "weighted_avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_25": -0.57069197742905,
-      "cohens_d_25": 1.392094812134322,
-      "mutual_info_25": 0.2090167849322464,
-      "rf_gini_importance_25": 0.0786899170777784,
-      "rf_perm_importance_25": 0.0050666786064894834
+      "point_biserial_r_25": -0.3796144939331207,
+      "cohens_d_25": 0.8367366665172508,
+      "mutual_info_25": 0.2081477306067543,
+      "rf_gini_importance_25": 0.07559745794299723,
+      "rf_perm_importance_25": 0.004301037469458246
     },
     {
       "feature_name": "max_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_25": -0.5656322024176419,
-      "cohens_d_25": 1.3739075369375244,
-      "mutual_info_25": 0.19368552115500481,
-      "rf_gini_importance_25": 0.07181058905066488,
-      "rf_perm_importance_25": 0.004981977404872118
+      "point_biserial_r_25": -0.3723284819432323,
+      "cohens_d_25": 0.8180629436556044,
+      "mutual_info_25": 0.19449238835563842,
+      "rf_gini_importance_25": 0.07299352458481148,
+      "rf_perm_importance_25": 0.005495994177116303
     },
     {
       "feature_name": "avg_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_25": -0.5650341072598095,
-      "cohens_d_25": 1.3717729074918692,
-      "mutual_info_25": 0.2014099624398984,
-      "rf_gini_importance_25": 0.06354762645327212,
-      "rf_perm_importance_25": 0.008523590339252518
+      "point_biserial_r_25": -0.362538119008995,
+      "cohens_d_25": 0.7932461027453516,
+      "mutual_info_25": 0.19944460328855462,
+      "rf_gini_importance_25": 0.06494384689103475,
+      "rf_perm_importance_25": 0.007675727240668806
     },
     {
       "feature_name": "course_progress_submission_rate",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_25": -0.48030024644770025,
-      "cohens_d_25": 1.09687897195718,
-      "mutual_info_25": 0.205132010043366,
-      "rf_gini_importance_25": 0.055253570692188156,
-      "rf_perm_importance_25": 0.008868167704678864
+      "point_biserial_r_25": -0.4997373433367376,
+      "cohens_d_25": 1.155665692569248,
+      "mutual_info_25": 0.20421202390132565,
+      "rf_gini_importance_25": 0.055166317166028885,
+      "rf_perm_importance_25": 0.009652939694150754
     },
     {
       "feature_name": "min_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Performance)",
-      "point_biserial_r_25": -0.5361130787811162,
-      "cohens_d_25": 1.2721426326442622,
-      "mutual_info_25": 0.19940156839729783,
-      "rf_gini_importance_25": 0.046059537502707935,
-      "rf_perm_importance_25": 0.0025493248511253563
+      "point_biserial_r_25": -0.2921231431403296,
+      "cohens_d_25": 0.6228606086293385,
+      "mutual_info_25": 0.19877554971842026,
+      "rf_gini_importance_25": 0.04775724726464267,
+      "rf_perm_importance_25": 0.002398831278832847
     },
     {
       "feature_name": "earned_weight_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Achievement)",
-      "point_biserial_r_25": -0.46015084833880643,
-      "cohens_d_25": 1.0381550367169317,
-      "mutual_info_25": 0.16237389734403007,
-      "rf_gini_importance_25": 0.043692646870317764,
-      "rf_perm_importance_25": 0.006089901685180222
+      "point_biserial_r_25": -0.4860528908408417,
+      "cohens_d_25": 1.1140488783354348,
+      "mutual_info_25": 0.16345726227616963,
+      "rf_gini_importance_25": 0.04270465788419292,
+      "rf_perm_importance_25": 0.0068874029072235835
     },
     {
       "feature_name": "tma1_score",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_25": -0.5143164114889793,
-      "cohens_d_25": 1.2012749369513802,
+      "point_biserial_r_25": -0.2400670906691185,
+      "cohens_d_25": 0.5075077200199251,
       "mutual_info_25": 0.17877791423677536,
-      "rf_gini_importance_25": 0.04226414584252648,
-      "rf_perm_importance_25": 0.00017177063255042758
+      "rf_gini_importance_25": 0.041542468779755905,
+      "rf_perm_importance_25": 0.00034061798203932625
     },
     {
       "feature_name": "submission_rate",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_25": -0.5310421780596891,
-      "cohens_d_25": 1.2553522613550265,
-      "mutual_info_25": 0.18817347725040712,
-      "rf_gini_importance_25": 0.04018997027947673,
-      "rf_perm_importance_25": 0.007514132593459055
+      "point_biserial_r_25": -0.5256487204398417,
+      "cohens_d_25": 1.2376999154232995,
+      "mutual_info_25": 0.16447927281829178,
+      "rf_gini_importance_25": 0.04040138306717849,
+      "rf_perm_importance_25": 0.0076568924168928685
     },
     {
       "feature_name": "active_span_days",
@@ -693,48 +693,48 @@
       "point_biserial_r_25": -0.5122870679912593,
       "cohens_d_25": 1.1948439817318532,
       "mutual_info_25": 0.16084887884578314,
-      "rf_gini_importance_25": 0.03920508672947509,
-      "rf_perm_importance_25": 0.006902907408524439
-    },
-    {
-      "feature_name": "first_score",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Cognitive (Early Signal)",
-      "point_biserial_r_25": -0.5230279386009725,
-      "cohens_d_25": 1.2291971512883393,
-      "mutual_info_25": 0.18187781875137632,
-      "rf_gini_importance_25": 0.032570736672389085,
-      "rf_perm_importance_25": 0.0007187575972981807
+      "rf_gini_importance_25": 0.0365175977902751,
+      "rf_perm_importance_25": 0.006058337628832722
     },
     {
       "feature_name": "active_days_ratio",
       "feature_group": "5.1 Click-based",
       "sedl_dimension": "Behavioural",
-      "point_biserial_r_25": -0.4783658825254354,
-      "cohens_d_25": 1.0911470936927012,
-      "mutual_info_25": 0.16968256487004973,
-      "rf_gini_importance_25": 0.03109904298689451,
-      "rf_perm_importance_25": 0.0027031117423099715
+      "point_biserial_r_25": -0.47858816829499,
+      "cohens_d_25": 1.0918047162379543,
+      "mutual_info_25": 0.16500603469731012,
+      "rf_gini_importance_25": 0.030793503424431715,
+      "rf_perm_importance_25": 0.002945966257912902
     },
     {
-      "feature_name": "avg_days_before_deadline",
+      "feature_name": "first_score",
       "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Behavioural / Self-Regulation",
-      "point_biserial_r_25": -0.2284756587080107,
-      "cohens_d_25": 0.47008772015737266,
-      "mutual_info_25": 0.16468892735515528,
-      "rf_gini_importance_25": 0.023017222309104385,
-      "rf_perm_importance_25": 0.0030280772087160957
+      "sedl_dimension": "Cognitive (Early Signal)",
+      "point_biserial_r_25": -0.26348452048074267,
+      "cohens_d_25": 0.5569739892399896,
+      "mutual_info_25": 0.18187781875137632,
+      "rf_gini_importance_25": 0.02929228340136815,
+      "rf_perm_importance_25": 0.0002783409517544966
     },
     {
       "feature_name": "tma1_days_early",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural / Self-Regulation",
-      "point_biserial_r_25": -0.4030245234572208,
-      "cohens_d_25": 0.8820996689635613,
-      "mutual_info_25": 0.1603512993825995,
-      "rf_gini_importance_25": 0.0220060857509787,
-      "rf_perm_importance_25": 0.0018097712401491828
+      "point_biserial_r_25": -0.18730370385836362,
+      "cohens_d_25": 0.3924077537854966,
+      "mutual_info_25": 0.15934407658151684,
+      "rf_gini_importance_25": 0.02633121971624385,
+      "rf_perm_importance_25": 0.0024399792631922155
+    },
+    {
+      "feature_name": "avg_days_before_deadline",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Behavioural / Self-Regulation",
+      "point_biserial_r_25": -0.12050638092775208,
+      "cohens_d_25": 0.24810473525056714,
+      "mutual_info_25": 0.1631492385433535,
+      "rf_gini_importance_25": 0.02610472021152288,
+      "rf_perm_importance_25": 0.003897846428469731
     },
     {
       "feature_name": "active_days_in_course",
@@ -742,29 +742,39 @@
       "sedl_dimension": "Behavioural",
       "point_biserial_r_25": -0.48154793781291716,
       "cohens_d_25": 1.1005871365380326,
-      "mutual_info_25": 0.1565245573520635,
-      "rf_gini_importance_25": 0.021573622717685294,
-      "rf_perm_importance_25": 0.00226987379187924
-    },
-    {
-      "feature_name": "num_submissions_raw",
-      "feature_group": "5.3 Assessment-based",
-      "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_25": -0.44628698414004353,
-      "cohens_d_25": 0.9989452319706493,
-      "mutual_info_25": 0.14299747985917133,
-      "rf_gini_importance_25": 0.01768823606193174,
-      "rf_perm_importance_25": 0.0010208918529581279
+      "mutual_info_25": 0.15659237030105988,
+      "rf_gini_importance_25": 0.022567877022007212,
+      "rf_perm_importance_25": 0.0027124736488235214
     },
     {
       "feature_name": "num_submissions",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Behavioural (Task Completion)",
-      "point_biserial_r_25": -0.4472127238080652,
-      "cohens_d_25": 1.0015347181062677,
-      "mutual_info_25": 0.15306716649727292,
-      "rf_gini_importance_25": 0.017298601750454716,
-      "rf_perm_importance_25": 0.001511929400123857
+      "point_biserial_r_25": -0.46826917324826456,
+      "cohens_d_25": 1.0615583510456073,
+      "mutual_info_25": 0.15477637177257342,
+      "rf_gini_importance_25": 0.01784716148162442,
+      "rf_perm_importance_25": 0.0009801139044294915
+    },
+    {
+      "feature_name": "num_submissions_raw",
+      "feature_group": "5.3 Assessment-based",
+      "sedl_dimension": "Behavioural (Task Completion)",
+      "point_biserial_r_25": -0.46732351491108604,
+      "cohens_d_25": 1.0588147814293005,
+      "mutual_info_25": 0.14322143517328434,
+      "rf_gini_importance_25": 0.016358794834881986,
+      "rf_perm_importance_25": 0.001105963090406159
+    },
+    {
+      "feature_name": "active_days",
+      "feature_group": "5.1 Click-based",
+      "sedl_dimension": "Behavioural",
+      "point_biserial_r_25": -0.46494920873708323,
+      "cohens_d_25": 1.0519468229961457,
+      "mutual_info_25": 0.1428304197538972,
+      "rf_gini_importance_25": 0.01566197409431212,
+      "rf_perm_importance_25": 0.0012299620972299862
     },
     {
       "feature_name": "submitted_tma1",
@@ -773,154 +783,124 @@
       "point_biserial_r_25": -0.47558471519077583,
       "cohens_d_25": 1.082942022037826,
       "mutual_info_25": 0.12693643989158665,
-      "rf_gini_importance_25": 0.014984238065997876,
-      "rf_perm_importance_25": 0.00013887444721274455
-    },
-    {
-      "feature_name": "active_days",
-      "feature_group": "5.1 Click-based",
-      "sedl_dimension": "Behavioural",
-      "point_biserial_r_25": -0.46494920873708323,
-      "cohens_d_25": 1.0519468229961457,
-      "mutual_info_25": 0.14287163353833066,
-      "rf_gini_importance_25": 0.014953223052629862,
-      "rf_perm_importance_25": 0.001113215792685196
+      "rf_gini_importance_25": 0.015426073340456512,
+      "rf_perm_importance_25": 6.0574865464380066e-05
     },
     {
       "feature_name": "score_std",
       "feature_group": "5.3 Assessment-based",
       "sedl_dimension": "Cognitive (Consistency)",
-      "point_biserial_r_25": -0.19177847131110037,
-      "cohens_d_25": 0.3914118228764251,
-      "mutual_info_25": 0.09953942693362094,
-      "rf_gini_importance_25": 0.0139112861521638,
-      "rf_perm_importance_25": 0.0006699868748290871
+      "point_biserial_r_25": -0.19302551304416699,
+      "cohens_d_25": 0.3940551520965095,
+      "mutual_info_25": 0.09864963497565071,
+      "rf_gini_importance_25": 0.013762784175233534,
+      "rf_perm_importance_25": 0.0006426042233670826
     },
     {
       "feature_name": "clicks_per_day",
       "feature_group": "5.1 Click-based",
       "sedl_dimension": "Behavioural",
-      "point_biserial_r_25": -0.3381889281085471,
-      "cohens_d_25": 0.7198312840887958,
-      "mutual_info_25": 0.14134478073503098,
-      "rf_gini_importance_25": 0.01344129020893223,
-      "rf_perm_importance_25": 0.0004289455347961546
+      "point_biserial_r_25": -0.33838590595829565,
+      "cohens_d_25": 0.7203047473410826,
+      "mutual_info_25": 0.1344069988478771,
+      "rf_gini_importance_25": 0.012864097682235483,
+      "rf_perm_importance_25": 0.0
     }
   ],
   "group_importance_share_100pct": {
-    "5.1 Click-based": 0.27861765289810064,
-    "5.2 Activity-based": 0.08884374784895703,
-    "5.3 Assessment-based": 0.6102316377615387,
-    "5.4 Demographics & Context": 0.01459542673242265
+    "5.1 Click-based": 0.2769737689935228,
+    "5.2 Activity-based": 0.08789543192937706,
+    "5.3 Assessment-based": 0.6119303575432922,
+    "5.4 Demographics & Context": 0.01457297565112529
   },
   "group_importance_share_75pct": {
-    "5.1 Click-based": 0.25152909671317447,
-    "5.2 Activity-based": 0.0948812564671833,
-    "5.3 Assessment-based": 0.6245382855453865,
-    "5.4 Demographics & Context": 0.018767404150256586
+    "5.1 Click-based": 0.24981842212951944,
+    "5.2 Activity-based": 0.09657555087291549,
+    "5.3 Assessment-based": 0.6235493162086756,
+    "5.4 Demographics & Context": 0.019619402043755715
   },
   "group_importance_share_50pct": {
-    "5.1 Click-based": 0.20626506295706232,
-    "5.2 Activity-based": 0.11588763694452206,
-    "5.3 Assessment-based": 0.6338545598268751,
-    "5.4 Demographics & Context": 0.027653873501097066
+    "5.1 Click-based": 0.2089252007460095,
+    "5.2 Activity-based": 0.11533774321306717,
+    "5.3 Assessment-based": 0.6321467257957262,
+    "5.4 Demographics & Context": 0.028811423510078548
   },
   "group_importance_share_25pct": {
-    "5.1 Click-based": 0.16227557848319937,
-    "5.2 Activity-based": 0.15462086794461194,
-    "5.3 Assessment-based": 0.6053258763949277,
-    "5.4 Demographics & Context": 0.05233736026598943
+    "5.1 Click-based": 0.16048840174530574,
+    "5.2 Activity-based": 0.15506020091125114,
+    "5.3 Assessment-based": 0.6072860749535542,
+    "5.4 Demographics & Context": 0.05219340977557812
   },
   "sedl_importance_share_100pct": {
-    "Academic History": 0.0008308828573428119,
-    "Academic Load": 0.0025955708843314225,
-    "Behavioural": 0.2754208125454843,
-    "Behavioural (Navigation)": 0.014637901194090322,
-    "Behavioural (Planning)": 0.0026748628286540933,
-    "Behavioural (Task Completion)": 0.337548264201542,
-    "Behavioural / Disengagement": 0.008779548717951342,
-    "Behavioural / Self-Regulation": 0.015616930926149424,
-    "Cognitive (Achievement)": 0.11215138959164032,
-    "Cognitive (Consistency)": 0.020245621556405465,
-    "Cognitive (Early Signal)": 0.023371408091389382,
-    "Cognitive (Performance)": 0.08933714122874419,
-    "Cognitive (Proxy)": 0.051309611068204815,
-    "Cognitive / Self-Regulation": 0.0058655538781519235,
-    "Context (Course Structure)": 0.006378173800332903,
-    "Course Context": 0.0012717821486905444,
-    "Demographic": 0.00466084704342332,
-    "Demographic (Prior Knowledge)": 0.0009051805347476818,
-    "Demographic (Socio-Economic)": 0.0016563004352327776,
-    "Emotional / Feedback (Proxy)": 0.0007594314378852725,
-    "Social (Proxy)": 0.01627125027062469
+    "Behavioural": 0.2737170864642764,
+    "Behavioural (Course Feedback)": 0.0007180373245056141,
+    "Behavioural (Navigation)": 0.01621408683258835,
+    "Behavioural (Planning)": 0.0027112049873622293,
+    "Behavioural (Task Completion)": 0.33924189317320025,
+    "Behavioural / Disengagement": 0.009012706715117651,
+    "Behavioural / Self-Regulation": 0.019524653232978764,
+    "Cognitive (Achievement)": 0.10854150658838978,
+    "Cognitive (Consistency)": 0.02037158009263767,
+    "Cognitive (Early Signal)": 0.021524377633696877,
+    "Cognitive (Performance)": 0.0909875218968244,
+    "Cognitive (Proxy)": 0.04900606528807318,
+    "Cognitive / Self-Regulation": 0.005856109350084805,
+    "Context (Course Structure)": 0.0059828007396931495,
+    "Demographic & Context (Static Baseline)": 0.01186177066376306,
+    "Social (Proxy)": 0.016101133134125103
   },
   "sedl_importance_share_75pct": {
-    "Academic History": 0.0009949672729233578,
-    "Academic Load": 0.002746862334641077,
-    "Behavioural": 0.24701249371041176,
-    "Behavioural (Navigation)": 0.013224988225108833,
-    "Behavioural (Planning)": 0.0037308062150704815,
-    "Behavioural (Task Completion)": 0.31275516541189874,
-    "Behavioural / Disengagement": 0.00882630352814815,
-    "Behavioural / Self-Regulation": 0.025390745942686536,
-    "Cognitive (Achievement)": 0.11159457225247656,
-    "Cognitive (Consistency)": 0.027971438813825366,
-    "Cognitive (Early Signal)": 0.029603583416769268,
-    "Cognitive (Performance)": 0.10344011777013848,
-    "Cognitive (Proxy)": 0.05211917855285479,
-    "Cognitive / Self-Regulation": 0.007310000829144967,
-    "Context (Course Structure)": 0.009472961412206084,
-    "Course Context": 0.0018798578920812142,
-    "Demographic": 0.006161658784197235,
-    "Demographic (Prior Knowledge)": 0.0011877353539127568,
-    "Demographic (Socio-Economic)": 0.0020655162974304625,
-    "Emotional / Feedback (Proxy)": 0.000732059666109588,
-    "Social (Proxy)": 0.021495029193965128
+    "Behavioural": 0.2453254973708893,
+    "Behavioural (Course Feedback)": 0.0007220075925482428,
+    "Behavioural (Navigation)": 0.014502831122509075,
+    "Behavioural (Planning)": 0.0037302706889089368,
+    "Behavioural (Task Completion)": 0.3128563205829766,
+    "Behavioural / Disengagement": 0.009237613023709658,
+    "Behavioural / Self-Regulation": 0.025526299402841342,
+    "Cognitive (Achievement)": 0.11452589797626861,
+    "Cognitive (Consistency)": 0.026811177388073953,
+    "Cognitive (Early Signal)": 0.029579359717917617,
+    "Cognitive (Performance)": 0.09803226912911149,
+    "Cognitive (Proxy)": 0.05259263733103056,
+    "Cognitive / Self-Regulation": 0.00724383233253172,
+    "Context (Course Structure)": 0.011473303746406448,
+    "Demographic & Context (Static Baseline)": 0.015889131354846778,
+    "Social (Proxy)": 0.0215142424942959
   },
   "sedl_importance_share_50pct": {
-    "Academic History": 0.002160892231144685,
-    "Academic Load": 0.0040757970538363155,
-    "Behavioural": 0.2000332417358359,
-    "Behavioural (Navigation)": 0.014245351623236884,
-    "Behavioural (Planning)": 0.005039026784105262,
-    "Behavioural (Task Completion)": 0.2606777368262421,
-    "Behavioural / Disengagement": 0.009538713401472592,
-    "Behavioural / Self-Regulation": 0.03346845721280904,
-    "Cognitive (Achievement)": 0.09297873599305637,
-    "Cognitive (Consistency)": 0.04278070312847526,
-    "Cognitive (Early Signal)": 0.04057092868450862,
-    "Cognitive (Performance)": 0.1467367729185567,
-    "Cognitive (Proxy)": 0.06575811732950634,
-    "Cognitive / Self-Regulation": 0.010656667417858416,
-    "Context (Course Structure)": 0.013334332882980892,
-    "Course Context": 0.0022374199198874024,
-    "Demographic": 0.00903931208065119,
-    "Demographic (Prior Knowledge)": 0.0019607265397083885,
-    "Demographic (Socio-Economic)": 0.0031406988917638224,
-    "Emotional / Feedback (Proxy)": 0.0005905596477665552,
-    "Social (Proxy)": 0.024636940926153858
+    "Behavioural": 0.20318960960897825,
+    "Behavioural (Course Feedback)": 0.0008076472358160351,
+    "Behavioural (Navigation)": 0.01379527309344284,
+    "Behavioural (Planning)": 0.00521418573193964,
+    "Behavioural (Task Completion)": 0.2632356230784501,
+    "Behavioural / Disengagement": 0.009902499181761585,
+    "Behavioural / Self-Regulation": 0.03386604213233923,
+    "Cognitive (Achievement)": 0.08343463763925892,
+    "Cognitive (Consistency)": 0.04062527331861964,
+    "Cognitive (Early Signal)": 0.040120805002828594,
+    "Cognitive (Performance)": 0.15253335926284697,
+    "Cognitive (Proxy)": 0.0656193293474368,
+    "Cognitive / Self-Regulation": 0.010251907633279385,
+    "Context (Course Structure)": 0.014164077316652396,
+    "Demographic & Context (Static Baseline)": 0.023597237778138908,
+    "Social (Proxy)": 0.02486358590309211
   },
   "sedl_importance_share_25pct": {
-    "Academic History": 0.004893421614927654,
-    "Academic Load": 0.008689840373597626,
-    "Behavioural": 0.15499907975139776,
-    "Behavioural (Navigation)": 0.018837119494454574,
-    "Behavioural (Planning)": 0.008899302530503922,
-    "Behavioural (Task Completion)": 0.14541461685004922,
-    "Behavioural / Disengagement": 0.007333329892159729,
-    "Behavioural / Self-Regulation": 0.052299806791884715,
-    "Cognitive (Achievement)": 0.043692646870317764,
-    "Cognitive (Consistency)": 0.0139112861521638,
-    "Cognitive (Early Signal)": 0.07483488251491557,
-    "Cognitive (Performance)": 0.26010767008442337,
-    "Cognitive (Proxy)": 0.08553044889685116,
-    "Cognitive / Self-Regulation": 0.014320318889003685,
-    "Context (Course Structure)": 0.015008135970815217,
-    "Course Context": 0.003509498410047227,
-    "Demographic": 0.015767807277957242,
-    "Demographic (Prior Knowledge)": 0.004801897370770125,
-    "Demographic (Socio-Economic)": 0.005775592688185632,
-    "Emotional / Feedback (Proxy)": 0.001094218946766718,
-    "Social (Proxy)": 0.03483876171753582
+    "Behavioural": 0.1528899545883265,
+    "Behavioural (Course Feedback)": 0.001102936120267487,
+    "Behavioural (Navigation)": 0.018586827197331006,
+    "Behavioural (Planning)": 0.008834064527585193,
+    "Behavioural (Task Completion)": 0.1451997298901703,
+    "Behavioural / Disengagement": 0.007190254937150621,
+    "Behavioural / Self-Regulation": 0.060034387084745996,
+    "Cognitive (Achievement)": 0.04270465788419292,
+    "Cognitive (Consistency)": 0.013762784175233534,
+    "Cognitive (Early Signal)": 0.07083475218112406,
+    "Cognitive (Performance)": 0.26129207668348614,
+    "Cognitive (Proxy)": 0.08641058386754058,
+    "Cognitive / Self-Regulation": 0.015215292022512143,
+    "Context (Course Structure)": 0.013865879274429989,
+    "Demographic & Context (Static Baseline)": 0.043359345247992925,
+    "Social (Proxy)": 0.03374456170359991
   }
 }

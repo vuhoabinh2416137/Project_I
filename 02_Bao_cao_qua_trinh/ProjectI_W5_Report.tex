@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\graphicspath{{../03_Code/Source_Code/reports/figures/}{../03_Code/Source_Code/}{../reports/figures/}{reports/figures/}{../}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 5}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.2mm, bottom=2.2mm
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 5}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Trích xuất 76 đặc trưng đa chiều theo Khung SEDL, kiểm soát tuyệt đối Zero Temporal Leakage qua 4 mốc snapshot (25\%, 50\%, 75\%, 100\%), loại trừ Target Leakage từ bài thi Exam, và đối sánh 92 cấu hình mô hình qua 3 định nghĩa Cohort}\\[1cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 15 / 11 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.5cm}
+
+\tableofcontents
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+\newpage
+
+\section{Tổng quan tiến độ tuần 5}
+Bảng~\ref{tab:w5_progress} tổng kết các hạng mục công việc đã hoàn thành trong Tuần 5:
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.3cm} Y >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai trong Tuần 5} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T5.1} & Trích xuất đặc trưng tương tác click hành vi (\texttt{total\_clicks}, \texttt{active\_days}, \texttt{clicks\_per\_day}, \texttt{click\_cv}, \texttt{active\_span\_days}) & HOÀN THÀNH \\
+\textbf{T5.2} & Phân tích 20 loại tài nguyên VLE (bao gồm \texttt{clicks\_glossary}), trích xuất độ đa dạng \texttt{activity\_diversity} và độ hỗn loạn Shannon \texttt{activity\_entropy} & HOÀN THÀNH \\
+\textbf{T5.3} & Trích xuất đặc trưng bài tập Coursework (\texttt{weighted\_avg\_score}, \texttt{earned\_weight\_score}, \texttt{first\_score}, \texttt{submission\_rate}) -- loại trừ 100\% bài thi \texttt{Exam} & HOÀN THÀNH \\
+\textbf{T5.4} & Trích xuất đặc trưng bối cảnh học tập \& nhân khẩu học (\texttt{studied\_credits}, \texttt{is\_repeat\_student}, \texttt{credit\_overload}, mã hóa thứ bậc) & HOÀN THÀNH \\
+\textbf{T5.5} & Mô hình hóa lát cắt thời gian cảnh báo sớm (Snapshots 25\%, 50\%, 75\%, 100\%) đảm bảo Zero Temporal Leakage tuyệt đối & HOÀN THÀNH \\
+\textbf{T5.6} & Quản lý động học 3 định nghĩa Cohort: Full ($N=32{,}593$), Pre-Course Active ($N=29{,}915$) và Dynamic Active Cohort tại từng mốc thời gian & HOÀN THÀNH \\
+\textbf{T5.7} & Phân tích và xếp hạng tầm quan trọng đặc trưng (Point-Biserial $r$, Cohen's $d$, Mutual Information, Random Forest Gini/Permutation) & HOÀN THÀNH \\
+\textbf{T5.8} & Thực nghiệm đối sánh 92 cấu hình mô hình (Random Forest, Logistic Regression, Decision Tree) qua các mốc thời gian và chiến lược chia tập & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ thực hiện các nhiệm vụ nghiên cứu trong Tuần 5.}
+\label{tab:w5_progress}
+\end{table}
+
+\section{Chi tiết kỹ thuật 4 nhóm đặc trưng Tuần 5 (T5.1 -- T5.4)}
+
+Dựa trên Khung Gắn kết Học tập Số (Student Engagement in Digital Learning -- SEDL; Bergdahl et al., 2024~\cite{bergdahl2024}; Bond \& Bedenlier, 2019~\cite{bond2019}; kế thừa Fredricks et al., 2004~\cite{fredricks2004}) trên dữ liệu OULAD~\cite{kuzilek2017}, không gian đặc trưng được mở rộng từ $p = 63$ đặc trưng cơ sở ban đầu ($64$ biến cơ sở sau mã hóa) lên $p = 76$ đặc trưng chuẩn hóa ($98$ biến đầu vào sau mã hóa One-Hot) theo 4 nhóm kỹ thuật trình bày chi tiết kèm biểu đồ phân tích riêng cho từng nhóm từ Mục 2.1 đến 2.4.
+
+\noindent\textbf{Khung Adapted 3D-SEDL + Context}: Khung SEDL đầy đủ tích hợp 4 chiều: Hành vi, Nhận thức, Xã hội và Cảm xúc~\cite{bergdahl2024,fredricks2004}. Vết tương tác clickstream của OULAD phản ánh trực tiếp 3 chiều quan sát được đầu tiên (cường độ/tính bền bỉ click và nộp bài; tiến trình điểm số; tương tác diễn đàn \texttt{forumng}, wiki \texttt{ouwiki}) kết hợp nhóm Bối cảnh nhân khẩu học (\textit{Demographic \& Context}). Trạng thái cảm xúc tức thời (hứng thú, âu lo) không thể quan sát trực tiếp nếu thiếu khảo sát tự khai báo (self-reports) hoặc thiết bị sinh trắc~\cite{bergdahl2024}; do đó toàn bộ danh mục 76 đặc trưng Tuần 5 được gán chuẩn theo \textbf{Adapted SEDL + Context} mà không gán nhãn giả cho chiều Cảm xúc.
+
+\subsection{Nhóm 5.1: Đặc trưng Tương tác Hành vi (Click-based Behavioral Engagement)}
+Nhóm đặc trưng đo lường nỗ lực học tập, tính kiên trì và nhịp độ phân bổ thời gian tính đến $T_{\text{cutoff}}$:
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \texttt{total\_clicks}, \texttt{active\_days}, \texttt{active\_days\_ratio}: Tổng lượt click, số ngày phát sinh tương tác ($\text{date} \le T_{\text{cutoff}}$) và tỷ lệ ngày học tập tích cực trong kỳ ($\text{active\_days\_in\_course} / \max(1, T_{\text{cutoff}})$).
+    \item \texttt{clicks\_per\_day}: Cường độ tương tác trung bình trên toàn bộ thời lượng đã trôi qua:
+    \begin{equation}
+    \text{clicks\_per\_day} = \frac{\text{total\_clicks}}{\max(1, T_{\text{cutoff}})}
+    \end{equation}
+    \item \texttt{daily\_click\_mean}, \texttt{click\_std}, \texttt{click\_cv}: Trung bình, độ lệch chuẩn (hiệu chỉnh bậc tự do mẫu $n - 1$) và hệ số biến thiên ($\text{CV} = \text{click\_std} / \text{daily\_click\_mean}$ nếu $\text{daily\_click\_mean} > 0$, ngược lại $0$) nhằm đo tính ổn định hoặc đột biến (học dồn cận hạn).
+    \item \texttt{active\_span\_days}: Khoảng thời gian duy trì gắn kết học tập giữa ngày học đầu tiên ($t_{\text{đầu}}$) và ngày học cuối cùng ($t_{\text{cuối}}$) tính đến $T_{\text{cutoff}}$:
+    \begin{equation}
+    \text{active\_span\_days} = \begin{cases} t_{\text{cuối}} - t_{\text{đầu}} + 1, & \text{active\_days} > 0 \\ 0, & \text{active\_days} = 0 \end{cases}
+    \end{equation}
+    Nhóm Not At-Risk duy trì gắn kết trung bình $162.8$ ngày (toàn khóa) so với $46.5$ ngày của nhóm At-Risk ($r = -0.777$, Cohen's $d = 2.470$).
+\end{itemize}
+
+Hình~\ref{fig:w5_group51} trực quan hóa phân bố đại diện của đặc trưng chuyên cần \texttt{active\_days\_ratio} giữa 4 nhóm kết quả học tập ngay tại mốc giữa kỳ (50\%):
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{reports/figures/21a_group51_active_days_ratio.png}
+\caption{Violin plot phân bố tỷ lệ ngày hoạt động (\texttt{active\_days\_ratio}) tại mốc 50\% theo 4 nhóm kết quả học tập cuối kỳ (\texttt{final\_result}) thuộc Nhóm 5.1.}
+\label{fig:w5_group51}
+\end{figure}
+
+\begin{monobox}[Điều rút ra từ Hình~\ref{fig:w5_group51} (Phân hóa tính chuyên cần ở giữa kỳ -- Nhóm 5.1)]
+Nhóm \texttt{Distinction} và \texttt{Pass} duy trì tỷ lệ ngày học tích cực cao ngay ở mốc 50\% (trung vị lần lượt đạt $0.427$ và $0.328$), trong khi nhóm \texttt{Fail} tụt xuống mức thấp (trung vị $0.130$) và nhóm \texttt{Withdrawn} co cụm sát $0$ (trung vị $0.037$). Sự phân tách rõ nét này xác nhận tính kiên trì tham gia theo ngày là dấu hiệu cảnh báo sớm quan trọng nhất của nhóm đặc trưng hành vi T5.1.
+\end{monobox}
+
+\subsection{Nhóm 5.2: Phân rã 20 Loại Tài nguyên VLE \& Đại diện Khung SEDL (T5.2)}
+
+Quy trình trích xuất bao phủ đầy đủ 20 loại tài nguyên trong bảng danh mục học liệu (\texttt{vle} của OULAD~\cite{kuzilek2017}, gồm \texttt{clicks\_\hspace{0pt}glossary}, \texttt{clicks\_\hspace{0pt}page}, \texttt{clicks\_\hspace{0pt}dataplus}, \texttt{clicks\_\hspace{0pt}ouwiki}, \texttt{clicks\_\hspace{0pt}oucollaborate}...), đồng thời tổng hợp thành các đặc trưng đại diện theo Khung SEDL~\cite{bergdahl2024}:
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Tổng click Nhận thức (\texttt{cognitive\_clicks})}: Tổng lượt tương tác vào các học liệu đòi hỏi xử lý nội dung học thuật (\texttt{oucontent}, \texttt{quiz}, \texttt{glossary}, \texttt{resource}, \texttt{url}, \texttt{subpage}, \texttt{page}, \texttt{dataplus}, \texttt{externalquiz}, \texttt{htmlactivity}), phân biệt rõ với các lượt click điều hướng chung hay trang chủ.
+    \item \textbf{Độ đa dạng học liệu (\texttt{activity\_diversity})}: Số loại tài nguyên đã khám phá ($0 \le \text{activity\_diversity} \le 20$). Tại mốc 25\%, nhóm Not At-Risk tiếp cận trung bình $8.03$ loại học liệu so với $5.54$ loại của nhóm At-Risk; tại mốc 100\%, khoảng cách này là $9.16$ so với $5.78$ loại (Cohen's $d = 1.050$~\cite{cohen1988}).
+    \item \textbf{Độ hỗn loạn Shannon Entropy (\texttt{activity\_entropy})}~\cite{shannon1948}: Định lượng theo lý thuyết thông tin của Shannon (1948)~\cite{shannon1948} mức độ cân đối trong việc phân bổ tương tác qua các loại học liệu:
+    \begin{equation}
+    H = \begin{cases} -\sum_{k=1}^{K} p_k \ln(p_k), & \text{total\_clicks} > 0 \quad (\text{với } p_k = \frac{\text{clicks}_k}{\text{total\_clicks}} > 0) \\ 0, & \text{total\_clicks} = 0 \end{cases}
+    \end{equation}
+    với $0 \le H \le \ln(20) \approx 2.996$. Nhóm Not At-Risk duy trì entropy cao ($1.46$--$1.49$) nhờ tương tác đa chiều (\texttt{oucontent}, \texttt{quiz}, \texttt{forumng}, \texttt{glossary}), trong khi nhóm At-Risk có entropy thấp ($1.10$--$1.11$) do hành vi nghèo nàn (chủ yếu chỉ truy cập \texttt{homepage}).
+\end{enumerate}
+
+Tổng hợp phân tích trực quan cho toàn bộ các đặc trưng Nhóm 5.2 được trình bày trong Hình~\ref{fig:w5_diversity}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{reports/figures/22_activity_diversity_and_entropy_analysis.png}
+\caption{Phân tích nhóm đặc trưng học liệu VLE (Nhóm 5.2): (A) Độ đa dạng tài nguyên (\texttt{activity\_diversity}); (B) Độ hỗn loạn Shannon (\texttt{activity\_entropy}) tại mốc 25\% và 100\%; (C) Tỷ lệ sinh viên có truy cập ($>0$ click) theo từng loại học liệu; và (D) Boxplot tổng lượt click nhận thức $\ln(1 + \texttt{cognitive\_clicks})$ theo kết quả học tập.}
+\label{fig:w5_diversity}
+\end{figure}
+
+\begin{monobox}[Điều rút ra từ Hình~\ref{fig:w5_diversity} (Đa dạng tài nguyên và tương tác nhận thức -- Nhóm 5.2)]
+\begin{itemize}[leftmargin=*, itemsep=1.5pt, topsep=1.5pt]
+    \item \textbf{(A) \& (B) Đa dạng và cân bằng truy cập học liệu}: Sinh viên \texttt{Not At-Risk} khai thác nhiều loại học liệu hơn ($9.16$ so với $5.78$ loại ở mốc 100\%, $d = 1.050$) và giữ Shannon Entropy ổn định ở mức cao ($1.46$--$1.49$ so với $1.10$--$1.11$ của \texttt{At-Risk}).
+    \item \textbf{(C) Tỷ lệ tiếp cận theo loại học liệu}: Nhóm \texttt{Not At-Risk} có tỷ lệ truy cập vượt trội trên các học liệu lõi (\texttt{resource}, \texttt{oucontent}, \texttt{forumng}, \texttt{url}, \texttt{quiz}) và học liệu đào sâu (\texttt{oucollaborate}, \texttt{ouwiki}, \texttt{glossary}).
+    \item \textbf{(D) Tương tác nhận thức giảm đơn điệu theo kết quả ($\ln(1 + \texttt{cognitive\_clicks})$)}: Trung vị giảm đều từ \texttt{Distinction} ($6.69$, $\sim 803$ clicks) $\rightarrow$ \texttt{Pass} ($6.33$, $\sim 560$ clicks) $\rightarrow$ \texttt{Fail} ($4.87$, $\sim 129$ clicks) $\rightarrow$ \texttt{Withdrawn} ($3.47$, $\sim 31$ clicks), khẳng định việc tách riêng nhóm click học liệu phản ánh thực chất mức đầu tư trí tuệ.
+\end{itemize}
+\end{monobox}
+
+\subsection{Nhóm 5.3: Đặc trưng Bài kiểm tra \& Tiến trình Điểm số (Assessment Trajectory -- T5.3)}
+
+\begin{monobox}[Nguyên tắc: Loại trừ Bài thi Cuối kỳ (Exam Strictly Excluded)]
+OULAD có 24 bài đánh giá \texttt{Exam} ở cuối khóa (ngày 240--261)~\cite{kuzilek2017}. Việc đưa điểm \texttt{Exam} vào dự báo gây Target Leakage nghiêm trọng~\cite{kaufman2012} và làm sai lệch tỷ lệ nộp bài. Quy trình xử lý Tuần 5 \textbf{loại bỏ 100\% bài thi \texttt{Exam} khỏi đặc trưng đầu vào}, chỉ tính toán trên 182 bài kiểm tra quá trình (Coursework: TMA và CMA) có $\text{date\_submitted} \le T_{\text{cutoff}}$.
+\end{monobox}
+
+Các đặc trưng học vụ chuẩn hóa toán học trong Nhóm 5.3 bao gồm (loại trừ 100\% bài thi \texttt{Exam} và áp dụng quy tắc lọc bài chuyển điểm \texttt{is\_banked == 1} chỉ giữ lại khi đã phát sinh bài kiểm tra có ngày hạn chuẩn $\text{date} \le T_{\text{cutoff}}$ nhằm tránh rò rỉ nhãn tương lai~\cite{kaufman2012}; riêng học phần \texttt{GGG\_2014B} có $N_{\text{đến hạn}} = 0$ tại mốc 25\% được gán chuẩn $\text{submission\_rate} = 0.0$):
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \texttt{first\_score} (\textbf{Cognitive Early Signal}): Điểm của bài kiểm tra quá trình đầu tiên sinh viên thực sự nộp ($\text{date\_submitted} \le T_{\text{cutoff}}$, không phụ thuộc là TMA hay CMA), đóng vai trò tín hiệu nhận thức sớm ngay ở giai đoạn đầu khóa.
+    \item \texttt{weighted\_avg\_score} (\textbf{Cognitive Performance}): Điểm trung bình có trọng số của các bài Coursework hợp lệ tính đến $T_{\text{cutoff}}$:
+    \begin{equation}
+    \text{weighted\_avg\_score} = \begin{cases} \dfrac{\sum_{i \in \text{Graded}} \mathrm{score}_i \times \mathrm{weight}_i}{\sum_{i \in \text{Graded}} \mathrm{weight}_i}, & \sum_{i \in \text{Graded}} \mathrm{weight}_i > 0 \\ 0, & \sum_{i \in \text{Graded}} \mathrm{weight}_i = 0 \end{cases}
+    \end{equation}
+    \item \texttt{earned\_weight\_score} (\textbf{Cognitive Achievement}): Điểm tích lũy thực tế trên thang 100 của học phần tính đến $T_{\text{cutoff}}$:
+    \begin{equation}
+    \text{earned\_weight\_score} = \frac{\sum_{i \in \text{Graded}} \mathrm{score}_i \times \mathrm{weight}_i}{100}
+    \end{equation}
+    Tại mốc 25\%, nhóm Not At-Risk tích lũy $15.61\%$ so với $6.42\%$ của nhóm At-Risk; tại mốc 100\%, con số này là $65.57\%$ so với $14.33\%$ ($r = -0.739$, Cohen's $d = 2.197$).
+    \item \texttt{num\_submissions\_raw} (\textbf{Behavioural Task Volume}): Tổng số lượt nộp bài Coursework thực tế tính đến $T_{\text{cutoff}}$ (không tính bài bảo lưu \texttt{is\_banked}).
+    \item \texttt{submission\_rate} (\textbf{Behavioural Task Completion}): Chuẩn hóa tỷ lệ nộp bài giữa số lượt nộp hợp lệ ($N_{\text{đã nộp}}$) với số bài Coursework thực tế đã đến hạn tại $T_{\text{cutoff}}$ ($N_{\text{đến hạn}}$):
+    \begin{equation}
+    \text{submission\_rate} = \min\left(1, \frac{N_{\text{đã nộp}}}{\max(1, N_{\text{đến hạn}})}\right), \quad (\text{bằng } 0 \text{ nếu } N_{\text{đến hạn}} = 0)
+    \end{equation}
+    \item \texttt{course\_progress\_submission\_rate} (\textbf{Behavioural Task Completion}): Tỷ lệ nộp bài so với tổng số bài Coursework toàn học phần ($N_{\text{tổng}}$):
+    \begin{equation}
+    \text{course\_progress\_submission\_rate} = \min\left(1, \frac{N_{\text{đã nộp}}}{\max(1, N_{\text{tổng}})}\right)
+    \end{equation}
+\end{itemize}
+
+\noindent\textbf{Cơ chế đồng quy tại mốc 100\%}: Ở cuối khóa, mọi bài Coursework đều đã đến hạn ($N_{\text{đến hạn}} \equiv N_{\text{tổng}}$), nên $\text{submission\_rate} \equiv \text{course\_progress\_submission\_rate}$ ($r = -0.812$, $d = 2.784$). Tại các mốc sớm (25\%, 50\%), \texttt{submission\_rate} đo lường tính tuân thủ hạn nộp tức thời ($r = -0.526, d = 1.238$ tại 25\% Dynamic Active), còn \texttt{course\_progress\_submission\_rate} đo tiến độ đường dài so với toàn khóa ($r = -0.500, d = 1.156$), cung cấp hai tín hiệu bổ trợ cho mô hình cảnh báo sớm. Diễn biến điểm số, tỷ lệ nộp bài và phân bố tín hiệu sớm \texttt{first\_score} được minh họa tại Hình~\ref{fig:w5_assessment}:
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{reports/figures/23_assessment_trajectory_and_weighted_scores.png}
+\caption{Phân tích nhóm đặc trưng đánh giá Coursework (Nhóm 5.3): (A) Điểm trọng số tích lũy (\texttt{earned\_weight\_score}); (B) Điểm trung bình trọng số (\texttt{weighted\_avg\_score}); (C) Tỷ lệ nộp bài đúng tiến độ (\texttt{submission\_rate}) qua 4 mốc cắt; và (D) Phân phối KDE điểm bài kiểm tra đầu tiên (\texttt{first\_score}) tại mốc 25\%.}
+\label{fig:w5_assessment}
+\end{figure}
+
+\begin{monobox}[Điều rút ra từ Hình~\ref{fig:w5_assessment} (Quỹ đạo điểm số và tín hiệu bài đầu tiên -- Nhóm 5.3)]
+\begin{itemize}[leftmargin=*, itemsep=1.5pt, topsep=1.5pt]
+    \item \textbf{(A) -- (C) Phân tách lũy tiến qua 4 lát cắt}: Điểm tích lũy \texttt{earned\_weight\_score} tách biệt mạnh mẽ giữa \texttt{Not At-Risk} và \texttt{At-Risk} ($15.61\%$ vs $6.42\%$ ở mốc 25\%; $65.57\%$ vs $14.33\%$ ở mốc 100\%, $d = 2.197$). Đồng thời, \texttt{Distinction} và \texttt{Pass} giữ \texttt{submission\_rate} trên $90\%$ xuyên suốt học kỳ, trong khi \texttt{Fail} và \texttt{Withdrawn} sụt giảm liên tục về tỷ lệ hoàn thành bài đúng hạn.
+    \item \textbf{(D) Tín hiệu sớm từ bài kiểm tra đầu tiên (\texttt{first\_score} -- mốc 25\%)}: Trên nhóm sinh viên có bài nộp đầu tiên trong 1/4 chặng đầu khóa học, phân phối \texttt{Not At-Risk} lệch cao về vùng điểm khá--giỏi (trung vị $80.0$; trung bình $77.7$), còn \texttt{At-Risk} dịch trái rõ rệt (trung vị $70.0$; trung bình $66.2$) với phần đuôi dày dưới ngưỡng $60$ điểm.
+\end{itemize}
+\end{monobox}
+
+\subsection{Nhóm 5.4: Bối cảnh Học tập (Context -- T5.4)}
+Nhóm đặc trưng phản ánh nền tảng và áp lực học vụ đầu kỳ (có sẵn ngay từ ngày 0 trước khi phát sinh log tương tác):
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \texttt{studied\_credits} và \texttt{credit\_overload}: Tổng số tín chỉ đăng ký học đồng thời và biến cờ nhị phân đánh dấu tình trạng quá tải học tập ($1$ nếu $\text{studied\_credits} > 60$, ngược lại $0$). Ngưỡng $60$ tín chỉ được lựa chọn dựa trên ba cơ sở kết hợp: (i) theo quy chuẩn học vụ của Đại học Mở Vương quốc Anh (The Open University~\cite{openuniversity_credits}), $60$ tín chỉ là mức tải chuẩn của hệ học bán thời gian (\textit{part-time} -- chiếm đa số sinh viên OULAD~\cite{kuzilek2017}), vượt mốc này tương ứng với tải học tăng nặng tiến tới mức toàn thời gian ($120$ tín chỉ); (ii) về mặt thống kê phân phối trên toàn bộ OULAD ($N=32{,}593$), $60$ tín chỉ vừa là giá trị phổ biến nhất (\textit{mode}, $51.4\%$, $n=16{,}751$) vừa là trung vị ($\text{median}=Q_1=60$), tách rõ $63.1\%$ sinh viên học mức chuẩn ($\le 60$) khỏi $36.9\%$ vượt tải ($>60$); và (iii) về mặt thực nghiệm, ngay khi vượt mốc $60$ tín chỉ, tỷ lệ \texttt{At-Risk} nhảy vọt từ $48.2\%$ lên $60.7\%$ ($+12.5$ điểm \%), trong đó tỷ lệ rút môn (\texttt{Withdrawn}) tăng mạnh từ $25.4\%$ lên $41.1\%$.
+    \item \texttt{num\_of\_prev\_attempts} và \texttt{is\_repeat\_student}: Số lần đã thi/học lại học phần trước đó và biến cờ nhị phân đánh dấu sinh viên học lại ($1$ nếu $\text{num\_of\_prev\_attempts} > 0$, ngược lại $0$).
+\end{itemize}
+
+Tác động kết hợp của hai biến bối cảnh học vụ (\texttt{is\_repeat\_student} và \texttt{credit\_overload}) lên tỷ lệ \texttt{At-Risk} được trực quan hóa tại Hình~\ref{fig:w5_context}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{reports/figures/21b_group54_context_at_risk_rates.png}
+\caption{Tỷ lệ sinh viên thuộc nhóm Nguy cơ (\texttt{At-Risk}) theo 4 tầng kết hợp tiền sử học lại và tình trạng quá tải tín chỉ ngay từ ngày 0 (Nhóm 5.4).}
+\label{fig:w5_context}
+\end{figure}
+
+\begin{monobox}[Điều rút ra từ Hình~\ref{fig:w5_context} (Rủi ro nền tảng cộng hưởng từ bối cảnh đầu kỳ -- Nhóm 5.4)]
+Tỷ lệ \texttt{At-Risk} tăng đơn điệu qua 4 tầng rủi ro ngay từ ngày 0 trước khi phát sinh dữ liệu tương tác: $46.5\%$ ($n=18{,}712$; học lần đầu, $\le 60$ tín chỉ) $\rightarrow 58.9\%$ ($n=9{,}709$; quá tải $>60$ tín chỉ, $+12.4$ điểm \%) $\rightarrow 65.3\%$ ($n=1{,}856$; học lại, $\le 60$ tín chỉ) $\rightarrow 68.2\%$ ($n=2{,}316$; rủi ro kép học lại \& quá tải). Kết quả này khẳng định vai trò bổ trợ thiết yếu của Nhóm 5.4 khi dấu vết tương tác đầu kỳ còn mỏng.
+\end{monobox}
+
+\section{Ràng buộc Zero Temporal Leakage và Động học 3 Cohort (T5.5 \& T5.6)}
+
+\subsection{Cơ chế Lát cắt Thời gian (Temporal Snapshots)}
+Theo thiết kế lát cắt theo phần trăm thời lượng khóa học của Adnan et al. (2021)~\cite{adnan2021} và Hlosta et al. (2017)~\cite{hlosta2017}, tại mỗi mốc thời lượng $c \in \{0.25, 0.50, 0.75, 1.00\}$, ngày chốt dữ liệu của từng học phần được xác định:
+\begin{equation}
+T_{\text{cutoff}} = \text{module\_presentation\_length} \times c
+\end{equation}
+(tương ứng $60$--$67$ ngày tại 25\%, $120$--$134$ ngày tại 50\%, $180$--$201$ ngày tại 75\% và $240$--$269$ ngày tại 100\%). Tuân thủ chặt chẽ nguyên lý chống rò rỉ dữ liệu thời gian của Kaufman et al. (2012)~\cite{kaufman2012}, mọi click và bài nộp phát sinh sau $T_{\text{cutoff}}$ bị loại bỏ hoàn toàn. Kết quả kiểm định tính toàn vẹn thời gian xác nhận 100\% bản ghi tương tác và bài nộp tại mọi lát cắt đều không vi phạm ràng buộc thời gian (0 trường hợp rò rỉ dữ liệu tương lai).
+
+\subsection{Động học 3 Định nghĩa Cohort}
+Nghiên cứu thiết lập và theo dõi sự thu hẹp tự nhiên của nhóm sinh viên đang theo học (chi tiết tại Bảng~\ref{tab:w5_cohort} và biểu đồ tiến triển hiệu năng tại Hình~\ref{fig:w5_progression}):
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Full Cohort ($N = 32{,}593$)}: Giữ toàn bộ bản ghi, tỷ lệ At-Risk nền cố định $52.80\%$.
+    \item \textbf{Pre-Course Active Cohort ($N = 29{,}915$)}: Lọc bỏ $2{,}678$ bản ghi đã rút môn trước ngày mở lớp ($82.6\%$ có 0 click VLE).
+    \item \textbf{Dynamic Snapshot Active Cohort}: Chỉ giữ các sinh viên còn đang học tại mốc dự đoán (\texttt{date\_\hspace{0pt}unregistration} $> T_{\text{cutoff}}$ hoặc chưa rút môn).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{4.2cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.3cm} Y@{}}
+\toprule
+\textbf{Chỉ số Động học Cohort} & \textbf{Mốc 25\%} & \textbf{Mốc 50\%} & \textbf{Mốc 75\%} & \textbf{Mốc 100\% (Cuối khóa)} \\
+\midrule
+Quy mô Dynamic Active ($N$) & $26{,}248$ & $24{,}601$ & $23{,}159$ & $22{,}522$ \\
+Số SV đã rút môn trước mốc cắt & $6{,}345$ ($19.47\%$) & $7{,}992$ ($24.52\%$) & $9{,}434$ ($28.94\%$) & $10{,}071$ ($30.90\%$) \\
+Tỷ lệ At-Risk thực tế & $\mathbf{41.39\%}$ & $\mathbf{37.46\%}$ & $\mathbf{33.57\%}$ & $\mathbf{31.69\%}$ \\
+Số ca Fail tương lai cần phát hiện ($^*$) & $7{,}044$ & $7{,}044$ & $7{,}043$ & $7{,}043$ \\
+Số ca Withdrawn tiếp tục rút sau mốc & $3{,}819$ & $2{,}172$ & $731$ & $94$ \\
+Total Clicks (Not At-Risk / At-Risk) & $755.6$ / $290.5$ & $1{,}175.5$ / $366.4$ & $1{,}670.1$ / $419.1$ & $2{,}068.2$ / $452.4$ \\
+Earned Weight (Not At-Risk / At-Risk) & $15.61\%$ / $6.42\%$ & $36.84\%$ / $10.99\%$ & $57.90\%$ / $13.57\%$ & $65.57\%$ / $14.33\%$ \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\textit{Ghi chú ($^*$): Số ca Fail giảm từ $7,044$ xuống $7,043$ tại mốc 75\% do sinh viên mã số 554243 (\texttt{BBB\_2013J}) rút môn vào ngày 166 (nằm giữa mốc 50\% và 75\%), nên tại mốc 75\% bị loại khỏi Dynamic Active Cohort theo đúng tiêu chí $\text{date\_unregistration} > T_{\text{cutoff}}$.}
+\end{minipage}
+\caption{Động học số lượng sinh viên và sự phân hóa tương tác theo 4 lát cắt thời gian.}
+\label{tab:w5_cohort}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{reports/figures/24_snapshot_progression_25_50_75_100.png}
+\caption{Sự tiến triển của hiệu năng dự báo (Test ROC-AUC, Group-Stratified Split) qua 4 lát cắt thời gian 25\%, 50\%, 75\%, 100\% và giữa 3 định nghĩa Cohort.}
+\label{fig:w5_progression}
+\end{figure}
+
+\section{Phân tích Tầm quan trọng Đặc trưng (Feature Importance -- T5.7)}
+
+Để đánh giá toàn diện sức mạnh phân biệt của từng đặc trưng bên cạnh tương quan tuyến tính Point-Biserial $r$ và cỡ hiệu ứng Cohen's $d$~\cite{cohen1988}, nghiên cứu sử dụng hai thước đo bổ trợ trong chuỗi Bảng~\ref{tab:top_features_25}--\ref{tab:top_features_100}:
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Thông tin tương hỗ (\texttt{Mutual Info} -- Mutual Information)}~\cite{shannon1948,kraskov2004}: Là thước đo lý thuyết thông tin~\cite{shannon1948} (ước lượng phi tham số bằng phương pháp láng giềng gần nhất Kraskov et al., 2004~\cite{kraskov2004} qua Scikit-learn~\cite{pedregosa2011}) định lượng mức độ giảm độ bất định (entropy) của nhãn mục tiêu $Y$ (\texttt{at\_risk}) khi biết giá trị của đặc trưng $X$:
+    \begin{equation}
+    I(X; Y) = \iint p(x, y) \ln\left(\frac{p(x, y)}{p(x)p(y)}\right) dx\,dy \ge 0
+    \end{equation}
+    Giá trị \texttt{Mutual Info} bằng $0$ khi $X$ và $Y$ độc lập thống kê; giá trị càng lớn chứng tỏ đặc trưng càng mang nhiều thông tin phân tách hai nhóm sinh viên. Khác với tương quan tuyến tính $r$, \texttt{Mutual Info} nắm bắt được cả các mối quan hệ phụ thuộc phi tuyến đơn biến mà không phụ thuộc vào mô hình học máy cụ thể.
+    \item \textbf{Độ quan trọng Gini của Rừng ngẫu nhiên (\texttt{RF Gini} -- Mean Decrease in Impurity)}~\cite{breiman2001}: Đo lường tổng mức giảm độ tạp chất Gini ($\Delta \text{Gini}$) có trọng số theo tỷ lệ mẫu tại mọi nút phân nhánh sử dụng đặc trưng $X$, tính trung bình trên toàn bộ các cây quyết định trong mô hình Random Forest~\cite{breiman2001} và chuẩn hóa sao cho tổng trọng số của tất cả đặc trưng bằng $1.0$. Chỉ số này phản ánh sức mạnh phân loại thực tế của đặc trưng trong không gian đa biến (khi kết hợp tương tác chéo với các biến khác) tại từng lát cắt thời gian ($25\%$, $50\%$, $75\%$ và $100\%$).
+\end{itemize}
+
+Để theo dõi đầy đủ sự dịch chuyển vai trò của từng đặc trưng theo tiến độ khóa học, 4 bảng riêng biệt dưới đây (Bảng~\ref{tab:top_features_25}--\ref{tab:top_features_100}, cùng biểu đồ xếp hạng trực quan tại Hình~\ref{fig:w5_importance}) trình bày Top 10 đặc trưng dẫn đầu tại từng lát cắt $25\%$, $50\%$, $75\%$ và $100\%$:
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash\small}p{0.8cm} >{\raggedright\arraybackslash\small}p{4.3cm} >{\raggedright\arraybackslash\small}Y >{\centering\arraybackslash\small}p{1.55cm} >{\centering\arraybackslash\small}p{1.35cm} >{\centering\arraybackslash\small}p{1.45cm} >{\centering\arraybackslash\small}p{1.45cm}@{}}
+\toprule
+\textbf{Hạng} & \textbf{Tên đặc trưng} & \textbf{Nhóm / SEDL} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} \\
+\midrule
+1 & \texttt{\small weighted\_avg\_score} & 5.3 / Cognitive (Performance) & $-0.380$ & $0.837$ & $0.208$ & $\mathbf{0.0756}$ \\
+2 & \texttt{\small max\_score} & 5.3 / Cognitive (Performance) & $-0.372$ & $0.818$ & $0.194$ & $\mathbf{0.0730}$ \\
+3 & \texttt{\small avg\_score} & 5.3 / Cognitive (Performance) & $-0.363$ & $0.793$ & $0.199$ & $\mathbf{0.0649}$ \\
+4 & \texttt{\small course\_progress\_}\newline\texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.500$ & $1.156$ & $0.204$ & $\mathbf{0.0552}$ \\
+5 & \texttt{\small min\_score} & 5.3 / Cognitive (Performance) & $-0.292$ & $0.623$ & $0.199$ & $\mathbf{0.0478}$ \\
+6 & \texttt{\small earned\_weight\_score} & 5.3 / Cognitive (Achievement) & $-0.486$ & $1.114$ & $0.163$ & $0.0427$ \\
+7 & \texttt{\small tma1\_score} & 5.3 / Cognitive (Early Signal) & $-0.240$ & $0.508$ & $0.179$ & $0.0415$ \\
+8 & \texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.526$ & $1.238$ & $0.164$ & $0.0404$ \\
+9 & \texttt{\small active\_span\_days} & 5.1 / Behavioural & $-0.512$ & $1.195$ & $0.161$ & $0.0365$ \\
+10 & \texttt{\small active\_days\_ratio} & 5.1 / Behavioural & $-0.479$ & $1.092$ & $0.165$ & $0.0308$ \\
+\bottomrule
+\end{tabularx}
+\caption{Top 10 đặc trưng có mức độ phân biệt cao nhất tại Mốc Cảnh báo sớm 25\% ($T \approx 60\text{--}67$ ngày, danh mục 76 đặc trưng Tuần 5).}
+\label{tab:top_features_25}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash\small}p{0.8cm} >{\raggedright\arraybackslash\small}p{4.3cm} >{\raggedright\arraybackslash\small}Y >{\centering\arraybackslash\small}p{1.55cm} >{\centering\arraybackslash\small}p{1.35cm} >{\centering\arraybackslash\small}p{1.45cm} >{\centering\arraybackslash\small}p{1.45cm}@{}}
+\toprule
+\textbf{Hạng} & \textbf{Tên đặc trưng} & \textbf{Nhóm / SEDL} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} \\
+\midrule
+1 & \texttt{\small active\_span\_days} & 5.1 / Behavioural & $-0.640$ & $1.666$ & $0.269$ & $\mathbf{0.0951}$ \\
+2 & \texttt{\small earned\_weight\_score} & 5.3 / Cognitive (Achievement) & $-0.626$ & $1.607$ & $0.251$ & $\mathbf{0.0834}$ \\
+3 & \texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.672$ & $1.815$ & $0.300$ & $\mathbf{0.0761}$ \\
+4 & \texttt{\small course\_progress\_}\newline\texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.642$ & $1.676$ & $0.306$ & $\mathbf{0.0713}$ \\
+5 & \texttt{\small num\_submissions\_raw} & 5.3 / Behavioural (Task Completion) & $-0.584$ & $1.443$ & $0.252$ & $\mathbf{0.0628}$ \\
+6 & \texttt{\small weighted\_avg\_score} & 5.3 / Cognitive (Performance) & $-0.430$ & $0.970$ & $0.266$ & $0.0532$ \\
+7 & \texttt{\small num\_submissions} & 5.3 / Behavioural (Task Completion) & $-0.585$ & $1.446$ & $0.254$ & $0.0466$ \\
+8 & \texttt{\small score\_std} & 5.3 / Cognitive (Consistency) & $-0.252$ & $0.523$ & $0.249$ & $0.0406$ \\
+9 & \texttt{\small max\_score} & 5.3 / Cognitive (Performance) & $-0.442$ & $1.005$ & $0.240$ & $0.0376$ \\
+10 & \texttt{\small avg\_score} & 5.3 / Cognitive (Performance) & $-0.419$ & $0.940$ & $0.256$ & $0.0321$ \\
+\bottomrule
+\end{tabularx}
+\caption{Top 10 đặc trưng có mức độ phân biệt cao nhất tại Mốc Giữa kỳ 50\% ($T \approx 120\text{--}134$ ngày, danh mục 76 đặc trưng Tuần 5).}
+\label{tab:top_features_50}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash\small}p{0.8cm} >{\raggedright\arraybackslash\small}p{4.3cm} >{\raggedright\arraybackslash\small}Y >{\centering\arraybackslash\small}p{1.55cm} >{\centering\arraybackslash\small}p{1.35cm} >{\centering\arraybackslash\small}p{1.45cm} >{\centering\arraybackslash\small}p{1.45cm}@{}}
+\toprule
+\textbf{Hạng} & \textbf{Tên đặc trưng} & \textbf{Nhóm / SEDL} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} \\
+\midrule
+1 & \texttt{\small earned\_weight\_score} & 5.3 / Cognitive (Achievement) & $-0.705$ & $1.990$ & $0.330$ & $\mathbf{0.1145}$ \\
+2 & \texttt{\small active\_span\_days} & 5.1 / Behavioural & $-0.725$ & $2.111$ & $0.371$ & $\mathbf{0.1125}$ \\
+3 & \texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.750$ & $2.270$ & $0.388$ & $\mathbf{0.0966}$ \\
+4 & \texttt{\small course\_progress\_}\newline\texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.748$ & $2.258$ & $0.389$ & $\mathbf{0.0955}$ \\
+5 & \texttt{\small num\_submissions\_raw} & 5.3 / Behavioural (Task Completion) & $-0.667$ & $1.795$ & $0.334$ & $\mathbf{0.0660}$ \\
+6 & \texttt{\small num\_submissions} & 5.3 / Behavioural (Task Completion) & $-0.668$ & $1.798$ & $0.336$ & $0.0526$ \\
+7 & \texttt{\small active\_days\_ratio} & 5.1 / Behavioural & $-0.604$ & $1.517$ & $0.287$ & $0.0404$ \\
+8 & \texttt{\small weighted\_avg\_score} & 5.3 / Cognitive (Performance) & $-0.437$ & $0.991$ & $0.295$ & $0.0341$ \\
+9 & \texttt{\small active\_days\_in\_course} & 5.1 / Behavioural & $-0.606$ & $1.527$ & $0.270$ & $0.0306$ \\
+10 & \texttt{\small score\_std} & 5.3 / Cognitive (Consistency) & $-0.274$ & $0.570$ & $0.307$ & $0.0268$ \\
+\bottomrule
+\end{tabularx}
+\caption{Top 10 đặc trưng có mức độ phân biệt cao nhất tại Mốc Tiền cuối khóa 75\% ($T \approx 180\text{--}201$ ngày, danh mục 76 đặc trưng Tuần 5).}
+\label{tab:top_features_75}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash\small}p{0.8cm} >{\raggedright\arraybackslash\small}p{4.3cm} >{\raggedright\arraybackslash\small}Y >{\centering\arraybackslash\small}p{1.55cm} >{\centering\arraybackslash\small}p{1.35cm} >{\centering\arraybackslash\small}p{1.45cm} >{\centering\arraybackslash\small}p{1.45cm}@{}}
+\toprule
+\textbf{Hạng} & \textbf{Tên đặc trưng} & \textbf{Nhóm / SEDL} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} \\
+\midrule
+1 & \texttt{\small course\_progress\_}\newline\texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.812$ & $2.784$ & $0.448$ & $\mathbf{0.1383}$ \\
+2 & \texttt{\small active\_span\_days} & 5.1 / Behavioural & $-0.777$ & $2.470$ & $0.424$ & $\mathbf{0.1259}$ \\
+3 & \texttt{\small earned\_weight\_score} & 5.3 / Cognitive (Achievement) & $-0.739$ & $2.197$ & $0.373$ & $\mathbf{0.1085}$ \\
+4 & \texttt{\small submission\_rate} & 5.3 / Behavioural (Task Completion) & $-0.812$ & $2.784$ & $0.446$ & $\mathbf{0.0858}$ \\
+5 & \texttt{\small num\_submissions\_raw} & 5.3 / Behavioural (Task Completion) & $-0.700$ & $1.961$ & $0.365$ & $\mathbf{0.0624}$ \\
+6 & \texttt{\small num\_submissions} & 5.3 / Behavioural (Task Completion) & $-0.700$ & $1.965$ & $0.365$ & $0.0512$ \\
+7 & \texttt{\small active\_days\_ratio} & 5.1 / Behavioural & $-0.633$ & $1.636$ & $0.313$ & $0.0412$ \\
+8 & \texttt{\small active\_days\_in\_course} & 5.1 / Behavioural & $-0.635$ & $1.648$ & $0.303$ & $0.0393$ \\
+9 & \texttt{\small max\_score} & 5.3 / Cognitive (Performance) & $-0.487$ & $1.136$ & $0.264$ & $0.0285$ \\
+10 & \texttt{\small weighted\_avg\_score} & 5.3 / Cognitive (Performance) & $-0.436$ & $0.988$ & $0.302$ & $0.0276$ \\
+\bottomrule
+\end{tabularx}
+\caption{Top 10 đặc trưng có mức độ phân biệt cao nhất tại Mốc Toàn khóa 100\% ($T \approx 240\text{--}269$ ngày, danh mục 76 đặc trưng Tuần 5).}
+\label{tab:top_features_100}
+
+\end{table}
+
+\begin{monobox}[Động thái Chuyển dịch Trọng tâm Sư phạm qua 4 Lát cắt (25\% $\rightarrow$ 50\% $\rightarrow$ 75\% $\rightarrow$ 100\%)]
+Thực nghiệm trên cả 4 lát cắt xác nhận quy luật chuyển dịch nhất quán giữa các nhóm đặc trưng:
+\begin{enumerate}[itemsep=1.5pt,topsep=1.5pt]
+    \item \textbf{Ở mốc Cảnh báo sớm 25\% (Bảng~\ref{tab:top_features_25})}: Các biến \textbf{Chất lượng Nhận thức} (\texttt{weighted\_avg\_score}, \texttt{max\_score}, \texttt{avg\_score}, \texttt{min\_score}, \texttt{tma1\_score}) chiếm ưu thế trong nhóm điểm số, đưa Nhóm 5.3 đạt tỷ trọng $60.73\%$ tổng RF Gini (Nhóm 5.1 chiếm $16.05\%$, Nhóm 5.2 chiếm $15.51\%$ và Nhóm 5.4 đạt $5.22\%$).
+    \item \textbf{Giai đoạn chuyển tiếp 50\% $\rightarrow$ 75\% (Bảng~\ref{tab:top_features_50} \& \ref{tab:top_features_75})}: \texttt{active\_span\_days} ($0.0951 \rightarrow 0.1125$) và \texttt{earned\_weight\_score} ($0.0834 \rightarrow 0.1145$) vươn lên dẫn đầu, kéo tỷ trọng Nhóm 5.1 tăng mạnh ($20.89\% \rightarrow 24.98\%$) trong khi Nhóm 5.3 duy trì $63.21\% \rightarrow 62.35\%$.
+    \item \textbf{Ở mốc Cuối khóa 100\% (Bảng~\ref{tab:top_features_100})}: Ba trụ cột \texttt{course\_progress\_submission\_rate} ($0.1383$), \texttt{active\_span\_days} ($0.1259$) và \texttt{earned\_weight\_score} ($0.1085$) chi phối tuyệt đối; Nhóm 5.1 đạt $27.70\%$, Nhóm 5.2 giảm còn $8.79\%$, Nhóm 5.3 đạt $61.19\%$, còn Bối cảnh đầu kỳ (Nhóm 5.4) giảm dần từ $5.22\%$ xuống $1.46\%$.
+\end{enumerate}
+\end{monobox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{reports/figures/25_preliminary_feature_importance_ranking.png}
+\caption{Xếp hạng Top 20 đặc trưng phân biệt mạnh nhất theo Random Forest Gini Importance và tương quan Point-Biserial $r$ tại mốc 25\% và 100\%.}
+\label{fig:w5_importance}
+\end{figure}
+
+\section{Đối sánh Thực nghiệm Học máy Độc lập (T5.8)}
+
+Nghiên cứu đã thực hiện 92 cấu hình thực nghiệm học máy độc lập trên tập Test ($N = 4,889$ ở Full Cohort) sử dụng Scikit-learn~\cite{pedregosa2011} với các thuật toán Logistic Regression~\cite{cox1958}, Random Forest~\cite{breiman2001} và Decision Tree~\cite{breiman1984} qua 4 lát cắt thời gian~\cite{adnan2021}, 3 định nghĩa Cohort và 2 chiến lược chia tập. Trong đó, Bảng~\ref{tab:ml_benchmark_full} (\textbf{Full Cohort}) và Bảng~\ref{tab:ml_benchmark_active} (\textbf{Dynamic Snapshot Active Cohort}) trình bày chi tiết đối sánh hai thuật toán đại diện đạt hiệu năng cao nhất là Logistic Regression và Random Forest giữa Bộ đặc trưng Cơ sở Tuần 3--4 ($64$ biến đầu vào sau mã hóa) và Bộ đặc trưng Mở rộng Tuần 5 ($76$ đặc trưng chuẩn hóa, $98$ biến đầu vào sau mã hóa) dưới cùng chiến lược \textbf{Group-Stratified Split theo \texttt{id\_student}} (triệt tiêu rò rỉ nhóm~\cite{kaufman2012} cho $3,538$ sinh viên học nhiều môn), đánh giá qua ROC-AUC~\cite{fawcett2006}:
+
+\subsection{Kết quả Thực nghiệm trên Full Cohort \texorpdfstring{($N = 32{,}593$)}{(N = 32,593)}}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{1.3cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.6cm} c c c c c Y@{}}
+\toprule
+\textbf{Mốc} & \textbf{Thuật toán} & \textbf{Bộ đặc trưng} & \textbf{Test Acc} & \textbf{Bal-Acc} & \textbf{Test Prec} & \textbf{Test Rec} & \textbf{Test F1} & \textbf{Test AUC} \\
+\midrule
+\multirow{4}{*}{\textbf{25\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.8022$ & $0.8049$ & $0.8520$ & $0.7567$ & $0.8016$ & $0.8873$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8166}$ & $\mathbf{0.8189}$ & $\mathbf{0.8622}$ & $\mathbf{0.7766}$ & $\mathbf{0.8172}$ & $\mathbf{0.8947}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.8082$ & $0.8115$ & $0.8672$ & $0.7518$ & $0.8054$ & $0.8880$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8157}$ & $\mathbf{0.8190}$ & $\mathbf{0.8738}$ & $\mathbf{0.7608}$ & $\mathbf{0.8134}$ & $\mathbf{0.8911}$ \\
+\midrule
+\multirow{4}{*}{\textbf{50\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.8690$ & $0.8710$ & $0.9088$ & $0.8356$ & $0.8707$ & $0.9382$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8675}$ & $\mathbf{0.8692}$ & $\mathbf{0.9032}$ & $\mathbf{0.8389}$ & $\mathbf{0.8699}$ & $\mathbf{0.9435}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.8677$ & $0.8702$ & $0.9152$ & $0.8259$ & $0.8683$ & $0.9373$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8795}$ & $\mathbf{0.8818}$ & $\mathbf{0.9236}$ & $\mathbf{0.8413}$ & $\mathbf{0.8806}$ & $\mathbf{0.9431}$ \\
+\midrule
+\multirow{4}{*}{\textbf{75\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.9021$ & $0.9038$ & $0.9371$ & $0.8731$ & $0.9040$ & $0.9654$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.9149}$ & $\mathbf{0.9164}$ & $\mathbf{0.9448}$ & $\mathbf{0.8910}$ & $\mathbf{0.9171}$ & $\mathbf{0.9702}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.9070$ & $0.9091$ & $0.9482$ & $0.8714$ & $0.9082$ & $0.9673$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.9184}$ & $\mathbf{0.9204}$ & $\mathbf{0.9581}$ & $\mathbf{0.8841}$ & $\mathbf{0.9196}$ & $\mathbf{0.9719}$ \\
+\midrule
+\multirow{4}{*}{\textbf{100\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.9214$ & $0.9229$ & $0.9520$ & $0.8963$ & $0.9233$ & $0.9766$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.9341}$ & $\mathbf{0.9354}$ & $\mathbf{0.9618}$ & $\mathbf{0.9113}$ & $\mathbf{0.9359}$ & $\mathbf{0.9809}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.9244$ & $0.9264$ & $0.9631$ & $0.8910$ & $0.9256$ & $0.9781$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.9373}$ & $\mathbf{0.9394}$ & $\mathbf{0.9771}$ & $\mathbf{0.9024}$ & $\mathbf{0.9382}$ & $\mathbf{0.9826}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đánh giá định lượng đối sánh trên tập Test độc lập giữa Bộ đặc trưng Tuần 5 và Tuần 3--4 (Full Cohort, Group-Stratified Split).}
+\label{tab:ml_benchmark_full}
+\end{table}
+
+\subsection{Kết quả Thực nghiệm trên Dynamic Snapshot Active Cohort}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{1.3cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.6cm} c c c c c Y@{}}
+\toprule
+\textbf{Mốc} & \textbf{Thuật toán} & \textbf{Bộ đặc trưng} & \textbf{Test Acc} & \textbf{Bal-Acc} & \textbf{Test Prec} & \textbf{Test Rec} & \textbf{Test F1} & \textbf{Test AUC} \\
+\midrule
+\multirow{4}{*}{\textbf{25\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.7715$ & $0.7494$ & $0.7818$ & $0.6211$ & $0.6923$ & $0.8372$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.7816}$ & $\mathbf{0.7608}$ & $\mathbf{0.7925}$ & $\mathbf{0.6398}$ & $\mathbf{0.7080}$ & $\mathbf{0.8469}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.7712$ & $0.7486$ & $0.7840$ & $0.6173$ & $0.6907$ & $0.8410$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.7731}$ & $\mathbf{0.7500}$ & $\mathbf{0.7894}$ & $\mathbf{0.6160}$ & $\mathbf{0.6920}$ & $\mathbf{0.8422}$ \\
+\midrule
+\multirow{4}{*}{\textbf{50\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.8256$ & $0.7974$ & $0.8200$ & $0.6849$ & $0.7464$ & $0.8899$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8367}$ & $\mathbf{0.8086}$ & $\mathbf{0.8405}$ & $\mathbf{0.6963}$ & $\mathbf{0.7616}$ & $\mathbf{0.9009}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.8253$ & $0.7947$ & $0.8288$ & $0.6727$ & $0.7427$ & $0.8875$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8344}$ & $\mathbf{0.8038}$ & $\mathbf{0.8464}$ & $\mathbf{0.6819}$ & $\mathbf{0.7553}$ & $\mathbf{0.8935}$ \\
+\midrule
+\multirow{4}{*}{\textbf{75\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.8749$ & $0.8359$ & $0.8885$ & $0.7174$ & $0.7938$ & $0.9310$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8827}$ & $\mathbf{0.8488}$ & $\mathbf{0.8875}$ & $\mathbf{0.7453}$ & $\mathbf{0.8102}$ & $\mathbf{0.9395}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.8707$ & $0.8283$ & $0.8921$ & $0.6994$ & $0.7841$ & $0.9297$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.8855}$ & $\mathbf{0.8470}$ & $\mathbf{0.9112}$ & $\mathbf{0.7300}$ & $\mathbf{0.8106}$ & $\mathbf{0.9379}$ \\
+\midrule
+\multirow{4}{*}{\textbf{100\%}}
+ & Logistic Regression & Tuần 3--4 Cơ sở & $0.8946$ & $0.8561$ & $0.9001$ & $0.7510$ & $0.8188$ & $0.9475$ \\
+ & Logistic Regression & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.9055}$ & $\mathbf{0.8694}$ & $\mathbf{0.9182}$ & $\mathbf{0.7706}$ & $\mathbf{0.8380}$ & $\mathbf{0.9548}$ \\
+ & Random Forest & Tuần 3--4 Cơ sở & $0.8959$ & $0.8515$ & $0.9255$ & $0.7304$ & $0.8164$ & $0.9491$ \\
+ & Random Forest & \textbf{Tuần 5 Mở rộng} & $\mathbf{0.9064}$ & $\mathbf{0.8653}$ & $\mathbf{0.9400}$ & $\mathbf{0.7529}$ & $\mathbf{0.8361}$ & $\mathbf{0.9568}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đánh giá định lượng đối sánh trên Dynamic Snapshot Active Cohort (Group-Stratified Split, 0 sinh viên trùng lặp).}
+\label{tab:ml_benchmark_active}
+\end{table}
+
+\begin{monobox}[Đánh giá Tiêu chuẩn Nghiệm thu Câu hỏi Nghiên cứu \textbf{RQ2}]
+Đối chiếu kết quả thực nghiệm theo hai góc nhìn đào tạo:
+\begin{enumerate}[itemsep=1.5pt,topsep=1.5pt]
+    \item \textbf{Trên Full Cohort ($N = 32{,}593$)}: Giám sát vĩ mô cấp cơ sở đào tạo. Tại mốc 25\%, mô hình đạt \textbf{Test Recall = 76.08\%} (Random Forest), \textbf{77.66\%} (Logistic Regression) và \textbf{AUC $\approx 0.891$--$0.895$}, \textbf{vượt tiêu chuẩn nghiệm thu $\text{Recall} \ge 75\%$} của \textbf{RQ2}.
+    \item \textbf{Trên Dynamic Snapshot Active Cohort ($N = 26{,}248$ tại 25\%)}: Can thiệp sư phạm trực tiếp nhóm đang học. Recall tăng trưởng nhất quán theo tích lũy thông tin: $61.60\% \rightarrow 68.19\% \rightarrow 73.00\% \rightarrow 75.29\%$ (RF) và $63.98\% \rightarrow 69.63\% \rightarrow 74.53\% \rightarrow 77.06\%$ (LR).
+    \item \textbf{Ý nghĩa Sư phạm \& Định hướng Tuần 6}: Tại mốc 25\%, sinh viên active có nhịp click tương đối đồng đều và mới chỉ nộp 0--1 bài TMA, khiến tín hiệu suy kiệt động lực chưa bộc lộ rõ. Đây là tiền đề để Tuần 6 tập trung khai phá \textbf{Đặc trưng Chuỗi thời gian} (độ dốc suy giảm click, ngày không tương tác) và \textbf{Tính Quy luật} nhằm đưa Recall nhóm Active tại 25\% vượt mốc $\ge 75\%$.
+\end{enumerate}
+\end{monobox}
+
+\section{Kết luận và định hướng tuần 6}
+
+Giai đoạn Feature Engineering Tuần 5 đã hoàn thành toàn diện các mục tiêu: xây dựng 76 đặc trưng chuẩn SEDL, triệt tiêu Target Leakage từ bài thi \texttt{Exam}, kiểm soát tuyệt đối Zero Temporal Leakage qua 4 lát cắt, và kiểm chứng tính ưu việt định lượng qua 92 thực nghiệm học máy.
+
+Tuần 6 sẽ tập trung phát triển Feature Engineering Nâng cao \& Động học Chuỗi thời gian (qua các lát cắt sớm~\cite{adnan2021}):
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Đặc trưng Chuỗi thời gian \& Độ suy giảm}: Tính độ dốc tương tác (click trend slope) qua từng tuần, tỷ lệ suy giảm gắn kết (\texttt{engagement\_decay}) và số ngày liên tiếp không hoạt động (\texttt{days\_\hspace{0pt}since\_\hspace{0pt}last\_\hspace{0pt}activity}).
+    \item \textbf{Đặc trưng Tính Quy luật}: Đánh giá độ đều đặn truy cập (\texttt{login\_regularity}), tỷ lệ học tập cuối tuần (\texttt{weekend\_ratio}) và tần suất học dồn dập (\texttt{burst\_count}).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{bond2019}
+M.~Bond and S.~Bedenlier (2019). Facilitating student engagement through educational technology: Towards a conceptual framework. \textit{Journal of Interactive Media in Education}, 2019(1), 1--14. DOI: \url{https://doi.org/10.5334/jime.528}
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H.~Friedman, R.~A.~Olshen, and C.~J.~Stone (1984). \textit{Classification and Regression Trees}. Belmont, CA: Wadsworth International Group.
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{cohen1988}
+J.~Cohen (1988). \textit{Statistical Power Analysis for the Behavioral Sciences} (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.
+
+\bibitem{cox1958}
+D.~R.~Cox (1958). The regression analysis of binary sequences. \textit{Journal of the Royal Statistical Society: Series B (Methodological)}, 20(2), 215--242.
+
+\bibitem{fawcett2006}
+T.~Fawcett (2006). An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8), 861--874. DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+
+\bibitem{fredricks2004}
+J.~A.~Fredricks, P.~C.~Blumenfeld, and A.~H.~Paris (2004). School engagement: Potential of the concept, state of the evidence. \textit{Review of Educational Research}, 74(1), 59--109. DOI: \url{https://doi.org/10.3102/00346543074001059}
+
+\bibitem{hlosta2017}
+M.~Hlosta, Z.~Zdrahal, and J.~Zendulka (2017). Ouroboros: Early identification of at-risk students without models based on legacy data. In \textit{Proceedings of the 7th International Learning Analytics \& Knowledge Conference (LAK '17)}, pp.~6--15. ACM. DOI: \url{https://doi.org/10.1145/3027385.3027449}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{kraskov2004}
+A.~Kraskov, H.~St\"ogbauer, and P.~Grassberger (2004). Estimating mutual information. \textit{Physical Review E}, 69(6), 066138. DOI: \url{https://doi.org/10.1103/PhysRevE.69.066138}
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{openuniversity_credits}
+The Open University (2014). \textit{Academic Regulations (Taught Courses)}. Milton Keynes, UK: The Open University.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{shannon1948}
+C.~E.~Shannon (1948). A mathematical theory of communication. \textit{The Bell System Technical Journal}, 27(3), 379--423. DOI: \url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,827 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\graphicspath{{../03_Code/Source_Code/reports/figures/}{../03_Code/Source_Code/}{../reports/figures/}{reports/figures/}{../}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 6}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.2mm, bottom=2.2mm
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 6}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Mở rộng hệ đặc trưng lên 92 đặc trưng chuẩn hóa (114 biến đầu vào sau mã hóa) với 16 đặc trưng Chuỗi thời gian, Tính quy luật và Quỹ đạo điểm số (Zero Temporal Leakage), tích hợp LightGBM Cost-Sensitive và tối ưu ngưỡng $\tau^*$ thuần trên Validation để phá vỡ mục tiêu Recall $\ge 75\%$ ngay tại mốc 25\% Dynamic Active Cohort}\\[0.9cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 22 / 11 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.7cm}
+\hrule
+\vspace{0.4cm}
+
+{\small\tableofcontents}
+\vspace{0.4cm}
+\hrule
+\vspace{0.6cm}
+
+\newpage
+
+\section{Tổng quan tiến độ tuần 6}
+
+Bảng~\ref{tab:w6_progress} tổng hợp 8 nhiệm vụ nghiên cứu và triển khai đã hoàn thành trong Tuần 6:
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.3cm} Y >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai trong Tuần 6} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T6.1} & Trích xuất 8 đặc trưng Chuỗi thời gian, Xu hướng \& Độ suy giảm (\texttt{clicks\_week\_1\_to\_4}, \texttt{clicks\_last\_2\_weeks}, \texttt{clicks\_trend}, \texttt{engagement\_decay}, \texttt{days\_since\_last\_activity}, \texttt{inactivity\_ratio}, \texttt{max\_inactivity\_streak}, \texttt{consistency\_score}) & HOÀN THÀNH \\
+\textbf{T6.2} & Trích xuất 6 đặc trưng Tính quy luật, Cuối tuần \& Học dồn (\texttt{active\_weeks}, \texttt{login\_regularity}, \texttt{weekend\_clicks}, \texttt{weekend\_ratio}, \texttt{burst\_count}, \texttt{burst\_ratio}) & HOÀN THÀNH \\
+\textbf{T6.3} & Trích xuất 2 đặc trưng Quỹ đạo Điểm số (\texttt{last\_minus\_first\_score}, \texttt{score\_trend\_slope}) và đồng bộ biến \texttt{days\_before\_start} ($= -\text{date\_registration}$) & HOÀN THÀNH \\
+\textbf{T6.4} & Cập nhật ma trận Bộ đặc trưng Tuần 6 (114 biến mã hóa, bảo toàn dấu âm của \texttt{clicks\_trend}) và hoàn thiện bộ 92 đặc trưng chuẩn hóa & HOÀN THÀNH \\
+\textbf{T6.5} & Đánh giá chuyển biến thống kê và tiến hóa tầm quan trọng đặc trưng (Point-Biserial $r$, Cohen's $d$, Mutual Info, RF Gini/Permutation) tại cả 4 lát cắt 25\%, 50\%, 75\%, 100\% & HOÀN THÀNH \\
+\textbf{T6.6} & Thực nghiệm đối sánh 96 cấu hình mô hình chuẩn giữa Bộ đặc trưng Tuần 5 (98 biến) và Bộ đặc trưng Tuần 6 (114 biến) trên 4 thuật toán (Logistic Regression, Random Forest, Gradient Boosting, LightGBM) qua 3 Cohort & HOÀN THÀNH \\
+\textbf{T6.7} & Thiết kế mô hình Cảnh báo sớm Cost-Sensitive (cân bằng trọng số lớp) kết hợp tối ưu ngưỡng $\tau^*$ thuần trên Validation (36 cấu hình qua 4 mốc $\times$ 3 Cohort $\times$ 3 mô hình, \textbf{Test Recall = 75.64\%--78.61\%} ở mốc 25\% Dynamic Active) & HOÀN THÀNH \\
+\textbf{T6.8} & Hoàn thiện đóng gói quy trình trích xuất Bộ đặc trưng Tuần 6 (bảo đảm Zero Temporal Leakage) và trực quan hóa 5 biểu đồ phân tích chuyên sâu đa chiều & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ thực hiện các nhiệm vụ nghiên cứu trong Tuần 6.}
+\label{tab:w6_progress}
+\end{table}
+
+\section{Chi tiết kỹ thuật 3 nhóm đặc trưng nâng cao Tuần 6 (T6.1 -- T6.3)}
+
+Nếu ở giai đoạn trước, Bộ đặc trưng Tuần 5 mở rộng (76 đặc trưng chuẩn hóa, 98 biến đầu vào sau mã hóa) tập trung mô tả \textit{khối lượng tích lũy tĩnh} (tổng số click, số ngày hoạt động, điểm trung bình coursework) dựa trên Khung SEDL~\cite{bergdahl2024} trên dữ liệu OULAD~\cite{kuzilek2017}, thì hai sinh viên có cùng 200 lượt click ở giữa kỳ vẫn có thể mang hai trạng thái rủi ro hoàn toàn trái ngược: một người duy trì truy cập đều đặn từng tuần, người còn lại học dồn trong vài ngày đầu rồi ngưng truy cập kéo dài. Để khắc phục hạn chế đó và giải quyết nút thắt Test Recall $< 75\%$ tại mốc 25\% trên nhóm đang học thực tế (Dynamic Active Cohort), Tuần 6 bổ sung \textbf{16 đặc trưng động học} nhằm mô hình hóa chuỗi thời gian, tính quy luật và quỹ đạo điểm số. Không gian đặc trưng chuẩn hóa của Bộ đặc trưng Tuần 6 đạt \textbf{92 đặc trưng chuẩn hóa} và \textbf{114 biến đầu vào} sau mã hóa (gồm 84 biến số học đã đồng bộ \texttt{days\_\hspace{0pt}before\_\hspace{0pt}start}, 3 biến thứ bậc \texttt{highest\_\hspace{0pt}education}, \texttt{imd\_\hspace{0pt}band}, \texttt{age\_\hspace{0pt}band}, 24 biến nhị phân One-Hot từ 4 biến danh nghĩa, và 3 biến chỉ báo khuyết thiếu dữ liệu: thiếu chỉ số kinh tế vùng, chưa có bài nộp và chưa có lượt click).
+
+\begin{monobox}[Kiểm soát Rò rỉ Thời gian \& Bảo toàn Độ dốc Âm của \texttt{clicks\_trend}]
+Tuân thủ quy tắc phòng chống rò rỉ dữ liệu thời gian của Kaufman et al. (2012)~\cite{kaufman2012}, mọi đặc trưng Tuần 6 đều được tính toán đồng bộ trên toàn bộ tập nhật ký tương tác VLE thỏa mãn $\text{date} \le T_{\text{cutoff}}$ và bài kiểm tra Coursework (loại trừ 100\% 24 bài thi \texttt{Exam}) có $\text{date\_submitted} \le T_{\text{cutoff}}$. Trong giai đoạn chuẩn bị ma trận dữ liệu học máy, mọi tham số điền khuyết (Imputation), cắt ngoại lai theo ngưỡng cực trị $Q_3 + 3\times\text{IQR}$ của Tukey (1977)~\cite{tukey1977}, mã hóa One-Hot và chuẩn hóa bền vững theo trung vị và khoảng tứ phân vị (\texttt{RobustScaler}~\cite{pedregosa2011}) chỉ được ước lượng duy nhất từ tập \textbf{Train}. Đặc biệt, biến \texttt{clicks\_trend} (hệ số góc OLS có thể âm khi tương tác suy giảm) được loại trừ tường minh khỏi nhóm các biến phân phối lệch phải áp dụng kẹp biên không âm $[0,\, Q_3 + 3\times\text{IQR}]$ và phép biến đổi $\ln(1+x)$, giúp bảo toàn trọn vẹn tín hiệu xu hướng tăng/giảm cho cả mô hình tuyến tính và mô hình cây.
+\end{monobox}
+
+\subsection{Nhóm 6.1: Đặc trưng Chuỗi thời gian, Xu hướng \& Độ suy giảm (T6.1)}
+
+Nhóm 6.1 gồm 8 đặc trưng nắm bắt động lượng thay đổi cường độ học tập giữa giai đoạn khởi đầu và cửa sổ cận mốc dự đoán, cùng các khoảng trống gián đoạn truy cập (trực quan hóa tại Hình~\ref{fig:w6_decay} và Hình~\ref{fig:w6_inactivity}):
+\begin{enumerate}[itemsep=2.5pt,topsep=2pt]
+    \item \textbf{Cường độ khởi đầu (\texttt{clicks\_week\_1\_to\_4}) và cận mốc (\texttt{clicks\_last\_2\_weeks})}: Định lượng tổng lượng tương tác VLE trong 4 tuần chính thức đầu tiên ($0 \le t \le \min(27, \lfloor T_{\text{cutoff}} \rfloor)$) và trong 14 ngày ngay sát mốc cắt:
+    \begin{equation}
+    \text{clicks\_week\_1\_to\_4} = \sum_{0 \le t \le \min(27, \lfloor T_{\text{cutoff}} \rfloor)} \text{click}_t, \qquad
+    \text{clicks\_last\_2\_weeks} = \sum_{T_{\text{cutoff}} - 14 < t \le T_{\text{cutoff}}} \text{click}_t
+    \end{equation}
+    \item \textbf{Tỷ lệ suy giảm gắn kết làm mượt Laplace (\texttt{engagement\_decay})}: So sánh mức duy trì động lượng ở cửa sổ 14 ngày cận mốc với nhịp trung bình 2 tuần đầu của sinh viên, áp dụng làm mượt Laplace ($+1$) và chặn trần $[0, 10.0]$ để loại bỏ chia cho $0$ và đột biến giả:
+    \begin{equation}
+    \text{engagement\_decay} = \min\left(10.0,\; \frac{\text{clicks\_last\_2\_weeks} + 1}{(\text{clicks\_week\_1\_to\_4} / 2) + 1}\right)
+    \end{equation}
+    \item \textbf{Độ dốc xu hướng click theo các tuần 7 ngày hoàn chỉnh (\texttt{clicks\_trend})}: Gọi $W_{\text{full}} = \max(1, \lfloor (\lfloor T_{\text{cutoff}} \rfloor + 1) / 7 \rfloor - 1)$ là chỉ số tuần 7 ngày hoàn chỉnh cuối cùng trong $[0, T_{\text{cutoff}}]$ (loại bỏ tuần đuôi bị cắt dở gây thiên lệch âm nhân tạo) và $N_w = W_{\text{full}} + 1$. Độ dốc hồi quy bình phương tối thiểu (OLS) của chuỗi $\text{weekly\_click}_w$ theo $w \in \{0, \dots, W_{\text{full}}\}$ được tính khi $N_w \ge 2$:
+    \begin{equation}
+    \text{clicks\_trend} = \frac{\sum_{w=0}^{W_{\text{full}}} w \cdot \text{weekly\_click}_w - \bar{w} \sum_{w=0}^{W_{\text{full}}} \text{weekly\_click}_w}{\frac{1}{12} N_w (N_w^2 - 1)}, \qquad \bar{w} = \frac{W_{\text{full}}}{2}
+    \end{equation}
+    \textit{Phát hiện sư phạm về \texttt{clicks\_trend} và \texttt{engagement\_decay}}: Sinh viên nhóm \texttt{Distinction}/\texttt{Pass} có lượng truy cập đầu khóa rất lớn (trung bình $\approx 339$ click trong 4 tuần đầu trên Full Cohort), nên khi nhịp học ổn định về sau, độ dốc $\text{clicks/tuần}$ vẫn mang dấu âm ($-4.629$ so với $-3.816$ của nhóm Nguy cơ tại mốc 25\% Dynamic Active Cohort). Ngược lại, tỷ lệ làm mượt Laplace \texttt{engagement\_decay} loại bỏ chia cho 0/đột biến giả và giữ tương quan âm nhất quán ở giữa khóa ($r = -0.185$ tại mốc 50\% và $r = -0.178$ tại mốc 75\%). Song song đó, ở mốc 50\%, những sinh viên giữ được độ dốc tăng trưởng dương mạnh ($\text{clicks\_trend} \ge +5$/tuần) có tỷ lệ At-Risk thấp hơn rõ rệt so với nhóm suy giảm.
+
+    \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{reports/figures/26_temporal_trend_and_engagement_decay.png}
+    \caption{Phân tích xu hướng tương tác theo thời gian (\texttt{clicks\_week\_1\_to\_4}, \texttt{clicks\_last\_2\_weeks}, \texttt{engagement\_decay} và \texttt{clicks\_trend}) giữa 4 nhóm kết quả trên Dynamic Active Cohort.}
+    \label{fig:w6_decay}
+    \end{figure}
+
+    \item \textbf{Các chỉ báo vắng mặt} (\texttt{days\_\hspace{0pt}since\_\hspace{0pt}last\_\hspace{0pt}activity}, \texttt{inactivity\_\hspace{0pt}ratio}, \texttt{max\_\hspace{0pt}inactivity\_\hspace{0pt}streak}): Đo thời gian ``nguội lạnh'' kể từ lần tương tác cuối $t_{\text{cuối}}$ trong kỳ chính thức $[0, T_{\text{cutoff}}]$ và chuỗi ngày vắng mặt liên tiếp dài nhất trong khoảng $[0, \lfloor T_{\text{cutoff}} \rfloor]$ ($D_{\text{in}} = \lfloor T_{\text{cutoff}} \rfloor + 1$):
+    \begin{equation}
+    \text{days\_since\_last\_activity} = \begin{cases} \max(0,\, T_{\text{cutoff}} - t_{\text{cuối}}), & t_{\text{cuối}} \in [0, T_{\text{cutoff}}] \text{ tồn tại} \\ T_{\text{cutoff}} + 1, & \text{chưa có click trong kỳ chính thức} \end{cases}
+    \end{equation}
+    \begin{equation}
+    \text{inactivity\_ratio} = \frac{D_{\text{in}} - D_{\text{active}}}{D_{\text{in}}}, \qquad
+    \text{max\_inactivity\_streak} = \max_i (\Delta t_{\text{inactive}, i})
+    \end{equation}
+    (với $t_{\text{cuối}}$ là ngày có tương tác gần nhất, $D_{\text{active}}$ là số ngày có tương tác trong giai đoạn chính thức $[0, \lfloor T_{\text{cutoff}} \rfloor]$; chuỗi vắng mặt $\Delta t_{\text{inactive}, i}$ bao gồm khoảng trễ trước lần truy cập đầu tiên trong kỳ, các khoảng nghỉ giữa những ngày có click liên tiếp, và khoảng vắng mặt ở đuôi từ lần click cuối đến $\lfloor T_{\text{cutoff}} \rfloor$; bằng $D_{\text{in}}$ nếu sinh viên chưa có hoạt động trong kỳ).
+    \item \textbf{Độ đều đặn phân bố theo tuần (\texttt{consistency\_score})}: Chuẩn hóa Shannon Entropy~\cite{shannon1948} trên phân phối xác suất click từng tuần $p_w = \text{weekly\_click}_w / \sum_{u=0}^W \text{weekly\_click}_u$ khi $N_w > 1$:
+    \begin{equation}
+    \text{consistency\_score} = \begin{cases} \dfrac{-\sum_{w : p_w > 0} p_w \ln(p_w)}{\ln(W + 1)}, & W \ge 1 \text{ và } \sum_{w=0}^W \text{weekly\_click}_w > 0 \\ 0, & \text{ngược lại} \end{cases}
+    \end{equation}
+    Chỉ số nằm trọn trong $[0, 1]$, đạt cận $1$ khi nỗ lực được trải đều khắp các tuần và giảm về $0$ nếu sinh viên chỉ dồn truy cập trong duy nhất 1 tuần.
+\end{enumerate}
+
+Tại mốc sớm \textbf{25\%} trên Dynamic Active Cohort, \texttt{max\_inactivity\_streak} thiết lập một \textbf{thang đo ngưỡng rủi ro trực tiếp} cho hệ thống cố vấn học tập: tỷ lệ At-Risk tăng đơn điệu cực mạnh từ \textbf{16.2\%} (vắng tối đa $0$--$3$ ngày) $\rightarrow$ \textbf{26.5\%} ($4$--$7$ ngày) $\rightarrow$ \textbf{38.7\%} ($8$--$14$ ngày) $\rightarrow$ \textbf{54.5\%} ($15$--$30$ ngày) $\rightarrow$ \textbf{78.9\%} ($>30$ ngày). Sinh viên vắng mặt trên 14 ngày liên tiếp ngay trong 1/4 đầu khóa học đã có xác suất rơi vào nhóm nguy cơ vượt ngưỡng $54\%$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{reports/figures/27_inactivity_gap_and_consistency_analysis.png}
+\caption{Phân bố số ngày vắng mặt kể từ lần click cuối (\texttt{days\_since\_last\_activity}), chuỗi vắng liên tiếp dài nhất (\texttt{max\_inactivity\_streak}), độ đều đặn \texttt{consistency\_score} và thang rủi ro Early Warning.}
+\label{fig:w6_inactivity}
+\end{figure}
+
+\subsection{Nhóm 6.2 \& 6.3: Đặc trưng Tính Quy luật, Học dồn và Quỹ đạo Điểm số (T6.2 \& T6.3)}
+
+Nhóm 6.2 (6 đặc trưng) lượng hóa thói quen bám lớp hàng tuần, khả năng học tập cuối tuần và hiện tượng học dồn bất thường (cramming), trong khi Nhóm 6.3 (2 đặc trưng) nắm bắt biến thiên phong độ học thuật qua chuỗi bài Coursework đã nộp (phản ánh quá trình tự giám sát và điều chỉnh học tập SRL theo Zimmerman, 2000~\cite{zimmerman2000}; đã sắp xếp theo thứ tự thời gian nộp $\text{date\_submitted} \le T_{\text{cutoff}}$; trực quan hóa tại Hình~\ref{fig:w6_regularity}):
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Nhịp độ tuần} (\texttt{active\_\hspace{0pt}weeks}, \texttt{login\_\hspace{0pt}regularity}): Số tuần chính thức có ít nhất 1 click trong $[0, W]$ và tỷ lệ tuần bám lớp $\text{login\_regularity} =$ $\text{active\_weeks} / (W + 1) \in [0, 1]$. Ở mốc 50\% Dynamic Active Cohort, nhóm Not At-Risk duy trì đăng nhập ở $80.53\%$ số tuần (trung vị \texttt{Distinction} đạt $0.90$) so với $50.53\%$ ở nhóm At-Risk.
+    \item \textbf{Học tập cuối tuần (\texttt{weekend\_clicks}, \texttt{weekend\_ratio})}: Tổng click phát sinh vào hai ngày nghỉ cuối tuần theo lịch khóa ($t \bmod 7 \in \{5, 6\}$) và tỷ trọng $\text{weekend\_ratio} = \text{weekend\_clicks} / \text{total\_clicks}$. Nhóm Đạt duy trì tỷ trọng cuối tuần ổn định quanh mức $24\%$ (gần mức lý thuyết phân bổ đều $2/7 \approx 28.6\%$), trong khi nhóm \texttt{Fail}/\texttt{Withdrawn} có dải biến động rộng và kéo về $0$.
+    \item \textbf{Học dồn bất thường (\texttt{burst\_count}, \texttt{burst\_ratio})}: Khi sinh viên có $\text{active\_days} \ge 3$ và độ lệch chuẩn ngày $s_c > 0$, đếm số ngày đột biến vượt ngưỡng 2 độ lệch chuẩn trên trung bình ($\bar{c} + 2 s_c$)~\cite{chandola2009}:
+    \begin{equation}
+    \text{burst\_count} = \left|\left\{ d : c_d > \bar{c} + 2 s_c \right\}\right|, \qquad \text{burst\_ratio} = \frac{\text{burst\_count}}{\max(1,\, \text{active\_days})}
+    \end{equation}
+    \textit{Cơ sở chọn ngưỡng ($\bar{c} + 2 s_c$, $\text{active\_days} \ge 3$)}: Ngưỡng $\bar{c} + 2 s_c$ (tương đương $z$-score ngày $z_d = (c_d - \bar{c})/s_c > 2$) kế thừa chuẩn phát hiện điểm dị thường thống kê (\textit{statistical point anomaly detection}) của Chandola et al. (2009)~\cite{chandola2009}, tương ứng đuôi trên $\approx 2.28\%$ theo nhịp học tự chuẩn hóa của từng sinh viên. Việc chọn hệ số $k = 2$ (thay vì quy tắc $k = 3$ cổ điển) cùng điều kiện tối thiểu $3$ ngày hoạt động dựa trên định lý chặn trên của $z$-score mẫu hữu hạn từ Shiffler (1988)~\cite{shiffler1988}: với cỡ mẫu $n$, luôn tồn tại giới hạn toán học $\max z \le (n - 1)/\sqrt{n}$. Nếu áp dụng $k = 3$, một sinh viên buộc phải có ít nhất $n \ge 11$ ngày học mới có khả năng vượt ngưỡng ($10/\sqrt{11} \approx 3.015$), làm bỏ sót hành vi học dồn ở lát cắt sớm 25\%; trong khi ngưỡng $k = 2$ đã có thể kích hoạt từ $n \ge 6$ ngày ($5/\sqrt{6} \approx 2.041$). Sinh viên có \texttt{burst\_ratio} nhẹ $(0, 0.06]$ đạt độ đều đặn \texttt{consistency\_score} cao nhất ($\approx 0.85$ ở nhóm Not At-Risk tại mốc 50\%); khi tỷ lệ học dồn vượt $0.12$, độ đều đặn ở nhóm At-Risk tụt xuống $\approx 0.37$.
+    \item \textbf{Quỹ đạo điểm số (\texttt{last\_minus\_first\_score}, \texttt{score\_trend\_slope})}: Với $m$ bài Coursework đã nộp có điểm theo thứ tự nộp $(s_0, s_1, \dots, s_{m-1})$ tính đến $T_{\text{cutoff}}$ (nhận giá trị $0$ khi $m < 2$):
+    \begin{equation}
+    \text{last\_minus\_first\_score} = s_{m-1} - s_0, \qquad
+    \text{score\_trend\_slope} = \frac{\sum_{i=0}^{m-1} i \cdot s_i - \frac{m-1}{2}\sum_{i=0}^{m-1} s_i}{\frac{1}{12} m (m^2 - 1)}
+    \end{equation}
+\end{itemize}
+
+Bảng \ref{tab:w6_progression} tổng hợp chuyển biến giá trị trung bình của các đặc trưng động học chủ chốt trên nhóm sinh viên đang học thực tế (Dynamic Active Cohort) qua cả 4 mốc cắt thời gian:
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{4.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} Y@{}}
+\toprule
+\textbf{Chỉ số Dynamic Active} & \textbf{Mốc 25\%} & \textbf{Mốc 50\%} & \textbf{Mốc 75\%} & \textbf{Mốc 100\% (Cuối khóa)} \\
+\midrule
+Quy mô Cohort ($N$) & $26{,}248$ & $24{,}601$ & $23{,}159$ & $22{,}522$ \\
+Tỷ lệ At-Risk thực tế & $\mathbf{41.39\%}$ & $\mathbf{37.46\%}$ & $\mathbf{33.57\%}$ & $\mathbf{31.69\%}$ \\
+\texttt{days\_since\_last\_activity} (0 vs 1) & $3.75$ / $\mathbf{14.75}$ & $4.01$ / $\mathbf{37.76}$ & $5.85$ / $\mathbf{74.85}$ & $14.22$ / $\mathbf{121.23}$ \\
+\texttt{max\_inactivity\_streak} (0 vs 1) & $10.60$ / $\mathbf{21.43}$ & $17.06$ / $\mathbf{47.99}$ & $19.56$ / $\mathbf{83.32}$ & $25.12$ / $\mathbf{129.04}$ \\
+\texttt{consistency\_score} (0 vs 1) & $0.7732$ / $\mathbf{0.5792}$ & $0.7818$ / $\mathbf{0.5417}$ & $0.7978$ / $\mathbf{0.5063}$ & $0.7820$ / $\mathbf{0.4658}$ \\
+\texttt{login\_regularity} (0 vs 1) & $0.8497$ / $\mathbf{0.6354}$ & $0.8053$ / $\mathbf{0.5053}$ & $0.8032$ / $\mathbf{0.4190}$ & $0.7593$ / $\mathbf{0.3389}$ \\
+\texttt{clicks\_trend} (0 vs 1) & $-4.629$ / $-3.816$ & $-2.498$ / $-2.336$ & $-1.079$ / $-1.344$ & $-0.884$ / $-0.892$ \\
+\bottomrule
+\end{tabularx}
+\caption{Chuyển biến trung bình các đặc trưng Tuần 6 (Not At-Risk [0] so với At-Risk [1]) trên Dynamic Active Cohort qua 4 mốc cắt thời gian.}
+\label{tab:w6_progression}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{reports/figures/28_regularity_weekend_and_burst_patterns.png}
+\caption{Phân tích nhịp độ đăng nhập (\texttt{login\_regularity}), tỷ trọng cuối tuần (\texttt{weekend\_ratio}), tương quan học dồn (\texttt{burst\_ratio}) với độ đều đặn và biến thiên điểm (\texttt{last\_minus\_first\_score}).}
+\label{fig:w6_regularity}
+\end{figure}
+
+\section{Phân tích Tầm quan trọng Đặc trưng trong Bộ 92 Đặc trưng Chuẩn hóa (T6.4 -- T6.5)}
+
+Khi bổ sung 16 đặc trưng Tuần 6 vào bộ 92 đặc trưng chuẩn hóa (chuỗi Bảng~\ref{tab:w6_importance_25}--\ref{tab:w6_importance_100} và Hình~\ref{fig:w6_importance}), kết quả đánh giá theo bốn chỉ số đo trực tiếp tại từng lát cắt (Point-Biserial $r$, Cohen's $d$~\cite{cohen1988}, Mutual Information~\cite{shannon1948,kraskov2004} và Random Forest Gini Importance~\cite{breiman2001}) cho thấy thứ bậc quan trọng của các biến dịch chuyển rõ rệt theo tiến độ học kỳ:
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Tại mốc cảnh báo sớm 25\% (Bảng~\ref{tab:w6_importance_25})}: Có 7 đặc trưng mới Tuần 6 lọt Top 20 toàn bộ 92 đặc trưng. \texttt{days\_\hspace{0pt}since\_\hspace{0pt}last\_\hspace{0pt}activity} đứng \textbf{hạng \#4 toàn mô hình} (RF Gini $= 0.0567$), chỉ sau các biến điểm số \texttt{weighted\_\hspace{0pt}avg\_\hspace{0pt}score}, \texttt{max\_\hspace{0pt}score}, \texttt{avg\_\hspace{0pt}score}; tiếp theo là \texttt{clicks\_\hspace{0pt}last\_\hspace{0pt}2\_\hspace{0pt}weeks} (\#9, $0.0320$), \texttt{max\_\hspace{0pt}inactivity\_\hspace{0pt}streak} (\#10, $0.0294$), \texttt{consistency\_\hspace{0pt}score} (\#11, $0.0235$), \texttt{login\_\hspace{0pt}regularity} (\#17, $0.0199$), \texttt{engagement\_\hspace{0pt}decay} (\#18, $0.0167$) và \texttt{active\_\hspace{0pt}weeks} (\#19, $0.0157$).
+    \item \textbf{Tại mốc giữa kỳ 50\% (Bảng~\ref{tab:w6_importance_50})}: Các đặc trưng động học bứt phá mạnh: \texttt{days\_\hspace{0pt}since\_\hspace{0pt}last\_\hspace{0pt}activity} (\#2, $0.0880$, $r = +0.647$) và \texttt{clicks\_\hspace{0pt}last\_\hspace{0pt}2\_\hspace{0pt}weeks} (\#3, $0.0523$) vươn lên ngay sau \texttt{submission\_\hspace{0pt}rate}; cùng góp mặt trong Top 20 là \texttt{max\_\hspace{0pt}inactivity\_\hspace{0pt}streak} (\#7, $0.0417$), \texttt{login\_\hspace{0pt}regularity} (\#10, $0.0320$), \texttt{engagement\_\hspace{0pt}decay} (\#15, $0.0226$), \texttt{consistency\_\hspace{0pt}score} (\#16, $0.0211$), \texttt{active\_\hspace{0pt}weeks} (\#19, $0.0145$) và \texttt{inactivity\_\hspace{0pt}ratio} (\#20, $0.0128$).
+    \item \textbf{Tại mốc tiền cuối khóa 75\% (Bảng~\ref{tab:w6_importance_75})}: Các biến đứt quãng tương tác tăng tốc mạnh: \texttt{days\_\hspace{0pt}since\_\hspace{0pt}last\_\hspace{0pt}activity} (\#2, $0.1046$, $r = +0.730$) và \texttt{max\_\hspace{0pt}inactivity\_\hspace{0pt}streak} (\#4, $0.0619$, $r = +0.721$) áp sát đỉnh bảng, cùng \texttt{clicks\_\hspace{0pt}last\_\hspace{0pt}2\_\hspace{0pt}weeks} (\#7, $0.0430$), \texttt{consistency\_\hspace{0pt}score} (\#9, $0.0337$), \texttt{active\_\hspace{0pt}weeks} (\#11, $0.0294$), \texttt{login\_\hspace{0pt}regularity} (\#13, $0.0239$) và \texttt{engagement\_\hspace{0pt}decay} (\#16, $0.0180$).
+    \item \textbf{Tại mốc toàn khóa 100\% (Bảng~\ref{tab:w6_importance_100})}: \texttt{max\_\hspace{0pt}inactivity\_\hspace{0pt}streak} vươn lên giữ \textbf{hạng \#1 toàn cục} trong 92 đặc trưng ($0.1110$, $r = +0.781$, $d = -2.505$, $\text{MI} = 0.447$), vượt trên cả \texttt{submission\_\hspace{0pt}rate} (\#2) và theo sau bởi \texttt{days\_\hspace{0pt}since\_\hspace{0pt}last\_\hspace{0pt}activity} (\#3, $0.0946$), \texttt{consistency\_\hspace{0pt}score} (\#8, $0.0374$), \texttt{login\_\hspace{0pt}regularity} (\#10, $0.0318$), \texttt{active\_\hspace{0pt}weeks} (\#11, $0.0278$), \texttt{inactivity\_\hspace{0pt}ratio} (\#19) và \texttt{clicks\_\hspace{0pt}trend} (\#20).
+\end{itemize}
+
+Chuỗi 4 bảng sau (Bảng~\ref{tab:w6_importance_25}--\ref{tab:w6_importance_100}) thống kê chi tiết cả 4 chỉ số đánh giá và thứ hạng của 16 đặc trưng mới Tuần 6 tại từng lát cắt trên Full Cohort:
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.1cm} Z Z Z Z Z@{}}
+\toprule
+\textbf{Tên đặc trưng mới} & \textbf{Nhóm} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} & \textbf{Hạng (/92)} \\
+\midrule
+\texttt{days\_since\_last\_activity} & 6.1 Temporal & $0.532$ & $-1.259$ & $0.183$ & $\mathbf{0.0567}$ & \textbf{\#4} \\
+\texttt{clicks\_last\_2\_weeks} & 6.1 Temporal & $-0.312$ & $0.659$ & $0.166$ & $\mathbf{0.0320}$ & \textbf{\#9} \\
+\texttt{max\_inactivity\_streak} & 6.1 Temporal & $0.529$ & $-1.250$ & $0.176$ & $\mathbf{0.0294}$ & \textbf{\#10} \\
+\texttt{consistency\_score} & 6.1 Temporal & $-0.534$ & $1.267$ & $0.167$ & $\mathbf{0.0235}$ & \textbf{\#11} \\
+\texttt{engagement\_decay} & 6.1 Temporal & $-0.054$ & $0.109$ & $0.146$ & $\mathbf{0.0167}$ & \textbf{\#18} \\
+\texttt{clicks\_trend} & 6.1 Temporal & $0.055$ & $-0.111$ & $0.086$ & $0.0088$ & \#24 \\
+\texttt{inactivity\_ratio} & 6.1 Temporal & $0.479$ & $-1.092$ & $0.162$ & $0.0085$ & \#27 \\
+\texttt{clicks\_week\_1\_to\_4} & 6.1 Temporal & $-0.297$ & $0.622$ & $0.110$ & $0.0078$ & \#29 \\
+\midrule
+\texttt{login\_regularity} & 6.2 Regularity & $-0.537$ & $1.276$ & $0.174$ & $\mathbf{0.0199}$ & \textbf{\#17} \\
+\texttt{active\_weeks} & 6.2 Regularity & $-0.541$ & $1.289$ & $0.181$ & $\mathbf{0.0157}$ & \textbf{\#19} \\
+\texttt{weekend\_ratio} & 6.2 Regularity & $-0.125$ & $0.253$ & $0.089$ & $0.0062$ & \#44 \\
+\texttt{burst\_ratio} & 6.2 Regularity & $-0.238$ & $0.491$ & $0.106$ & $0.0061$ & \#46 \\
+\texttt{weekend\_clicks} & 6.2 Regularity & $-0.302$ & $0.635$ & $0.104$ & $0.0053$ & \#49 \\
+\texttt{burst\_count} & 6.2 Regularity & $-0.397$ & $0.866$ & $0.089$ & $0.0016$ & \#73 \\
+\midrule
+\texttt{score\_trend\_slope} & 6.3 Trajectory & $-0.081$ & $0.163$ & $0.097$ & $0.0089$ & \#23 \\
+\texttt{last\_minus\_first\_score} & 6.3 Trajectory & $-0.108$ & $0.217$ & $0.089$ & $0.0087$ & \#25 \\
+\bottomrule
+\end{tabularx}
+\caption{Hồ sơ thống kê và xếp hạng RF Gini của 16 đặc trưng mới Tuần 6 tại Mốc Cảnh báo sớm 25\% (trong bộ 92 đặc trưng, Full Cohort).}
+\label{tab:w6_importance_25}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.1cm} Z Z Z Z Z@{}}
+\toprule
+\textbf{Tên đặc trưng mới} & \textbf{Nhóm} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} & \textbf{Hạng (/92)} \\
+\midrule
+\texttt{days\_since\_last\_activity} & 6.1 Temporal & $0.647$ & $-1.702$ & $0.307$ & $\mathbf{0.0880}$ & \textbf{\#2} \\
+\texttt{clicks\_last\_2\_weeks} & 6.1 Temporal & $-0.408$ & $0.895$ & $0.277$ & $\mathbf{0.0523}$ & \textbf{\#3} \\
+\texttt{max\_inactivity\_streak} & 6.1 Temporal & $0.637$ & $-1.653$ & $0.273$ & $\mathbf{0.0417}$ & \textbf{\#7} \\
+\texttt{engagement\_decay} & 6.1 Temporal & $-0.185$ & $0.377$ & $0.242$ & $\mathbf{0.0226}$ & \textbf{\#15} \\
+\texttt{consistency\_score} & 6.1 Temporal & $-0.623$ & $1.595$ & $0.249$ & $\mathbf{0.0211}$ & \textbf{\#16} \\
+\texttt{inactivity\_ratio} & 6.1 Temporal & $0.548$ & $-1.313$ & $0.220$ & $\mathbf{0.0128}$ & \textbf{\#20} \\
+\texttt{clicks\_trend} & 6.1 Temporal & $0.054$ & $-0.108$ & $0.105$ & $0.0095$ & \#24 \\
+\texttt{clicks\_week\_1\_to\_4} & 6.1 Temporal & $-0.297$ & $0.622$ & $0.110$ & $0.0042$ & \#42 \\
+\midrule
+\texttt{login\_regularity} & 6.2 Regularity & $-0.650$ & $1.712$ & $0.264$ & $\mathbf{0.0320}$ & \textbf{\#10} \\
+\texttt{active\_weeks} & 6.2 Regularity & $-0.652$ & $1.723$ & $0.259$ & $\mathbf{0.0145}$ & \textbf{\#19} \\
+\texttt{burst\_ratio} & 6.2 Regularity & $-0.256$ & $0.529$ & $0.153$ & $0.0052$ & \#32 \\
+\texttt{weekend\_ratio} & 6.2 Regularity & $-0.141$ & $0.285$ & $0.118$ & $0.0042$ & \#40 \\
+\texttt{weekend\_clicks} & 6.2 Regularity & $-0.359$ & $0.771$ & $0.161$ & $0.0042$ & \#43 \\
+\texttt{burst\_count} & 6.2 Regularity & $-0.482$ & $1.102$ & $0.144$ & $0.0012$ & \#73 \\
+\midrule
+\texttt{score\_trend\_slope} & 6.3 Trajectory & $-0.051$ & $0.103$ & $0.233$ & $0.0079$ & \#26 \\
+\texttt{last\_minus\_first\_score} & 6.3 Trajectory & $-0.068$ & $0.136$ & $0.189$ & $0.0075$ & \#29 \\
+\bottomrule
+\end{tabularx}
+\caption{Hồ sơ thống kê và xếp hạng RF Gini của 16 đặc trưng mới Tuần 6 tại Mốc Giữa kỳ 50\% (trong bộ 92 đặc trưng, Full Cohort).}
+\label{tab:w6_importance_50}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.1cm} Z Z Z Z Z@{}}
+\toprule
+\textbf{Tên đặc trưng mới} & \textbf{Nhóm} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} & \textbf{Hạng (/92)} \\
+\midrule
+\texttt{days\_since\_last\_activity} & 6.1 Temporal & $0.730$ & $-2.139$ & $0.406$ & $\mathbf{0.1046}$ & \textbf{\#2} \\
+\texttt{max\_inactivity\_streak} & 6.1 Temporal & $0.721$ & $-2.084$ & $0.377$ & $\mathbf{0.0619}$ & \textbf{\#4} \\
+\texttt{clicks\_last\_2\_weeks} & 6.1 Temporal & $-0.379$ & $0.819$ & $0.314$ & $\mathbf{0.0430}$ & \textbf{\#7} \\
+\texttt{consistency\_score} & 6.1 Temporal & $-0.680$ & $1.856$ & $0.318$ & $\mathbf{0.0337}$ & \textbf{\#9} \\
+\texttt{engagement\_decay} & 6.1 Temporal & $-0.178$ & $0.362$ & $0.275$ & $\mathbf{0.0180}$ & \textbf{\#16} \\
+\texttt{inactivity\_ratio} & 6.1 Temporal & $0.604$ & $-1.517$ & $0.279$ & $0.0107$ & \#23 \\
+\texttt{clicks\_trend} & 6.1 Temporal & $-0.033$ & $0.066$ & $0.140$ & $0.0102$ & \#24 \\
+\texttt{clicks\_week\_1\_to\_4} & 6.1 Temporal & $-0.297$ & $0.622$ & $0.110$ & $0.0034$ & \#38 \\
+\midrule
+\texttt{active\_weeks} & 6.2 Regularity & $-0.729$ & $2.133$ & $0.334$ & $\mathbf{0.0294}$ & \textbf{\#11} \\
+\texttt{login\_regularity} & 6.2 Regularity & $-0.726$ & $2.116$ & $0.337$ & $\mathbf{0.0239}$ & \textbf{\#13} \\
+\texttt{burst\_ratio} & 6.2 Regularity & $-0.260$ & $0.539$ & $0.203$ & $0.0043$ & \#35 \\
+\texttt{burst\_count} & 6.2 Regularity & $-0.552$ & $1.327$ & $0.208$ & $0.0038$ & \#36 \\
+\texttt{weekend\_ratio} & 6.2 Regularity & $-0.143$ & $0.289$ & $0.131$ & $0.0029$ & \#47 \\
+\texttt{weekend\_clicks} & 6.2 Regularity & $-0.405$ & $0.888$ & $0.199$ & $0.0025$ & \#55 \\
+\midrule
+\texttt{score\_trend\_slope} & 6.3 Trajectory & $-0.032$ & $0.064$ & $0.304$ & $0.0051$ & \#29 \\
+\texttt{last\_minus\_first\_score} & 6.3 Trajectory & $-0.063$ & $0.127$ & $0.192$ & $0.0048$ & \#31 \\
+\bottomrule
+\end{tabularx}
+\caption{Hồ sơ thống kê và xếp hạng RF Gini của 16 đặc trưng mới Tuần 6 tại Mốc Tiền cuối khóa 75\% (trong bộ 92 đặc trưng, Full Cohort).}
+\label{tab:w6_importance_75}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.1cm} Z Z Z Z Z@{}}
+\toprule
+\textbf{Tên đặc trưng mới} & \textbf{Nhóm} & \textbf{Point-Bis. $r$} & \textbf{Cohen's $d$} & \textbf{Mutual Info} & \textbf{RF Gini} & \textbf{Hạng (/92)} \\
+\midrule
+\texttt{max\_inactivity\_streak} & 6.1 Temporal & $0.781$ & $-2.505$ & $0.447$ & $\mathbf{0.1110}$ & \textbf{\#1} \\
+\texttt{days\_since\_last\_activity} & 6.1 Temporal & $0.778$ & $-2.484$ & $0.439$ & $\mathbf{0.0946}$ & \textbf{\#3} \\
+\texttt{consistency\_score} & 6.1 Temporal & $-0.709$ & $2.014$ & $0.364$ & $\mathbf{0.0374}$ & \textbf{\#8} \\
+\texttt{inactivity\_ratio} & 6.1 Temporal & $0.633$ & $-1.636$ & $0.321$ & $\mathbf{0.0124}$ & \textbf{\#19} \\
+\texttt{clicks\_trend} & 6.1 Temporal & $0.012$ & $-0.024$ & $0.130$ & $\mathbf{0.0114}$ & \textbf{\#20} \\
+\texttt{clicks\_last\_2\_weeks} & 6.1 Temporal & $-0.205$ & $0.419$ & $0.179$ & $0.0070$ & \#24 \\
+\texttt{engagement\_decay} & 6.1 Temporal & $0.186$ & $-0.379$ & $0.132$ & $0.0050$ & \#28 \\
+\texttt{clicks\_week\_1\_to\_4} & 6.1 Temporal & $-0.297$ & $0.622$ & $0.110$ & $0.0026$ & \#40 \\
+\midrule
+\texttt{login\_regularity} & 6.2 Regularity & $-0.770$ & $2.421$ & $0.381$ & $\mathbf{0.0318}$ & \textbf{\#10} \\
+\texttt{active\_weeks} & 6.2 Regularity & $-0.773$ & $2.437$ & $0.373$ & $\mathbf{0.0278}$ & \textbf{\#11} \\
+\texttt{burst\_ratio} & 6.2 Regularity & $-0.251$ & $0.520$ & $0.235$ & $0.0038$ & \#32 \\
+\texttt{burst\_count} & 6.2 Regularity & $-0.584$ & $1.440$ & $0.239$ & $0.0035$ & \#35 \\
+\texttt{weekend\_clicks} & 6.2 Regularity & $-0.434$ & $0.966$ & $0.234$ & $0.0025$ & \#43 \\
+\texttt{weekend\_ratio} & 6.2 Regularity & $-0.141$ & $0.285$ & $0.151$ & $0.0021$ & \#52 \\
+\midrule
+\texttt{score\_trend\_slope} & 6.3 Trajectory & $-0.022$ & $0.044$ & $0.332$ & $0.0031$ & \#37 \\
+\texttt{last\_minus\_first\_score} & 6.3 Trajectory & $-0.047$ & $0.095$ & $0.194$ & $0.0029$ & \#38 \\
+\bottomrule
+\end{tabularx}
+\caption{Hồ sơ thống kê và xếp hạng RF Gini của 16 đặc trưng mới Tuần 6 tại Mốc Toàn khóa 100\% (trong bộ 92 đặc trưng, Full Cohort).}
+\label{tab:w6_importance_100}
+
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{reports/figures/30_week6_feature_importance_evolution.png}
+\caption{Xếp hạng Top 20 đặc trưng tại mốc sớm 25\% (A) và sự tiến hóa tỷ trọng tầm quan trọng giữa 7 nhóm đặc trưng qua cả 4 mốc 25\%, 50\%, 75\% và 100\% (B).}
+\label{fig:w6_importance}
+\end{figure}
+
+\begin{monobox}[Đóng góp Cấu trúc của 3 Nhóm Đặc trưng Tuần 6 (25\% $\rightarrow$ 50\% $\rightarrow$ 75\% $\rightarrow$ 100\%)]
+Kết quả phân rã mức độ đóng góp theo 7 nhóm đặc trưng qua 4 lát cắt cho thấy bên cạnh nhóm bài kiểm tra quá trình (Nhóm 5.3: $47.80\% \rightarrow 45.09\% \rightarrow 41.10\% \rightarrow 40.82\%$), Nhóm 6.1 (Chuỗi thời gian \& Suy giảm) vươn lên làm trụ cột thứ hai với tỷ trọng \textbf{18.34\%} (25\%) $\rightarrow$ \textbf{25.23\%} (50\%) $\rightarrow$ đạt đỉnh \textbf{28.55\%} (75\%) $\rightarrow$ \textbf{28.14\%} (100\%). Tổng tỷ trọng kết hợp của cả 3 nhóm mới Tuần 6 (6.1, 6.2, 6.3) lần lượt đạt \textbf{25.58\%} (25\%), \textbf{32.91\%} (50\%), \textbf{36.21\%} (75\%) và \textbf{35.89\%} (100\%), đóng góp hơn một phần ba sức mạnh giải thích của toàn mô hình.
+\end{monobox}
+
+\section{Đối sánh Thực nghiệm Học máy \& Đột phá Cảnh báo Sớm (T6.6 -- T6.7)}
+
+Tất cả các thực nghiệm được đánh giá trên tập \textbf{Test độc lập} dưới chiến lược \textbf{Group-Stratified Split theo \texttt{id\_student}} (chống rò rỉ nhóm~\cite{kaufman2012}, $0$ sinh viên trùng lặp giữa Train, Validation và Test), mở rộng thêm bộ giải cây tăng cường độ dốc \textbf{LightGBM}~\cite{ke2017} bên cạnh \textbf{Logistic Regression}~\cite{cox1958}, \textbf{Random Forest}~\cite{breiman2001} và \textbf{Gradient Boosting}~\cite{friedman2001} qua Scikit-learn~\cite{pedregosa2011}.
+
+\subsection{Đối sánh Bộ Đặc trưng Tuần 5 và Tuần 6 dưới Ngưỡng Mặc định (\texorpdfstring{$\tau = 0.50$}{tau = 0.50})}
+
+Trên toàn bộ \textbf{96 cấu hình đối sánh chuẩn} (4 mốc thời gian~\cite{adnan2021} $\times$ 3 Cohort $\times$ 2 bộ đặc trưng $\times$ 4 thuật toán), việc nâng cấp từ Bộ đặc trưng Tuần 5 mở rộng (98 biến mã hóa) lên Bộ đặc trưng Tuần 6 nâng cao (114 biến mã hóa) giúp cải thiện nhất quán Test ROC-AUC~\cite{fawcett2006}, Test PR-AUC~\cite{davis2006}, Test F1 và giảm sai số hiệu chuẩn Brier Score~\cite{brier1950} trên cả Dynamic Active Cohort (4 lát cắt riêng biệt tại Bảng~\ref{tab:w6_dynamic_bench_25}--\ref{tab:w6_dynamic_bench_100}) lẫn hai Cohort Full và Pre-Course Active (4 lát cắt riêng biệt tại Bảng~\ref{tab:w6_macro_bench_25}--\ref{tab:w6_macro_bench_100}):
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{2.65cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Thuật toán} & \textbf{Bộ đặc trưng} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+Logistic Regression & Tuần 5 Mở rộng & $0.8469$ & $0.8256$ & $0.7080$ & $0.6398$ & $0.7925$ & $0.1516$ \\
+Logistic Regression & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.8486}$ & $\mathbf{0.8288}$ & $\mathbf{0.7137}$ & $\mathbf{0.6482}$ & $\mathbf{0.7940}$ & $\mathbf{0.1502}$ \\
+\midrule
+Random Forest & Tuần 5 Mở rộng & $0.8422$ & $0.8186$ & $0.6920$ & $0.6160$ & $0.7894$ & $0.1552$ \\
+Random Forest & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.8453}$ & $\mathbf{0.8254}$ & $\mathbf{0.6975}$ & $\mathbf{0.6218}$ & $\mathbf{0.7942}$ & $\mathbf{0.1530}$ \\
+\midrule
+Gradient Boosting & Tuần 5 Mở rộng & $0.8477$ & $0.8251$ & $0.7085$ & $0.6469$ & $\mathbf{0.7832}$ & $0.1519$ \\
+Gradient Boosting & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.8502}$ & $\mathbf{0.8305}$ & $\mathbf{0.7123}$ & $\mathbf{0.6534}$ & $0.7830$ & $\mathbf{0.1498}$ \\
+\midrule
+LightGBM & Tuần 5 Mở rộng & $0.8466$ & $0.8250$ & $0.7096$ & $0.6527$ & $0.7774$ & $0.1524$ \\
+\textbf{LightGBM} & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.8507}$ & $\mathbf{0.8312}$ & $\mathbf{0.7144}$ & $\mathbf{0.6585}$ & $\mathbf{0.7807}$ & $\mathbf{0.1500}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đối sánh hiệu năng trên tập Test độc lập giữa Bộ đặc trưng Tuần 5 (98 biến) và Tuần 6 (114 biến) tại Mốc Cảnh báo sớm 25\% trên Dynamic Active Cohort ($N = 26{,}248$, ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_dynamic_bench_25}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{2.65cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Thuật toán} & \textbf{Bộ đặc trưng} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+Logistic Regression & Tuần 5 Mở rộng & $0.9009$ & $0.8741$ & $0.7616$ & $0.6963$ & $\mathbf{0.8405}$ & $0.1168$ \\
+Logistic Regression & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9066}$ & $\mathbf{0.8810}$ & $\mathbf{0.7672}$ & $\mathbf{0.7107}$ & $0.8335$ & $\mathbf{0.1137}$ \\
+\midrule
+Random Forest & Tuần 5 Mở rộng & $0.8935$ & $0.8663$ & $0.7553$ & $0.6819$ & $0.8464$ & $0.1203$ \\
+Random Forest & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9039}$ & $\mathbf{0.8780}$ & $\mathbf{0.7608}$ & $\mathbf{0.6872}$ & $\mathbf{0.8522}$ & $\mathbf{0.1157}$ \\
+\midrule
+Gradient Boosting & Tuần 5 Mở rộng & $0.9006$ & $0.8734$ & $0.7581$ & $0.6986$ & $0.8288$ & $0.1176$ \\
+Gradient Boosting & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9067}$ & $\mathbf{0.8802}$ & $\mathbf{0.7688}$ & $\mathbf{0.7145}$ & $\mathbf{0.8320}$ & $\mathbf{0.1150}$ \\
+\midrule
+LightGBM & Tuần 5 Mở rộng & $0.8995$ & $0.8736$ & $0.7611$ & $0.7016$ & $0.8317$ & $0.1175$ \\
+\textbf{LightGBM} & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9083}$ & $\mathbf{0.8827}$ & $\mathbf{0.7730}$ & $\mathbf{0.7160}$ & $\mathbf{0.8397}$ & $\mathbf{0.1135}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đối sánh hiệu năng trên tập Test độc lập giữa Bộ đặc trưng Tuần 5 (98 biến) và Tuần 6 (114 biến) tại Mốc Giữa kỳ 50\% trên Dynamic Active Cohort ($N = 24{,}601$, ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_dynamic_bench_50}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{2.65cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Thuật toán} & \textbf{Bộ đặc trưng} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+Logistic Regression & Tuần 5 Mở rộng & $0.9395$ & $0.9166$ & $0.8102$ & $0.7453$ & $0.8875$ & $0.0838$ \\
+Logistic Regression & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9423}$ & $\mathbf{0.9198}$ & $\mathbf{0.8196}$ & $\mathbf{0.7543}$ & $\mathbf{0.8972}$ & $\mathbf{0.0821}$ \\
+\midrule
+Random Forest & Tuần 5 Mở rộng & $0.9379$ & $0.9162$ & $0.8106$ & $\mathbf{0.7300}$ & $0.9112$ & $0.0843$ \\
+Random Forest & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9424}$ & $\mathbf{0.9211}$ & $\mathbf{0.8137}$ & $0.7273$ & $\mathbf{0.9234}$ & $\mathbf{0.0819}$ \\
+\midrule
+Gradient Boosting & Tuần 5 Mở rộng & $0.9382$ & $0.9147$ & $0.8113$ & $0.7390$ & $\mathbf{0.8992}$ & $0.0847$ \\
+Gradient Boosting & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9423}$ & $\mathbf{0.9194}$ & $\mathbf{0.8143}$ & $\mathbf{0.7498}$ & $0.8909$ & $\mathbf{0.0822}$ \\
+\midrule
+LightGBM & Tuần 5 Mở rộng & $0.9400$ & $0.9174$ & $0.8122$ & $0.7435$ & $0.8949$ & $0.0834$ \\
+\textbf{LightGBM} & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9432}$ & $\mathbf{0.9213}$ & $\mathbf{0.8182}$ & $\mathbf{0.7534}$ & $\mathbf{0.8952}$ & $\mathbf{0.0812}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đối sánh hiệu năng trên tập Test độc lập giữa Bộ đặc trưng Tuần 5 (98 biến) và Tuần 6 (114 biến) tại Mốc Tiền cuối khóa 75\% trên Dynamic Active Cohort ($N = 23{,}159$, ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_dynamic_bench_75}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{2.65cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Thuật toán} & \textbf{Bộ đặc trưng} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+Logistic Regression & Tuần 5 Mở rộng & $0.9548$ & $0.9330$ & $0.8380$ & $0.7706$ & $0.9182$ & $0.0692$ \\
+Logistic Regression & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9586}$ & $\mathbf{0.9392}$ & $\mathbf{0.8535}$ & $\mathbf{0.7882}$ & $\mathbf{0.9306}$ & $\mathbf{0.0650}$ \\
+\midrule
+Random Forest & Tuần 5 Mở rộng & $0.9568$ & $0.9359$ & $0.8361$ & $0.7529$ & $0.9400$ & $0.0681$ \\
+Random Forest & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9598}$ & $\mathbf{0.9398}$ & $\mathbf{0.8430}$ & $\mathbf{0.7578}$ & $\mathbf{0.9496}$ & $\mathbf{0.0656}$ \\
+\midrule
+Gradient Boosting & Tuần 5 Mở rộng & $0.9576$ & $0.9369$ & $0.8417$ & $0.7716$ & $\mathbf{0.9259}$ & $0.0671$ \\
+Gradient Boosting & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9591}$ & $\mathbf{0.9402}$ & $\mathbf{0.8441}$ & $\mathbf{0.7804}$ & $0.9192$ & $\mathbf{0.0646}$ \\
+\midrule
+LightGBM & Tuần 5 Mở rộng & $0.9577$ & $0.9371$ & $0.8446$ & $0.7755$ & $0.9273$ & $0.0673$ \\
+\textbf{LightGBM} & \textbf{Tuần 6 Nâng cao} & $\mathbf{0.9623}$ & $\mathbf{0.9434}$ & $\mathbf{0.8509}$ & $\mathbf{0.7804}$ & $\mathbf{0.9354}$ & $\mathbf{0.0636}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đối sánh hiệu năng trên tập Test độc lập giữa Bộ đặc trưng Tuần 5 (98 biến) và Tuần 6 (114 biến) tại Mốc Toàn khóa 100\% trên Dynamic Active Cohort ($N = 22{,}522$, ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_dynamic_bench_100}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} L{2.85cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Định nghĩa Cohort} & \textbf{Thuật toán (Tuần 6)} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & Logistic Regression & $0.8968$ & $0.9237$ & $0.8161$ & $0.7746$ & $0.8623$ & $0.1266$ \\
+ & Random Forest & $0.8949$ & $0.9227$ & $0.8178$ & $0.7616$ & $\mathbf{0.8830}$ & $0.1279$ \\
+ & Gradient Boosting & $\mathbf{0.9003}$ & $\mathbf{0.9265}$ & $\mathbf{0.8245}$ & $0.7819$ & $0.8721$ & $\mathbf{0.1242}$ \\
+ & LightGBM & $0.8998$ & $0.9264$ & $0.8236$ & $\mathbf{0.7823}$ & $0.8693$ & $0.1245$ \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Pre-Course Active}\\($N = 29{,}915$)}} & Logistic Regression & $0.8742$ & $0.8927$ & $0.7764$ & $0.7148$ & $0.8495$ & $0.1393$ \\
+ & Random Forest & $0.8730$ & $0.8909$ & $0.7700$ & $0.6975$ & $\mathbf{0.8593}$ & $0.1408$ \\
+ & Gradient Boosting & $\mathbf{0.8769}$ & $\mathbf{0.8945}$ & $\mathbf{0.7806}$ & $0.7182$ & $0.8549$ & $\mathbf{0.1380}$ \\
+ & LightGBM & $0.8760$ & $0.8942$ & $0.7800$ & $\mathbf{0.7240}$ & $0.8453$ & $0.1384$ \\
+\bottomrule
+\end{tabularx}
+\caption{Hiệu năng Bộ đặc trưng Tuần 6 (114 biến) trên hai Cohort Full ($N=32{,}593$) và Pre-Course Active ($N=29{,}915$) tại Mốc Cảnh báo sớm 25\% (ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_macro_bench_25}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} L{2.85cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Định nghĩa Cohort} & \textbf{Thuật toán (Tuần 6)} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & Logistic Regression & $0.9456$ & $0.9604$ & $0.8753$ & $0.8470$ & $0.9056$ & $0.0891$ \\
+ & Random Forest & $0.9467$ & $0.9614$ & $0.8783$ & $0.8381$ & $\mathbf{0.9225}$ & $0.0877$ \\
+ & Gradient Boosting & $\mathbf{0.9478}$ & $\mathbf{0.9621}$ & $\mathbf{0.8802}$ & $\mathbf{0.8491}$ & $0.9137$ & $\mathbf{0.0871}$ \\
+ & LightGBM & $0.9472$ & $0.9618$ & $0.8792$ & $0.8450$ & $0.9162$ & $0.0878$ \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Pre-Course Active}\\($N = 29{,}915$)}} & Logistic Regression & $\mathbf{0.9361}$ & $\mathbf{0.9454}$ & $0.8536$ & $\mathbf{0.8059}$ & $0.9073$ & $0.0966$ \\
+ & Random Forest & $0.9339$ & $0.9440$ & $0.8499$ & $0.7885$ & $\mathbf{0.9217}$ & $0.0973$ \\
+ & Gradient Boosting & $0.9352$ & $0.9453$ & $\mathbf{0.8560}$ & $0.8030$ & $0.9164$ & $\mathbf{0.0961}$ \\
+ & LightGBM & $0.9350$ & $0.9452$ & $0.8518$ & $0.8001$ & $0.9106$ & $0.0967$ \\
+\bottomrule
+\end{tabularx}
+\caption{Hiệu năng Bộ đặc trưng Tuần 6 (114 biến) trên hai Cohort Full ($N=32{,}593$) và Pre-Course Active ($N=29{,}915$) tại Mốc Giữa kỳ 50\% (ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_macro_bench_50}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} L{2.85cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Định nghĩa Cohort} & \textbf{Thuật toán (Tuần 6)} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & Logistic Regression & $0.9714$ & $0.9793$ & $0.9198$ & $\mathbf{0.8938}$ & $0.9474$ & $0.0608$ \\
+ & Random Forest & $0.9735$ & $0.9806$ & $0.9205$ & $0.8853$ & $\mathbf{0.9586}$ & $0.0594$ \\
+ & Gradient Boosting & $\mathbf{0.9738}$ & $\mathbf{0.9807}$ & $\mathbf{0.9227}$ & $0.8930$ & $0.9543$ & $\mathbf{0.0590}$ \\
+ & LightGBM & $0.9730$ & $0.9803$ & $0.9225$ & $0.8914$ & $0.9559$ & $\mathbf{0.0590}$ \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Pre-Course Active}\\($N = 29{,}915$)}} & Logistic Regression & $0.9638$ & $0.9698$ & $0.8969$ & $0.8550$ & $0.9431$ & $0.0688$ \\
+ & Random Forest & $0.9650$ & $0.9712$ & $0.9014$ & $0.8540$ & $\mathbf{0.9543}$ & $0.0675$ \\
+ & Gradient Boosting & $0.9668$ & $0.9719$ & $0.8983$ & $0.8569$ & $0.9438$ & $0.0671$ \\
+ & LightGBM & $\mathbf{0.9670}$ & $\mathbf{0.9725}$ & $\mathbf{0.9033}$ & $\mathbf{0.8637}$ & $0.9467$ & $\mathbf{0.0657}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Hiệu năng Bộ đặc trưng Tuần 6 (114 biến) trên hai Cohort Full ($N=32{,}593$) và Pre-Course Active ($N=29{,}915$) tại Mốc Tiền cuối khóa 75\% (ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_macro_bench_75}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} L{2.85cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Định nghĩa Cohort} & \textbf{Thuật toán (Tuần 6)} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Test F1} & \textbf{Test Rec} & \textbf{Test Prec} & \textbf{Brier} \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & Logistic Regression & $0.9819$ & $0.9866$ & $0.9373$ & $0.9129$ & $0.9631$ & $0.0472$ \\
+ & Random Forest & $0.9840$ & $0.9882$ & $0.9399$ & $0.9032$ & $\mathbf{0.9797}$ & $0.0449$ \\
+ & Gradient Boosting & $\mathbf{0.9844}$ & $\mathbf{0.9884}$ & $0.9411$ & $0.9166$ & $0.9670$ & $0.0438$ \\
+ & LightGBM & $0.9840$ & $0.9882$ & $\mathbf{0.9431}$ & $\mathbf{0.9178}$ & $0.9699$ & $\mathbf{0.0437}$ \\
+\midrule
+\multirow{4}{*}{\parbox{2.9cm}{\textbf{Pre-Course Active}\\($N = 29{,}915$)}} & Logistic Regression & $0.9774$ & $0.9815$ & $0.9269$ & $0.8921$ & $0.9646$ & $0.0508$ \\
+ & Random Forest & $0.9794$ & $0.9829$ & $0.9250$ & $0.8762$ & $\mathbf{0.9795}$ & $0.0504$ \\
+ & Gradient Boosting & $\mathbf{0.9809}$ & $\mathbf{0.9839}$ & $\mathbf{0.9315}$ & $0.8969$ & $0.9688$ & $\mathbf{0.0482}$ \\
+ & LightGBM & $0.9807$ & $0.9838$ & $0.9302$ & $\mathbf{0.8993}$ & $0.9634$ & $0.0483$ \\
+\bottomrule
+\end{tabularx}
+\caption{Hiệu năng Bộ đặc trưng Tuần 6 (114 biến) trên hai Cohort Full ($N=32{,}593$) và Pre-Course Active ($N=29{,}915$) tại Mốc Toàn khóa 100\% (ngưỡng mặc định $\tau = 0.50$).}
+\label{tab:w6_macro_bench_100}
+
+\end{table}
+
+\subsection{Học nhạy Chi phí (Cost-Sensitive) \& Tối ưu Ngưỡng Quyết định trên Validation (Zero Test Leakage)}
+
+Dù LightGBM sử dụng Bộ đặc trưng Tuần 6 nâng ROC-AUC tại mốc 25\% Dynamic Active Cohort lên $0.8507$, ngưỡng phân loại mặc định $\tau = 0.50$ không cân bằng lớp vẫn thiên lệch về Precision ($0.7807$), khiến độ nhạy chỉ đạt $\text{Test Recall} = 0.6585 < 0.75$ vì tỷ lệ At-Risk trên tập này là $41.39\%$. Trong bài toán Cảnh báo Sớm giáo dục, chi phí bỏ sót một sinh viên sắp bỏ học hoặc trượt môn (False Negative) cao hơn rất nhiều so với một cảnh báo nhắc nhở nhầm nhẹ (False Positive)~\cite{jayaprakash2014,elkan2001}. Do đó, nghiên cứu áp dụng đồng thời hai kỹ thuật:
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Học nhạy Chi phí (Cost-Sensitive Learning)}~\cite{elkan2001}: Áp dụng cơ chế cân bằng trọng số lớp tỷ lệ nghịch với tần suất xuất hiện (Balanced Class Weights) trên cả 3 họ thuật toán (Logistic Regression, Random Forest, LightGBM) để tự động tăng trọng số mất mát cho lớp At-Risk.
+    \item \textbf{Tinh chỉnh Ngưỡng $\tau^*$ thuần trên Validation (Zero Test Leakage)}~\cite{kaufman2012}: Quét lưới ngưỡng xác suất $\tau \in \{0.15, 0.16, \dots, 0.70\}$ với bước nhảy $\Delta\tau = 0.01$ \textbf{duy nhất trên tập Validation} để giải bài toán tối ưu có ràng buộc:
+    \begin{equation}
+    \tau^* = \arg\max_{\tau \in [0.15,\, 0.70]} F_1^{\text{val}}(\tau) \qquad \text{sao cho} \qquad \text{Recall}^{\text{val}}(\tau) \ge 0.76
+    \end{equation}
+    Sau đó khóa cứng $\tau^*$ và đánh giá duy nhất một lần trên tập Test độc lập.
+\end{enumerate}
+
+Chuỗi Bảng~\ref{tab:w6_early_warning_25}--\ref{tab:w6_early_warning_100} (cùng Hình~\ref{fig:w6_breakthrough}) trình bày đầy đủ kết quả của toàn bộ 36 cấu hình Cảnh báo Sớm Cost-Sensitive (4 lát cắt $\times$ 3 Cohort $\times$ 3 họ mô hình), chứng minh bước nhảy vọt về độ nhạy phát hiện sớm trên tất cả các mốc thời gian:
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm} L{2.85cm} Z Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Cohort} & \textbf{Mô hình (Tuần 6)} & \shortstack{\textbf{Rec}\\\textbf{($\tau=0.5$)}} & \shortstack{\textbf{$\tau^*$}\\\textbf{(Val)}} & \shortstack{\textbf{Val}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Prec}} & \shortstack{\textbf{Test}\\\textbf{F1}} & \textbf{AUC} \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Dynamic Active}\\($N = 26{,}248$)}} & LogReg (Balanced) & $0.7216$ & $0.44$ & $0.7655$ & $\mathbf{0.7751}$ & $0.6966$ & $\mathbf{0.7338}$ & $0.8487$ \\
+ & Random Forest (Bal.) & $0.6759$ & $0.39$ & $0.7880$ & $\mathbf{0.7861}$ & $0.6725$ & $\mathbf{0.7249}$ & $0.8449$ \\
+ & \textbf{LightGBM (Balanced)} & $0.7152$ & $\mathbf{0.44}$ & $0.7713$ & $\mathbf{0.7564}$ & $0.6971$ & $\mathbf{0.7256}$ & $\mathbf{0.8508}$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Pre-Course Act.}\\($N = 29{,}915$)}} & LogReg (Balanced) & $0.7230$ & $0.43$ & $0.7952$ & $\mathbf{0.7669}$ & $0.7924$ & $\mathbf{0.7794}$ & $0.8742$ \\
+ & Random Forest (Bal.) & $0.6999$ & $0.38$ & $0.8227$ & $\mathbf{0.8011}$ & $0.7597$ & $\mathbf{0.7798}$ & $0.8732$ \\
+ & \textbf{LightGBM (Balanced)} & $0.7298$ & $\mathbf{0.39}$ & $0.8154$ & $\mathbf{0.7919}$ & $0.7780$ & $\mathbf{0.7849}$ & $\mathbf{0.8765}$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & LogReg (Balanced) & $0.7608$ & $0.44$ & $0.8158$ & $\mathbf{0.7941}$ & $0.8425$ & $\mathbf{0.8176}$ & $0.8968$ \\
+ & Random Forest (Bal.) & $0.7510$ & $0.42$ & $0.8178$ & $\mathbf{0.8007}$ & $0.8364$ & $\mathbf{0.8181}$ & $0.8958$ \\
+ & \textbf{LightGBM (Balanced)} & $0.7730$ & $\mathbf{0.43}$ & $0.8166$ & $\mathbf{0.8072}$ & $0.8482$ & $\mathbf{0.8272}$ & $\mathbf{0.9009}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Kết quả Cảnh báo Sớm Cost-Sensitive với ngưỡng $\tau^*$ tối ưu thuần trên Validation tại Mốc Cảnh báo sớm 25\% (cả 3 Cohort, Zero Test Leakage).}
+\label{tab:w6_early_warning_25}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm} L{2.85cm} Z Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Cohort} & \textbf{Mô hình (Tuần 6)} & \shortstack{\textbf{Rec}\\\textbf{($\tau=0.5$)}} & \shortstack{\textbf{$\tau^*$}\\\textbf{(Val)}} & \shortstack{\textbf{Val}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Prec}} & \shortstack{\textbf{Test}\\\textbf{F1}} & \textbf{AUC} \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Dynamic Active}\\($N = 24{,}601$)}} & LogReg (Balanced) & $0.7821$ & $0.55$ & $0.7631$ & $0.7494$ & $0.7953$ & $\mathbf{0.7717}$ & $0.9069$ \\
+ & Random Forest (Bal.) & $0.7282$ & $0.45$ & $0.7684$ & $\mathbf{0.7623}$ & $0.7705$ & $\mathbf{0.7664}$ & $0.9026$ \\
+ & \textbf{LightGBM (Balanced)} & $0.7563$ & $\mathbf{0.49}$ & $0.7866$ & $\mathbf{0.7646}$ & $0.7861$ & $\mathbf{0.7752}$ & $\mathbf{0.9070}$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Pre-Course Act.}\\($N = 29{,}915$)}} & LogReg (Balanced) & $0.8088$ & $0.47$ & $0.8255$ & $\mathbf{0.8189}$ & $0.8915$ & $\mathbf{0.8536}$ & $\mathbf{0.9361}$ \\
+ & Random Forest (Bal.) & $0.7982$ & $0.44$ & $0.8357$ & $\mathbf{0.8179}$ & $0.8867$ & $\mathbf{0.8509}$ & $0.9338$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8073$ & $\mathbf{0.41}$ & $0.8530$ & $\mathbf{0.8343}$ & $0.8787$ & $\mathbf{0.8559}$ & $0.9344$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & LogReg (Balanced) & $0.8393$ & $0.43$ & $0.8703$ & $\mathbf{0.8592}$ & $0.8911$ & $\mathbf{0.8749}$ & $0.9457$ \\
+ & Random Forest (Bal.) & $0.8360$ & $0.50$ & $0.8512$ & $\mathbf{0.8360}$ & $0.9303$ & $\mathbf{0.8807}$ & $0.9471$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8417$ & $\mathbf{0.48}$ & $0.8625$ & $\mathbf{0.8454}$ & $0.9130$ & $\mathbf{0.8779}$ & $\mathbf{0.9480}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Kết quả Cảnh báo Sớm Cost-Sensitive với ngưỡng $\tau^*$ tối ưu thuần trên Validation tại Mốc Giữa kỳ 50\% (cả 3 Cohort, Zero Test Leakage).}
+\label{tab:w6_early_warning_50}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm} L{2.85cm} Z Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Cohort} & \textbf{Mô hình (Tuần 6)} & \shortstack{\textbf{Rec}\\\textbf{($\tau=0.5$)}} & \shortstack{\textbf{$\tau^*$}\\\textbf{(Val)}} & \shortstack{\textbf{Val}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Prec}} & \shortstack{\textbf{Test}\\\textbf{F1}} & \textbf{AUC} \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Dynamic Active}\\($N = 23{,}159$)}} & LogReg (Balanced) & $0.8290$ & $0.60$ & $0.7849$ & $\mathbf{0.7813}$ & $0.8577$ & $\mathbf{0.8177}$ & $0.9426$ \\
+ & Random Forest (Bal.) & $0.7615$ & $0.47$ & $0.7822$ & $\mathbf{0.7795}$ & $0.8792$ & $\mathbf{0.8263}$ & $\mathbf{0.9435}$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8092$ & $\mathbf{0.53}$ & $0.8002$ & $\mathbf{0.7894}$ & $0.8506$ & $\mathbf{0.8189}$ & $0.9430$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Pre-Course Act.}\\($N = 29{,}915$)}} & LogReg (Balanced) & $0.8574$ & $0.50$ & $0.8810$ & $\mathbf{0.8574}$ & $0.9378$ & $\mathbf{0.8958}$ & $0.9639$ \\
+ & Random Forest (Bal.) & $0.8565$ & $0.48$ & $0.8786$ & $\mathbf{0.8632}$ & $0.9497$ & $\mathbf{0.9044}$ & $0.9657$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8646$ & $\mathbf{0.45}$ & $0.8892$ & $\mathbf{0.8762}$ & $0.9309$ & $\mathbf{0.9027}$ & $\mathbf{0.9662}$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & LogReg (Balanced) & $0.8897$ & $0.54$ & $0.8914$ & $\mathbf{0.8808}$ & $0.9592$ & $\mathbf{0.9183}$ & $0.9714$ \\
+ & Random Forest (Bal.) & $0.8861$ & $0.47$ & $0.9065$ & $\mathbf{0.8926}$ & $0.9547$ & $\mathbf{0.9226}$ & $0.9732$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8906$ & $\mathbf{0.49}$ & $0.9048$ & $\mathbf{0.8922}$ & $0.9576$ & $\mathbf{0.9238}$ & $\mathbf{0.9734}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Kết quả Cảnh báo Sớm Cost-Sensitive với ngưỡng $\tau^*$ tối ưu thuần trên Validation tại Mốc Tiền cuối khóa 75\% (cả 3 Cohort, Zero Test Leakage).}
+\label{tab:w6_early_warning_75}
+
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm} L{2.85cm} Z Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Cohort} & \textbf{Mô hình (Tuần 6)} & \shortstack{\textbf{Rec}\\\textbf{($\tau=0.5$)}} & \shortstack{\textbf{$\tau^*$}\\\textbf{(Val)}} & \shortstack{\textbf{Val}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Rec}} & \shortstack{\textbf{Test}\\\textbf{Prec}} & \shortstack{\textbf{Test}\\\textbf{F1}} & \textbf{AUC} \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Dynamic Active}\\($N = 22{,}522$)}} & LogReg (Balanced) & $0.8412$ & $0.60$ & $0.8400$ & $\mathbf{0.8098}$ & $0.8978$ & $\mathbf{0.8515}$ & $0.9593$ \\
+ & Random Forest (Bal.) & $0.7863$ & $0.48$ & $0.8273$ & $\mathbf{0.7922}$ & $0.9171$ & $\mathbf{0.8501}$ & $0.9610$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8206$ & $\mathbf{0.54}$ & $0.8489$ & $\mathbf{0.8127}$ & $0.9090$ & $\mathbf{0.8582}$ & $\mathbf{0.9616}$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Pre-Course Act.}\\($N = 29{,}915$)}} & LogReg (Balanced) & $0.8950$ & $0.49$ & $0.9027$ & $\mathbf{0.8964}$ & $0.9588$ & $\mathbf{0.9266}$ & $0.9774$ \\
+ & Random Forest (Bal.) & $0.8786$ & $0.50$ & $0.8969$ & $\mathbf{0.8786}$ & $0.9791$ & $\mathbf{0.9261}$ & $0.9797$ \\
+ & \textbf{LightGBM (Balanced)} & $0.8974$ & $\mathbf{0.53}$ & $0.9041$ & $\mathbf{0.8940}$ & $0.9667$ & $\mathbf{0.9289}$ & $\mathbf{0.9805}$ \\
+\midrule
+\multirow{3}{*}{\parbox{2.6cm}{\textbf{Full Cohort}\\($N = 32{,}593$)}} & LogReg (Balanced) & $0.9097$ & $0.63$ & $0.9089$ & $\mathbf{0.8946}$ & $0.9826$ & $\mathbf{0.9365}$ & $0.9819$ \\
+ & Random Forest (Bal.) & $0.9036$ & $0.48$ & $0.9191$ & $\mathbf{0.9064}$ & $0.9789$ & $\mathbf{0.9413}$ & $0.9840$ \\
+ & \textbf{LightGBM (Balanced)} & $0.9113$ & $\mathbf{0.45}$ & $0.9349$ & $\mathbf{0.9166}$ & $0.9699$ & $\mathbf{0.9425}$ & $\mathbf{0.9847}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Kết quả Cảnh báo Sớm Cost-Sensitive với ngưỡng $\tau^*$ tối ưu thuần trên Validation tại Mốc Toàn khóa 100\% (cả 3 Cohort, Zero Test Leakage).}
+\label{tab:w6_early_warning_100}
+
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{reports/figures/29_week6_early_warning_breakthrough_25_50_75_100.png}
+\caption{Tiến hóa Test ROC-AUC giữa bộ đặc trưng Tuần 5 và Tuần 6 (A) và đột phá vượt ngưỡng Early Warning ($\text{Recall} \ge 0.75$, $\text{F1} \ge 0.70$) qua chiến lược \textbf{LightGBM (Balanced)} + tối ưu ngưỡng $\tau^*$ trên tập Validation (B).}
+\label{fig:w6_breakthrough}
+\end{figure}
+
+\begin{monobox}[Đánh giá Tiêu chuẩn Nghiệm thu Câu hỏi Nghiên cứu \textbf{RQ2}]
+Chiến lược kết hợp 16 đặc trưng động học Tuần 6 với mô hình \textbf{LightGBM (Balanced)} (cũng như \textbf{Logistic Regression Balanced}) và tinh chỉnh ngưỡng thuần trên tập Validation đã \textbf{vượt toàn bộ 3 tiêu chuẩn nghiệm thu của đề cương ngay tại lát cắt sớm 25\%} trên cả 3 định nghĩa Cohort:
+\begin{enumerate}[itemsep=1.5pt,topsep=1.5pt]
+    \item \textbf{Trên Dynamic Active Cohort ($N = 26{,}248$, ngưỡng $\tau^* = 0.44$)}: \textbf{LightGBM (Balanced)} đạt $\text{Test ROC-AUC} = \mathbf{0.8508}$ (mục tiêu $\ge 0.80$ theo chuẩn phân tách tốt của Hosmer et al., 2013~\cite{hosmer2013}), $\text{Test Recall} = \mathbf{75.64\%}$ (tăng $+9.79$ điểm \% so với LightGBM chuẩn $\tau=0.50$, vượt mục tiêu thực tiễn $\ge 75\%$ tham chiếu theo vùng hiệu năng cảnh báo sớm OAAI~\cite{jayaprakash2014}) và $\text{Test F1} = \mathbf{0.7256}$ (vượt ràng buộc cân bằng $\ge 0.70$); trong khi \textbf{Logistic Regression (Balanced, $\tau^* = 0.44$)} đạt $\text{Test Recall} = \mathbf{77.51\%}$, $\text{Test F1} = \mathbf{0.7338}$ ($\text{AUC}=0.8487$).
+    \item \textbf{Trên Pre-Course Active ($\tau^* = 0.39$) và Full Cohort ($\tau^* = 0.43$)}: LightGBM (Balanced) đạt Test Recall lần lượt \textbf{79.19\%} ($\text{AUC}=0.8765$, $\text{F1}=0.7849$) và \textbf{80.72\%} ($\text{AUC}=0.9009$, $\text{F1}=0.8272$).
+\end{enumerate}
+\end{monobox}
+
+\section{Định hướng nghiên cứu Tuần 7}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Giao thức 5-Fold Stratified Group CV}
+    \item \textbf{Đối sánh 5 Baseline \& 5 Mô hình Nâng cao}
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{brier1950}
+G.~W.~Brier (1950). Verification of forecasts expressed in terms of probability. \textit{Monthly Weather Review}, 78(1), 1--3. DOI: \url{https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}
+
+\bibitem{chandola2009}
+V.~Chandola, A.~Banerjee, and V.~Kumar (2009). Anomaly detection: A survey. \textit{ACM Computing Surveys}, 41(3), Article~15, pp.~15:1--15:58. DOI: \url{https://doi.org/10.1145/1541880.1541882}
+
+\bibitem{cohen1988}
+J.~Cohen (1988). \textit{Statistical Power Analysis for the Behavioral Sciences} (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.
+
+\bibitem{cox1958}
+D.~R.~Cox (1958). The regression analysis of binary sequences. \textit{Journal of the Royal Statistical Society: Series B (Methodological)}, 20(2), 215--242.
+
+\bibitem{davis2006}
+J.~Davis and M.~Goadrich (2006). The relationship between Precision-Recall and ROC curves. In \textit{Proceedings of the 23rd International Conference on Machine Learning (ICML '06)}, pp.~233--240. ACM. DOI: \url{https://doi.org/10.1145/1143844.1143874}
+
+\bibitem{elkan2001}
+C.~Elkan (2001). The foundations of cost-sensitive learning. In \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI '01)}, pp.~973--978.
+
+\bibitem{fawcett2006}
+T.~Fawcett (2006). An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8), 861--874. DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+
+\bibitem{friedman2001}
+J.~H.~Friedman (2001). Greedy function approximation: A gradient boosting machine. \textit{The Annals of Statistics}, 29(5), 1189--1232. DOI: \url{https://doi.org/10.1214/aos/1013203451}
+
+\bibitem{hosmer2013}
+D.~W.~Hosmer~Jr., S.~Lemeshow, and R.~X.~Sturdivant (2013). \textit{Applied Logistic Regression} (3rd ed.). Hoboken, NJ: John Wiley \& Sons. DOI: \url{https://doi.org/10.1002/9781118548387}
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{ke2017}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y.~Liu (2017). LightGBM: A highly efficient gradient boosting decision tree. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~3146--3154.
+
+\bibitem{kraskov2004}
+A.~Kraskov, H.~St\"ogbauer, and P.~Grassberger (2004). Estimating mutual information. \textit{Physical Review E}, 69(6), 066138. DOI: \url{https://doi.org/10.1103/PhysRevE.69.066138}
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{shannon1948}
+C.~E.~Shannon (1948). A mathematical theory of communication. \textit{The Bell System Technical Journal}, 27(3), 379--423. DOI: \url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+
+\bibitem{shiffler1988}
+R.~E.~Shiffler (1988). Maximum $Z$ scores and outliers. \textit{The American Statistician}, 42(1), 79--80. DOI: \url{https://doi.org/10.1080/00031305.1988.10475530}
+
+\bibitem{tukey1977}
+J.~W.~Tukey (1977). \textit{Exploratory Data Analysis}. Reading, MA: Addison-Wesley.
+
+\bibitem{zimmerman2000}
+B.~J.~Zimmerman (2000). Attaining self-regulation: A social cognitive perspective. In M.~Boekaerts, P.~R.~Pintrich, and M.~Zeidner (Eds.), \textit{Handbook of Self-Regulation}, pp.~13--39. San Diego, CA: Academic Press.
+
+\end{thebibliography}
+
+\end{document}

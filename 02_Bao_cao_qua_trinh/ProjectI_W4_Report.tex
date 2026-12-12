@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\graphicspath{{../03_Code/Source_Code/reports/figures/}{../03_Code/Source_Code/}{../reports/figures/}{reports/figures/}{../}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 4}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 4}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Xây dựng quy trình tiền xử lý dữ liệu chuẩn hóa, xử lý giá trị khuyết thiếu, kiểm soát rò rỉ dữ liệu, xử lý ngoại lai, phân tầng Train/Val/Test và cân bằng lớp}\\[1cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 8 / 11 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.5cm}
+
+\tableofcontents
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+\newpage
+
+\section{Tổng quan tiến độ tuần 4}
+
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.3cm} Y >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai trong Tuần 4} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T4.1} & Xử lý giá trị khuyết thiếu về điểm bài tập tổng hợp của sinh viên (gán giá trị $0$ cho trường hợp chưa có bài nộp, kèm biến chỉ báo trạng thái chưa nộp bài) & HOÀN THÀNH \\
+\textbf{T4.2} & Xử lý giá trị khuyết thiếu ở ngày nộp bài (\texttt{date\_submitted}) và chỉ số kinh tế vùng (\texttt{imd\_band}, điền bằng giá trị phổ biến nhất tập huấn luyện là phân vị 20--30\% ánh xạ thành mức 2, kèm biến chỉ báo thiếu thông tin kinh tế vùng) & HOÀN THÀNH \\
+\textbf{T4.3} & Phân tích \& xử lý sinh viên Withdrawn sớm (hủy đăng ký trước ngày khai giảng, $\text{date\_unregistration} < 0$, và không có tương tác) & HOÀN THÀNH \\
+\textbf{T4.4} & Phát hiện \& xử lý ngoại lai (Extreme IQR Capping $Q_3 + 3 \times \text{IQR}$, Winsorization \& biến đổi hàm $\ln(1+x)$) & HOÀN THÀNH \\
+\textbf{T4.5} & Mã hóa biến phân loại (Ordinal mapping thứ bậc \& One-Hot Encoding danh mục) & HOÀN THÀNH \\
+\textbf{T4.6} & Chuẩn hóa dữ liệu số (chuẩn hóa bền vững theo trung vị và khoảng tứ phân vị thay thế cho chuẩn hóa Z-score) đảm bảo \textbf{Zero Data Leakage} & HOÀN THÀNH \\
+\textbf{T4.7} & Chia tập Train/Val/Test (70/15/15) - Phân tầng Stratified \& Group Split theo \texttt{id\_student} & HOÀN THÀNH \\
+\textbf{T4.8} & Đối sánh các phương pháp cân bằng lớp trên tập huấn luyện (cấu hình chuẩn, điều chỉnh trọng số lớp theo tỷ lệ nghịch tần suất và kỹ thuật sinh mẫu tổng hợp SMOTE) & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Tiến độ thực hiện các nhiệm vụ nghiên cứu trong Tuần 4.}
+\end{table}
+
+\section{Chiến lược và cơ chế xử lý giá trị khuyết thiếu (T4.1 \& T4.2)}
+
+Khảo sát trên bảng đặc trưng cấp độ Sinh viên -- Khóa học của bộ dữ liệu OULAD~\cite{kuzilek2017} ($N = 32{,}593$ bản ghi), các biến khuyết thiếu phản ánh 4 cơ chế theo phân loại của Rubin (1976)~\cite{rubin1976}:
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.5cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} Y@{}}
+\toprule
+\textbf{Tên trường dữ liệu} & \textbf{Số lượng thiếu} & \textbf{Tỷ lệ (\%) } & \textbf{Chiến lược tiền xử lý áp dụng} \\
+\midrule
+\texttt{date\_unregistration} & $22{,}521$ & $69.10\%$ & Giữ nguyên nghĩa không rút môn; loại khỏi tập đặc trưng đầu vào $X$ \\
+\texttt{tma1\_score} & $8{,}167$ & $25.06\%$ & Điền giá trị $0$ điểm, bổ sung biến chỉ báo đã nộp TMA1 nhận giá trị $0$ \\
+\texttt{tma1\_days\_early} (số ngày nộp sớm TMA1) & $8{,}128$ & $24.94\%$ & Điền bằng giá trị phạt trễ danh nghĩa $-10$ ngày \\
+\texttt{avg\_score} & $6{,}773$ & $20.78\%$ & Điền giá trị $0$ điểm, bổ sung biến chỉ báo chưa có bài nộp nhận giá trị $1$ \\
+\texttt{avg\_days\_early} & $6{,}751$ & $20.71\%$ & Điền bằng giá trị phạt trễ danh nghĩa $-10$ ngày$^*$ \\
+\texttt{imd\_band} & $1{,}111$ & $3.41\%$ & Điền bằng giá trị phổ biến nhất tập huấn luyện (phân vị 20--30\% -- Decile 3 ánh xạ thành giá trị $2$), kèm biến chỉ báo thiếu thông tin vùng nhận giá trị $1$ \\
+\texttt{date\_registration} & $45$ & $0.14\%$ & Điền bằng trung vị tập huấn luyện ($-57$ ngày) \\
+\bottomrule
+\end{tabularx}
+\caption{Thống kê và chiến lược xử lý dữ liệu khuyết thiếu trong bộ dữ liệu OULAD.}
+
+\vspace{0.15cm}
+\noindent\footnotesize$^*$ \textit{Giải trình kỹ thuật về giá trị phạt trễ danh nghĩa}: Trong khảo sát sơ bộ Tuần 3, nghiên cứu dùng mức $-5.0$ ngày (mức trễ 1 tuần tượng trưng). Trong quy trình chuẩn Tuần 4, giá trị này được nâng lên $-10.0$ ngày nhằm tạo ra một bước nhảy gián đoạn (Discontinuous Penalty Boundary) vượt ra ngoài phân vị 99\% của nhóm nộp trễ thực tế (vốn chỉ trễ từ 1--5 ngày), giúp các mô hình cây quyết định~\cite{breiman1984,breiman2001} dễ dàng phân tách triệt để sinh viên bỏ nộp bài hoàn toàn khỏi sinh viên nộp muộn thông thường.
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{reports/figures/15_missing_values_heatmap_and_imputation.png}
+\caption{Tỷ lệ Missing values trước tiền xử lý và so sánh phân phối điểm bài tập trung bình (\texttt{avg\_score}) trước và sau khi thực hiện Imputation.}
+\end{figure}
+
+
+\section{Phân tích và xử lý nhóm sinh viên Withdrawn sớm (T4.3)}
+
+Nhóm sinh viên hủy đăng ký trước ngày khai giảng chính thức ($\text{date\_unregistration} < 0$) thể hiện hành vi đặc thù (đối chiếu với hiện tượng \textit{cold-start} đã nêu trong Hlosta et al., 2017~\cite{hlosta2017}):
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item Tổng cộng có \textbf{$2{,}678$ lượt đăng ký} rút môn trước ngày 0, chiếm \textbf{$8.22\%$} tổng dữ liệu OULAD.
+    \item Trong nhóm này, \textbf{$99.93\%$} mang nhãn kết quả \texttt{Withdrawn} ($2{,}676$ sinh viên) và chỉ $2$ sinh viên nhận nhãn \texttt{Fail}.
+    \item Đáng chú ý, có tới \textbf{$2{,}213$ sinh viên hoàn toàn có 0 lượt click} trên hệ thống LMS ($82.64\%$). Nhóm này thực tế chưa từng tham gia học tập.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{reports/figures/16_early_unregistration_impact.png}
+\caption{Cơ cấu sinh viên theo thời điểm hủy đăng ký và tỷ lệ hoàn toàn không có tương tác click giữa nhóm rút trước khai giảng so với nhóm tham gia khóa học.}
+\end{figure}
+
+Quy trình tiền xử lý được thiết kế hỗ trợ hai luồng cấu hình dữ liệu linh hoạt:
+\begin{enumerate}
+    \item \textbf{Full Cohort ($N = 32{,}593$)}: Giữ toàn bộ dữ liệu, phù hợp với bài toán quản trị tuyển sinh và hoạch định nguồn lực đào tạo chung của trường.
+    \item \textbf{Active Cohort ($N = 30{,}380$)}: Loại bỏ các sinh viên rút trước khai giảng không có click, phù hợp với các mô hình Learning Analytics dự đoán nguy cơ theo thời gian thực (Khung SEDL~\cite{bergdahl2024}) nhằm tránh hiện tượng mô hình học mẹo phân loại tầm thường~\cite{kaufman2012}.
+\end{enumerate}
+
+\section{Phát hiện và xử lý ngoại lai (Outliers Treatment - T4.4)}
+
+Dữ liệu học tập trực tuyến ghi nhận sự hiện diện của các sinh viên siêu tích cực (Super-active Learners) với số lượt click vượt trội. Áp dụng quy tắc phát hiện ngoại lai cực trị $Q_3 + 3 \times \text{IQR}$ theo Tukey (1977)~\cite{tukey1977} kết hợp Winsorization~\cite{dixon1960} tính duy nhất trên tập Train (\texttt{Group Split}, $N = 23{,}280$) để tránh rò rỉ thông số~\cite{kaufman2012}, quy trình chỉ chặn trên đối với 13 biến tương tác/tín chỉ lệch phải (\texttt{SKEWED\_COLS}: 5 biến tổng quát tại Bảng~\ref{tab:outliers} cùng 8 biến lượt click theo tài nguyên VLE), đồng thời \textbf{bảo toàn nguyên vẹn} \texttt{avg\_score = 0.0} (của nhóm không nộp bài) và biến rời rạc \texttt{num\_of\_prev\_attempts} ($7$ mức duy nhất):
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.2cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2.8cm} Y@{}}
+\toprule
+\textbf{Đặc trưng} & \textbf{Skewness gốc} & \textbf{Kurtosis gốc} & \textbf{Giá trị Max gốc (Train)} & \textbf{Ngưỡng chặn Capping ($Q_3 + 3 \times \text{IQR}$)} \\
+\midrule
+\texttt{total\_clicks} & $+3.03$ & $14.95$ & $24{,}139.0$ & $5{,}970.0$ (kết hợp $\ln(1+x)$) \\
+\texttt{daily\_click\_std} & $+4.68$ & $77.70$ & $704.67$ & $85.92$ (kết hợp $\ln(1+x)$) \\
+\texttt{studied\_credits} & $+1.88$ & $7.74$ & $655.0$ & $300.0$ tín chỉ (kết hợp $\ln(1+x)$) \\
+\texttt{daily\_click\_mean} & $+1.56$ & $7.47$ & $221.20$ & $64.48$ clicks/ngày (kết hợp $\ln(1+x)$) \\
+\texttt{active\_days} & $+1.17$ & $0.95$ & $286.0$ & $311.0$ ngày (kết hợp $\ln(1+x)$) \\
+\bottomrule
+\end{tabularx}
+\caption{Phân tích độ lệch phân phối và ngưỡng chặn ngoại lai (Outlier Bounds) tính từ tập Train Group Split ($N = 23{,}280$; cùng 8 biến click VLE \texttt{oucontent $\le 1{,}493$}, \texttt{forumng $\le 1{,}013$}, \texttt{quiz $\le 716$}, \texttt{homepage $\le 1{,}025$}, \texttt{subpage $\le 514$}, \texttt{resource $\le 161$}, \texttt{ouwiki $\le 44$}, \texttt{url $\le 88$}).}
+\label{tab:outliers}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{reports/figures/17_outliers_boxplots_and_capping.png}
+\caption{Biểu đồ Boxplot và phân phối tần suất của 4 đặc trưng cốt lõi (\texttt{total\_clicks}, \texttt{studied\_credits}, \texttt{daily\_click\_mean}, \texttt{daily\_click\_std}) trước và sau khi áp dụng kỹ thuật Capping kết hợp biến đổi hàm $\ln(1+x)$.}
+\label{fig:outliers_capping}
+\end{figure}
+
+\begin{monobox}[Bảo toàn Mẫu Sinh viên Xuất sắc \& Lý giải Độ lệch Skewness (-1.25 so với -1.00)]
+Khác với xử lý ngoại lai truyền thống (xóa dòng), trong OULAD~\cite{kuzilek2017} sinh viên click nhiều không phải do lỗi nhập liệu mà thuộc nhóm Distinction. Kỹ thuật Winsorization Capping~\cite{dixon1960} chặn trên $Q_3 + 3 \times \text{IQR} = 5{,}970.0$~\cite{tukey1977} kết hợp hàm biến đổi $\ln(1 + x)$ đồng bộ trên toàn bộ 13 biến lệch phải đạt hiệu quả tối ưu (như thể hiện đồng thời trên tiêu đề ô biểu đồ 1.1b của Hình \ref{fig:outliers_capping}):
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=1pt]
+    \item \textbf{Nhóm sinh viên có tương tác ($> 0$ clicks)}: Skewness giảm mạnh từ $+3.03$ xuống $-1.00$, khử hoàn toàn độ lệch phải cực đoan của đuôi ngoại lai (chỉ còn lệch trái nhẹ do nhóm bỏ học sớm có ít lượt click trước khi ngừng hoạt động).
+    \item \textbf{Toàn bộ mẫu Train ($N = 23{,}280$)}: Skewness đạt $-1.25$ do sự hiện diện của đỉnh tập trung tại giá trị $0$ của $10.3\%$ sinh viên không tương tác LMS ($\text{total\_clicks} = 0$). Việc giữ nguyên nhóm này là chủ đích thiết kế nhằm phản ánh trung thực bài toán thực tế mà không làm mất tính ổn định hội tụ mô hình.
+\end{itemize}
+\end{monobox}
+
+\newpage
+
+\section{Mã hóa biến phân loại và chuẩn hóa số học (T4.5 \& T4.6)}
+
+\subsection{Mã hóa biến phân loại (Encoding)}
+
+Để mô hình học máy tiếp nhận và xử lý chuẩn xác các thuộc tính phân loại trong hồ sơ sinh viên, quy trình tiền xử lý phân tách rõ ràng các cơ chế mã hóa theo đúng bản chất toán học của từng đặc trưng:
+
+\subsubsection{Bảng ánh xạ biến thứ bậc (Ordinal Encoding Mapping Table)}
+Các biến thứ bậc có thứ tự tự nhiên phản ánh mức độ tăng dần về trình độ học vấn, nhóm tuổi hoặc mức độ phát triển kinh tế -- xã hội của khu vực cư trú (\texttt{imd\_band}, phản ánh Chỉ số Thiếu thốn Đa chiều Anh Quốc~\cite{dclg2015}). Nghiên cứu thiết lập bảng ánh xạ số nguyên đơn điệu (Monotonic Integer Mapping) từ tập Train như chi tiết trong Bảng \ref{tab:ordinal_mapping}:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.0cm} p{4.3cm} >{\centering\arraybackslash}p{1.8cm} Y@{}}
+\toprule
+\textbf{Tên đặc trưng} & \textbf{Giá trị chuỗi gốc} & \textbf{Giá trị ánh xạ} & \textbf{Ý nghĩa sư phạm \& Ngữ cảnh học thuật} \\
+\midrule
+\multirow{5}{*}{\texttt{highest\_education}} 
+ & \texttt{No Formal quals} & 0 & Không có văn bằng/chứng chỉ chính quy (mức thấp nhất) \\
+ & \texttt{Lower Than A Level} & 1 & Dưới chuẩn A Level (tương đương tốt nghiệp THCS/GCSE) \\
+ & \texttt{A Level or Equivalent} & 2 & Tốt nghiệp THPT chuẩn A Level hoặc tương đương \\
+ & \texttt{HE Qualification} & 3 & Bằng Giáo dục Đại học / Cao đẳng (Higher Education) \\
+ & \texttt{Post Graduate Qualification} & 4 & Trình độ Sau Đại học (Thạc sĩ, Tiến sĩ -- mức cao nhất) \\
+\midrule
+\multirow{12}{*}{\texttt{imd\_band}} 
+ & \texttt{0-10\%} & 0 & Vùng khó khăn, thiếu thốn nhất (Decile 1) \\
+ & \texttt{10-20} (hoặc \texttt{10-20\%}) & 1 & Phân vị 10--20\% thiếu thốn (Decile 2; dữ liệu gốc ghi nhận ở dạng chuỗi \texttt{10-20} thiếu ký tự \texttt{\%}) \\
+ & \texttt{20-30\%} & 2 & Phân vị 20--30\% (Decile 3 -- Giá trị phổ biến nhất tập Train) \\
+ & \texttt{30-40\%} & 3 & Phân vị 30--40\% (Decile 4) \\
+ & \texttt{40-50\%} & 4 & Phân vị 40--50\% (Decile 5 -- mức trung vị tập Train) \\
+ & \texttt{50-60\%} & 5 & Phân vị 50--60\% (Decile 6) \\
+ & \texttt{60-70\%} & 6 & Phân vị 60--70\% (Decile 7) \\
+ & \texttt{70-80\%} & 7 & Phân vị 70--80\% (Decile 8) \\
+ & \texttt{80-90\%} & 8 & Phân vị 80--90\% (Decile 9) \\
+ & \texttt{90-100\%} & 9 & Vùng phát triển, thịnh vượng nhất (Decile 10) \\
+ & Nhóm khuyết thiếu (1,111 mẫu) & 2 & Điền bằng giá trị phổ biến nhất tập huấn luyện (phân vị 20--30\% -- Decile 3 $\rightarrow 2$), kèm biến chỉ báo thiếu thông tin kinh tế vùng \\
+ & Giá trị ngoài danh mục & 4 & Gán theo giá trị trung vị tập huấn luyện (Decile 5 $\rightarrow 4$) nếu phát sinh nhãn mới ở tập kiểm thử hoặc ứng dụng thực tế \\
+\midrule
+\multirow{3}{*}{\texttt{age\_band}} 
+ & \texttt{0-35} & 0 & Nhóm sinh viên trẻ / thanh niên ($\le 35$ tuổi) \\
+ & \texttt{35-55} & 1 & Nhóm người học trung niên ($35 - 55$ tuổi) \\
+ & \texttt{55<=} & 2 & Nhóm người học cao niên ($\ge 55$ tuổi) \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng ánh xạ chi tiết các biến phân loại thứ bậc (Ordinal Encoding Mapping).}
+\label{tab:ordinal_mapping}
+\end{table}
+
+\subsubsection{Bảng ánh xạ biến danh mục không thứ bậc (Binary \& One-Hot Encoding Table)}
+Đối với các biến danh mục không tồn tại quan hệ thứ bậc tự nhiên, nghiên cứu áp dụng kỹ thuật mã hóa nhị phân One-Hot (với quy tắc tự động gán vector 0 cho các danh mục mới chưa xuất hiện trong tập huấn luyện) ước lượng độc lập trên tập Train để sinh vector chỉ báo nhị phân ($0/1$), tránh áp đặt khoảng cách nhân tạo giữa các nhóm:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.6cm} >{\centering\arraybackslash}p{1.8cm} p{3.5cm} Y@{}}
+\toprule
+\textbf{Biến danh mục} & \textbf{Số biến OHE} & \textbf{Các giá trị danh mục gốc} & \textbf{Quy tắc mã hóa Vector One-Hot ($0/1$)} \\
+\midrule
+\texttt{gender} & 2 biến & \texttt{F, M} & Sinh 2 biến chỉ báo tương ứng từng giới tính: giá trị tương ứng nhận $1$, biến còn lại nhận $0$ \\
+\texttt{disability} & 2 biến & \texttt{N, Y} & Sinh 2 biến chỉ báo tình trạng khuyết tật (\texttt{N}/\texttt{Y}): giá trị tương ứng nhận $1$, biến còn lại nhận $0$ \\
+\texttt{code\_module} & 7 biến & \texttt{AAA, BBB, CCC, DDD, EEE, FFF, GGG} & Sinh 7 biến chỉ báo cho 7 mã học phần: học phần sinh viên đăng ký nhận $1$, 6 biến còn lại nhận $0$ \\
+\texttt{region} & 13 biến & 13 vùng địa lý Vương quốc Anh & Sinh 13 biến chỉ báo nhị phân tương ứng 13 vùng địa lý (East Anglian, London, Scotland, Wales, Yorkshire...): vùng cư trú nhận $1$, 12 biến còn lại nhận $0$ \\
+\bottomrule
+\end{tabularx}
+\caption{Quy chuẩn mã hóa biến danh mục bằng One-Hot Encoding (tổng cộng 24 đặc trưng nhị phân $0/1$ sinh ra từ 4 biến danh mục).}
+\label{tab:onehot_mapping}
+\end{table}
+
+\subsubsection{Bảng quy chuẩn ánh xạ Biến mục tiêu (Target Variable Mapping: 4-Class \& Nhị phân SEDL)}
+Biến mục tiêu \texttt{final\_result} được ánh xạ tường minh theo hai cấu hình phân loại nhằm phục vụ đối chuẩn mô hình bài báo gốc~\cite{kuzilek2017} và mô hình cảnh báo sớm theo Khung SEDL~\cite{bergdahl2024,jayaprakash2014}:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3cm} >{\centering\arraybackslash}p{2cm} >{\centering\arraybackslash}p{2.8cm} Y@{}}
+\toprule
+\textbf{Nhãn kết quả gốc} & \textbf{Ánh xạ 4-Class} & \textbf{Ánh xạ Nhị phân SEDL} & \textbf{Bản chất học thuật \& Ý nghĩa sư phạm} \\
+\midrule
+\texttt{Distinction} & 0 & 0 (\texttt{Not At-Risk}) & Hoàn thành môn học loại Xuất sắc (Điểm TB $\ge 85$). Người học an toàn, duy trì tiến độ hoàn hảo. \\
+\texttt{Pass} & 1 & 0 (\texttt{Not At-Risk}) & Đạt chuẩn môn học ($40 \le \text{Điểm} < 85$). Người học có năng lực tự học đạt yêu cầu. \\
+\midrule
+\texttt{Fail} & 2 & 1 (\texttt{At-Risk}) & Thi trượt ($\text{Điểm} < 40$). Tham gia đầy đủ khóa học nhưng không đạt chuẩn đầu ra. \\
+\texttt{Withdrawn} & 3 & 1 (\texttt{At-Risk}) & Rút môn / Bỏ học giữa chừng. Mất kết nối hoàn toàn với hệ thống học tập. \\
+\bottomrule
+\end{tabularx}
+\caption{Quy chuẩn ánh xạ biến mục tiêu \texttt{final\_result} sang cấu hình 4-Class và Nhị phân SEDL. Cầu nối xác suất gộp bảo toàn tính nhất quán: $P(\text{At-Risk}) = P(\text{Fail}) + P(\text{Withdrawn})$.}
+\label{tab:target_mapping}
+\end{table}
+
+\subsection{Chuẩn hóa dữ liệu số (Feature Scaling)}
+Sử dụng phương pháp chuẩn hóa bền vững theo Trung vị và Khoảng tứ phân vị IQR (\texttt{RobustScaler} trong Scikit-learn~\cite{pedregosa2011}):
+\begin{equation}
+z = \frac{x - \text{median}(X_{\text{train}})}{\text{IQR}(X_{\text{train}})}
+\end{equation}
+Tuân thủ nguyên tắc chống rò rỉ dữ liệu~\cite{kaufman2012}, toàn bộ tham số $\text{median}$ và $\text{IQR}$ chỉ được ước lượng một lần duy nhất trên tập Train, tuyệt đối không tính trên tập Validation hay tập Test.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{reports/figures/18_feature_scaling_distributions.png}
+\caption{Phân phối mật độ (KDE) của các đặc trưng cốt lõi sau khi chuẩn hóa bền vững theo trung vị và khoảng tứ phân vị (Robust Scaling).}
+\end{figure}
+
+\section{Chiến lược chia tập Train / Val / Test (Group Split) (T4.7)}
+
+Dữ liệu được phân chia theo chiến lược \textbf{Stratified Group Split (\texttt{StratifiedGroupKFold} theo \texttt{id\_student}~\cite{pedregosa2011})} với tỷ lệ $71.4\%$ Train ($23{,}280$ bản ghi), $14.3\%$ Validation ($4{,}657$ bản ghi) và $14.3\%$ Test ($4{,}656$ bản ghi), bảo đảm \textbf{0 sinh viên trùng lặp giữa các tập}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm} Y@{}}
+\toprule
+\textbf{Tập dữ liệu} & \textbf{Kích thước mẫu ($N$)} & \textbf{Tỷ lệ At-Risk (\%)} & \textbf{Tỷ lệ Not At-Risk (\%)} & \textbf{Số đặc trưng ($p$)} \\
+\midrule
+Tập Train & $23{,}280$ & $52.80\%$ & $47.20\%$ & $63$ \\
+Tập Validation & $4{,}657$ & $52.80\%$ & $47.20\%$ & $63$ \\
+Tập Test & $4{,}656$ & $52.79\%$ & $47.21\%$ & $63$ \\
+\bottomrule
+\end{tabularx}
+\caption{Tính nhất quán phân tầng nhãn nguy cơ giữa các tập phân chia dữ liệu (Group Split).}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{reports/figures/19_train_val_test_stratification.png}
+\caption{Tính phân tầng nhãn mục tiêu và phân bố số lượng sinh viên học nhiều khóa học (Group-aware Split).}
+\end{figure}
+
+\begin{monobox}[Kiểm soát Rò rỉ Nhóm Sinh viên Đa môn (Group Leakage)]
+Trong OULAD có $3{,}538$ sinh viên đăng ký học đồng thời từ $2$ đến $5$ môn học. Nếu chia ngẫu nhiên thông thường (Stratified Random Split $22{,}815 / 4{,}889 / 4{,}889$), có $812$ sinh viên ($16.9\%$ tập Test) bị trùng lặp giữa Train và Test. Quy trình tiền xử lý triển khai chính thức chiến lược phân chia phân tầng theo nhóm sinh viên (Stratified Group Split theo \texttt{id\_student}~\cite{pedregosa2011}) cho toàn bộ các tệp xuất ra, triệt tiêu rò rỉ nhóm~\cite{kaufman2012} và bảo đảm số lượng sinh viên trùng lặp giữa Train, Validation và Test đạt chính xác bằng $0$.
+\end{monobox}
+
+\section{Xử lý mất cân bằng lớp và đối sánh hiệu năng (T4.8)}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{reports/figures/20_class_imbalance_and_resampling.png}
+\caption{Phân bổ nhãn nhị phân trước và sau khi áp dụng SMOTE~\cite{chawla2002} trên tập Train ($23{,}280 \rightarrow 24{,}582$ mẫu) so với mức độ mất cân bằng trong bài toán 4 lớp gốc.}
+\end{figure}
+\pagebreak
+Bảng \ref{tab:ml_perf} trình bày kết quả thử nghiệm 7 cấu hình mô hình học máy (Logistic Regression~\cite{cox1958}, Decision Tree~\cite{breiman1984}, Random Forest~\cite{breiman2001} trong Scikit-learn~\cite{pedregosa2011}) kết hợp chiến lược trọng số cân bằng chi phí (\textit{Balanced Weights}~\cite{elkan2001}) và kỹ thuật sinh mẫu tổng hợp SMOTE~\cite{chawla2002} trên tập Test Group Split độc lập ($N = 4{,}656$ mẫu, 0 sinh viên trùng lặp, đánh giá qua các độ đo gồm ROC-AUC~\cite{fawcett2006}) sau khi tiền xử lý:
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.5cm} >{\raggedright\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}X@{}}
+\toprule
+\textbf{Mô hình học máy} & \textbf{Chiến lược} & \textbf{Acc} & \textbf{Prec} & \textbf{Recall} & \textbf{F1} & \textbf{AUC} \\
+\midrule
+Logistic Regression & Robust (Chuẩn) & $0.9220$ & $0.9525$ & \textbf{0.8971} & \textbf{0.9239} & $0.9767$ \\
+Logistic Regression & Balanced Weights & $0.9207$ & $0.9563$ & $0.8906$ & $0.9223$ & $0.9767$ \\
+Logistic Regression & SMOTE Train & $0.9214$ & $0.9560$ & $0.8922$ & $0.9230$ & $0.9767$ \\
+Decision Tree & Độ sâu tối đa 6 & $0.9184$ & $0.9541$ & $0.8881$ & $0.9199$ & $0.9712$ \\
+\textbf{Random Forest} & 100 Trees (Chuẩn) & $0.9223$ & $0.9645$ & $0.8853$ & $0.9232$ & \textbf{0.9777} \\
+Random Forest & Balanced Weights & $0.9218$ & $0.9687$ & $0.8804$ & $0.9224$ & $0.9775$ \\
+Random Forest & SMOTE Train & \textbf{0.9229} & \textbf{0.9704} & $0.8808$ & $0.9234$ & $0.9774$ \\
+\bottomrule
+\end{tabularx}
+\caption{Đánh giá định lượng hiệu năng các mô hình học máy trên tập Test Group Split độc lập ($N = 4{,}656$).}
+\label{tab:ml_perf}
+\end{table}
+
+\textbf{Phân tích và nhận xét kết quả thực nghiệm (Bảng \ref{tab:ml_perf})}:
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Hiệu quả toàn diện của Quy trình tiền xử lý Tuần 4}: So với mô hình cơ sở chưa qua chuẩn hóa chuyên sâu ở Tuần 3 (Group Split), bộ đặc trưng $63$ chiều sau tiền xử lý (Imputation bảo toàn tín hiệu khuyết thiếu, Winsorization Capping~\cite{dixon1960,tukey1977} kết hợp $\ln(1+x)$ trên 13 biến lệch phải và chuẩn hóa bền vững theo trung vị -- khoảng tứ phân vị) giúp nâng cao rõ rệt năng lực phân loại trên cả 3 họ thuật toán. Đáng chú ý, mô hình tuyến tính Logistic Regression tăng trưởng vượt bậc từ $\text{Accuracy} = 89.58\%, \text{F1} = 89.91\%, \text{AUC} = 0.9588$ (Baseline Tuần 3) lên \textbf{$\text{Accuracy} = 92.20\%, \text{F1} = 92.39\%, \text{AUC} = 0.9767$} (tăng $+2.62$ điểm \% Accuracy và $+2.48$ điểm \% F1), chứng minh việc khử độ lệch phân phối và co giãn bền vững đã giúp biên quyết định tuyến tính hội tụ tối ưu.
+    \item \textbf{Đối sánh giữa các thuật toán}: Random Forest (SMOTE Train) đạt $\text{Accuracy} = 92.29\%$ và $\text{Precision} = 97.04\%$ cao nhất bảng, Random Forest (100 Trees chuẩn) đạt $\text{ROC-AUC} = 0.9777$ cao nhất, trong khi Logistic Regression (Robust chuẩn) dẫn đầu về độ bao phủ nguy cơ (\textbf{$\text{Recall} = 89.71\%$}) và \textbf{$\text{F1-Score} = 92.39\%$}.
+    \item \textbf{Đánh giá các chiến lược cân bằng lớp (Standard vs. Balanced Weights~\cite{elkan2001} vs. SMOTE~\cite{chawla2002})}: Trong bài toán phân loại nhị phân \texttt{At-Risk}, do phân phối gốc trên tập Train đã tương đối cân bằng ($52.80\%$ \texttt{At-Risk} : $47.20\%$ \texttt{Not At-Risk}), việc sinh mẫu tổng hợp bằng SMOTE ($23{,}280 \rightarrow 24{,}582$ mẫu) hay gán trọng số ngược (Balanced Weights) làm giảm nhẹ Recall của lớp \texttt{At-Risk} (từ $89.71\%$ xuống $89.06\% - 89.22\%$ trên Logistic Regression) trong khi đẩy Precision tăng nhẹ lên $95.6\% - 97.0\%$. Do đó, cấu hình chuẩn hoặc Balanced Weights được khuyến nghị sử dụng cho bài toán nhị phân để vừa đạt $\text{ROC-AUC} \approx 0.978$ vừa tránh chi phí tính toán và nhiễu biên quyết định từ mẫu nội suy nhân tạo, trong khi SMOTE được giữ làm giải pháp chuyên biệt cho cấu hình phân loại đa lớp (4-class) nơi lớp \texttt{Distinction} chỉ chiếm $9.28\%$.
+\end{itemize}
+
+\section{Định hướng nghiên cứu Tuần 5--6}
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+    \item \textbf{Trích xuất đặc trưng chuyên sâu (Feature Engineering)}: Clicks theo khung giờ trong ngày, tần suất hoạt động theo tuần, khoảng cách thời gian giữa các phiên truy cập (Session Regularity), độ trôi dạt tương tác (Engagement Decay).
+    \item \textbf{Đặc trưng nhận thức (Cognitive Features)}: Độ dốc cải thiện điểm số (Score Trajectory) và chỉ báo nộp bài sát hạn chót theo lý thuyết tự điều chỉnh SRL~\cite{zimmerman2000}.
+    \item \textbf{Mô hình hóa chuỗi thời gian (Temporal Snapshot Modeling)}: Xây dựng các lát cắt dự đoán sớm theo tiến độ khóa học ($25\%, 50\%, 75\%, 100\%$ thời lượng~\cite{adnan2021}, bắt đầu từ giai đoạn Tuần 4--12) theo Khung lý thuyết SEDL~\cite{bergdahl2024}.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H.~Friedman, R.~A.~Olshen, and C.~J.~Stone (1984). \textit{Classification and Regression Trees}. Belmont, CA: Wadsworth International Group.
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{chawla2002}
+N.~V.~Chawla, K.~W.~Bowyer, L.~O.~Hall, and W.~P.~Kegelmeyer (2002). SMOTE: Synthetic Minority Over-sampling Technique. \textit{Journal of Artificial Intelligence Research}, 16, 321--357. DOI: \url{https://doi.org/10.1613/jair.953}
+
+\bibitem{cox1958}
+D.~R.~Cox (1958). The regression analysis of binary sequences. \textit{Journal of the Royal Statistical Society: Series B (Methodological)}, 20(2), 215--242.
+
+\bibitem{dclg2015}
+Department for Communities and Local Government (2015). \textit{The English Indices of Deprivation 2015: Statistical Release}. London, UK: UK Government.
+
+\bibitem{dixon1960}
+W.~J.~Dixon (1960). Simplified estimation from censored normal samples. \textit{The Annals of Mathematical Statistics}, 31(4), 385--391.
+
+\bibitem{elkan2001}
+C.~Elkan (2001). The foundations of cost-sensitive learning. In \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI '01)}, pp.~973--978.
+
+\bibitem{fawcett2006}
+T.~Fawcett (2006). An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8), 861--874. DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+
+\bibitem{hlosta2017}
+M.~Hlosta, Z.~Zdrahal, and J.~Zendulka (2017). Ouroboros: Early identification of at-risk students without models based on legacy data. In \textit{Proceedings of the 7th International Learning Analytics \& Knowledge Conference (LAK '17)}, pp.~6--15. ACM. DOI: \url{https://doi.org/10.1145/3027385.3027449}
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{rubin1976}
+D.~B.~Rubin (1976). Inference and missing data. \textit{Biometrika}, 63(3), 581--592. DOI: \url{https://doi.org/10.1093/biomet/63.3.581}
+
+\bibitem{tukey1977}
+J.~W.~Tukey (1977). \textit{Exploratory Data Analysis}. Reading, MA: Addison-Wesley.
+
+\bibitem{zimmerman2000}
+B.~J.~Zimmerman (2000). Attaining self-regulation: A social cognitive perspective. In M.~Boekaerts, P.~R.~Pintrich, and M.~Zeidner (Eds.), \textit{Handbook of Self-Regulation}, pp.~13--39. San Diego, CA: Academic Press.
+
+\end{thebibliography}
+
+\vspace{0.6cm}
+\begin{center}
+    \textbf{--- HẾT ---}
+\end{center}
+
+\end{document}

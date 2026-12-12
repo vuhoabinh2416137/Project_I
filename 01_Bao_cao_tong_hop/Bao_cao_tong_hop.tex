@@ -1,0 +1,1511 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\listfigurename}{Danh mục Hình vẽ}
+  \renewcommand{\listtablename}{Danh mục Bảng biểu}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\bibname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.3cm,bottom=2.3cm,left=2.6cm,right=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\graphicspath{{../03_Code/Source_Code/reports/figures/}{../04_Tai_lieu_minh_chung/Screenshots/}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Báo cáo Tổng hợp Đồ án Môn học (Project I) --- SoICT, HUST}}
+\fancyhead[R]{\small\textit{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\chaptermark}[1]{\markboth{Chương \thechapter. #1}{}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\patchcmd{\l@chapter}{1.0em}{0.20em}{}{}
+\makeatother
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{2.0em}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\linespread{1.15}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\Large\bfseries\raggedright}{CHƯƠNG \thechapter.}{0.6em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-16pt}{8pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 2pt minus 2pt}{2.5pt plus 1pt minus 1pt}
+\pretocmd{\section}{\FloatBarrier\needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\FloatBarrier\needspace{4\baselineskip}}{}{}
+
+\newtcolorbox{monobox}[1][]{
+  breakable,
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.2mm, bottom=2.2mm
+}
+
+\begin{document}
+
+%======================================================================
+% TRANG BÌA (COVER PAGE)
+%======================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=1.6pt]
+    ($(current page.north west) + (1.6cm,-1.6cm)$) rectangle
+    ($(current page.south east) + (-1.6cm,1.6cm)$);
+  \draw[line width=0.5pt]
+    ($(current page.north west) + (1.78cm,-1.78cm)$) rectangle
+    ($(current page.south east) + (-1.78cm,1.78cm)$);
+\end{tikzpicture}
+
+\begin{center}
+  \vspace*{0.4cm}
+  {\large \textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[0.18cm]
+  {\large \textbf{TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG (SoICT)}}\\[0.5cm]
+  \rule{6.5cm}{0.6pt}\\[1.4cm]
+
+  {\Large \textbf{BÁO CÁO ĐỒ ÁN MÔN HỌC (PROJECT I)}}\\[1.4cm]
+
+  \rule{\textwidth}{1.0pt}\\[0.55cm]
+  {\LARGE \textbf{HỆ THỐNG PHÂN TÍCH DỮ LIỆU HỌC TẬP LMS\\[0.2cm]
+  VÀ CẢNH BÁO SỚM SINH VIÊN CÓ NGUY CƠ}}\\[0.35cm]
+  {\large \textbf{(OULAD $\times$ Adapted SEDL + Explainable AI)}}\\[0.45cm]
+  {\normalsize \textit{LMS Learning Analytics and Early Warning System for At-Risk Students\\
+  (OULAD $\times$ Adapted SEDL + Explainable AI)}}\\[0.35cm]
+  \rule{\textwidth}{1.0pt}\\[1.8cm]
+
+  \begin{tabular}{@{}r@{\hspace{0.5cm}}l@{}}
+    \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\[0.28cm]
+    \textbf{Mã số sinh viên:} & 202416137 \\[0.28cm]
+    \textbf{Giảng viên hướng dẫn:} & Nguyễn Thị Thu Giang \\[0.28cm]
+    \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+  \end{tabular}
+
+  \vfill
+  {\normalsize \textbf{Hà Nội, tháng 12 năm 2026}}
+  \vspace*{0.4cm}
+\end{center}
+\end{titlepage}
+
+%======================================================================
+% PHẦN MỞ ĐẦU (FRONT MATTER)
+%======================================================================
+\pagenumbering{roman}
+\pagestyle{plain}
+
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+{\small\linespread{1.06}\selectfont
+\noindent\textbf{Tóm tắt:} Tỷ lệ sinh viên bỏ học và không đạt chuẩn trong đào tạo trực tuyến quy mô lớn đặt ra nhu cầu cấp thiết về các hệ thống cảnh báo sớm (\textit{Early Warning System}) vừa đạt độ nhạy cao ngay từ đầu khóa học, vừa minh bạch lý do sư phạm để cố vấn học tập can thiệp kịp thời. Đề tài xây dựng và kiểm chứng toàn diện một hệ thống phân tích dữ liệu học tập (\textit{Learning Analytics}) trên bộ dữ liệu chuẩn quốc tế \textit{Open University Learning Analytics Dataset} (OULAD: $32{,}593$ lượt đăng ký của $28{,}785$ sinh viên qua $22$ đợt mở lớp của $7$ học phần và $10{,}655{,}280$ bản ghi tương tác VLE). Nhằm khắc phục hiện tượng thiên lệch của các nghiên cứu trước đây --- khi $95.0\%$ công trình có đo lường gắn kết hành vi và $56.0\%$ chỉ đo đơn thuần chiều hành vi qua lượt click thô --- đồng thời ngăn chặn rò rỉ dữ liệu (\textit{Data Leakage}), tác giả vận hành hóa khung lý thuyết \textit{Adapted 3D-SEDL + Context} ($94$ biến gốc, $114$ cột mã hóa) kết hợp thiết kế chống rò rỉ đa tầng: tách \textit{Dynamic Active Cohort} qua 4 lát cắt thời lượng khóa học ($25\%, 50\%, 75\%, 100\%$), loại bỏ $100\%$ bài thi cuối kỳ \texttt{Exam}, sử dụng \texttt{StratifiedGroupKFold(5)} gom nhóm theo mã sinh viên ($0$ sinh viên trùng lặp giữa huấn luyện và kiểm thử), và đóng gói toàn bộ quy trình tiền xử lý lẫn tinh chỉnh ngưỡng $\tau^*_k$ vào bên trong từng phân vùng (\textit{100\% In-Fold}).
+
+Qua đối chuẩn $10$ mô hình học máy, nhóm thuật toán Tree-Boosting và Stacking dẫn đầu nhất quán trên cả 4 mốc; mô hình \textbf{XGBoost (Tuned)} hiệu chuẩn (\texttt{scale\_pos\_weight=1.0}) đạt $\text{ROC-AUC} = 0.8485 \pm 0.0043$, $\text{PR-AUC} = 0.8288$, $\text{Recall} = 0.7750 \pm 0.0161$, $\text{F1} = 0.7244 \pm 0.0069$ và $\text{Brier} = 0.1510$ ngay tại mốc sớm $25\%$ ($\bar{\tau}^*_k = 0.344$), vượt toàn bộ 3 tiêu chuẩn nghiệm thu đề ra ($\text{ROC-AUC} \ge 0.80$, $\text{Recall} \ge 0.75$, $\text{F1} \ge 0.70$) và tăng lên $\text{ROC-AUC} = 0.9656$ tại mốc $100\%$. Khả năng tổng quát hóa được xác nhận qua kiểm định ngoại suy tương lai \textit{Out-of-Time} kỳ \texttt{2014J} tách biệt hoàn toàn khâu tinh chỉnh siêu tham số ($\text{ROC-AUC} = 0.8190$ tại $25\%$ và $0.8816$ tại $50\%$) cùng kiểm định chéo học phần \textit{Leave-One-Module-Out} trên 7 học phần ($\text{mean ROC-AUC} = 0.8201$). Ở tầng giải thích mô hình (\textit{Explainable AI}), cơ chế đồng thuận 3 phương pháp khử thổi phồng One-Hot Encoding (\textit{Grouped Exact C++ TreeSHAP} với sai số cộng tính $\le 3.91 \times 10^{-7}$, \textit{Joint OHE Permutation Importance}, và \textit{XGBoost Gain}) đạt tương quan thứ hạng Spearman $\rho(\text{SHAP, Perm}) = 0.7653$--$0.8634$, chứng minh sự dịch chuyển từ bối cảnh tĩnh ($18.10\% \rightarrow 5.45\%$) sang hành vi học tập ($42.06\% \rightarrow 62.79\%$) suốt khóa học, đồng thời trích xuất bộ ngưỡng đảo dấu $\phi=0$ trực tiếp cho cố vấn học tập. Hệ thống được đóng gói thành ứng dụng web tương tác vận hành thuần \textit{5-Fold Out-of-Fold} trên cả 4 mốc thời gian.
+
+\smallskip
+\noindent\textbf{Từ khóa:} Phân tích dữ liệu học tập (Learning Analytics), Cảnh báo sớm sinh viên có nguy cơ, OULAD, Adapted 3D-SEDL + Context, Chống rò rỉ dữ liệu, Explainable AI, Exact TreeSHAP, XGBoost.
+}
+
+\clearpage
+{\small\linespread{0.96}\selectfont
+\tableofcontents
+}
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục Hình vẽ}
+\listoffigures
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục Bảng biểu}
+\listoftables
+\clearpage
+
+\chapter*{Danh mục Thuật ngữ và Chữ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục Thuật ngữ và Chữ viết tắt}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{5.2cm} Y@{}}
+\toprule
+\textbf{Ký hiệu / Thuật ngữ} & \textbf{Tên đầy đủ (Tiếng Anh)} & \textbf{Giải nghĩa trong Đồ án} \\
+\midrule
+\textbf{OULAD} & Open University Learning Analytics Dataset & Bộ dữ liệu mở 7 bảng của Đại học Mở Vương quốc Anh ($32{,}593$ lượt đăng ký) \\
+\textbf{LMS / VLE} & Learning Management System / Virtual Learning Environment & Hệ thống quản lý học tập và môi trường học tập ảo (Moodle) \\
+\textbf{SEDL} & Student Engagement in Digital Learning & Khung lý thuyết gắn kết học tập số 4 chiều (tổng quan bởi Bergdahl et al., 2024; kế thừa từ Fredricks et al., 2004; Bond \& Bedenlier, 2019); đồ án vận hành hóa thành \textit{Adapted 3D-SEDL + Context} \\
+\textbf{SRL} & Self-Regulated Learning & Lý thuyết tự điều chỉnh học tập (Zimmerman, 2000) \\
+\textbf{At-Risk} & At-Risk Students & Sinh viên có nguy cơ không hoàn thành môn học (\texttt{Fail} hoặc \texttt{Withdrawn}) \\
+\textbf{TMA / CMA} & Tutor-Marked / Computer-Marked Assessment & Bài tập quá trình do giảng viên chấm / máy tính chấm tự động \\
+\textbf{IMD} & Index of Multiple Deprivation & Chỉ số thiếu thốn kinh tế -- xã hội đa chiều tại Vương quốc Anh \\
+\textbf{CV / SGKF} & Cross-Validation / Stratified Group K-Fold & Kiểm định chéo phân tầng theo nhóm mã sinh viên \texttt{id\_student} \\
+\textbf{OOF} & Out-of-Fold & Dự đoán trên phân vùng kiểm thử độc lập chưa từng dùng để huấn luyện \\
+\textbf{OOT / LOMO} & Out-of-Time / Leave-One-Module-Out & Kiểm định ngoại suy kỳ học tương lai (\texttt{2014J}) và loại trừ từng học phần \\
+\textbf{IQR} & Interquartile Range & Khoảng tứ phân vị ($Q_3 - Q_1$) dùng trong phát hiện ngoại lai và \texttt{RobustScaler} \\
+\textbf{SMOTE} & Synthetic Minority Over-sampling Technique & Kỹ thuật sinh mẫu tổng hợp cân bằng lớp thiểu số \\
+\textbf{ROC-AUC} & Area Under the ROC Curve & Diện tích dưới đường cong đặc trưng hoạt động bộ thu \\
+\textbf{PR-AUC} & Area Under the Precision-Recall Curve & Diện tích dưới đường cong Độ chính xác -- Độ nhạy \\
+\textbf{GBDT} & Gradient Boosted Decision Trees & Họ thuật toán tăng cường độ dốc cây quyết định (XGBoost, LightGBM, CatBoost) \\
+\textbf{MLP / SVM / KNN} & Multi-Layer Perceptron / Support Vector Machine / $k$-NN & Mạng nơ-ron đa tầng / Máy vector hỗ trợ / $k$ láng giềng gần nhất \\
+\textbf{XAI} & Explainable Artificial Intelligence & Trí tuệ nhân tạo có khả năng giải thích \\
+\textbf{SHAP / TreeSHAP} & SHapley Additive exPlanations & Phương pháp phân bổ đóng góp đặc trưng dựa trên lý thuyết trò chơi Shapley \\
+\textbf{OHE} & One-Hot Encoding & Mã hóa nhị phân $0/1$ cho biến danh mục không thứ bậc \\
+\textbf{OLS} & Ordinary Least Squares & Hồi quy bình phương tối thiểu dùng ước lượng độ dốc xu hướng \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+%======================================================================
+% CHƯƠNG 1: GIỚI THIỆU
+%======================================================================
+\chapter{Giới thiệu}
+
+\section{Bối cảnh và tính cấp thiết của bài toán}
+
+Trong bối cảnh chuyển đổi số giáo dục đại học, các hệ thống quản lý học tập (\textit{Learning Management System} -- LMS) và môi trường học tập ảo (\textit{Virtual Learning Environment} -- VLE) đã trở thành hạ tầng cốt lõi lưu trữ toàn bộ dấu vết tương tác số của người học. Tuy nhiên, đào tạo trực tuyến và đào tạo kết hợp quy mô lớn thường đối mặt với tỷ lệ bỏ học và trượt môn cao. Trên bộ dữ liệu chuẩn quốc tế \textit{Open University Learning Analytics Dataset} (OULAD)~\cite{kuzilek2017} ghi nhận $32{,}593$ lượt đăng ký môn học của $28{,}785$ sinh viên tại Đại học Mở Vương quốc Anh, tỷ lệ sinh viên bỏ học giữa chừng (\texttt{Withdrawn}) chiếm tới $31.16\%$ ($10{,}156$ lượt) và trượt môn (\texttt{Fail}) chiếm $21.64\%$ ($7{,}052$ lượt), nâng tổng tỷ lệ nhóm có nguy cơ (\texttt{At-Risk}) lên $52.80\%$ ($17{,}208$ lượt).
+
+Thực tế quản trị đào tạo cho thấy việc phát hiện sinh viên gặp khó khăn ở giai đoạn cuối kỳ đã quá muộn để can thiệp hiệu quả. Một hệ thống cảnh báo sớm (\textit{Early Warning System}) thực sự hữu ích phải thỏa mãn đồng thời ba yêu cầu thực tiễn:
+\begin{enumerate}[leftmargin=6mm, itemsep=2pt]
+    \item \textbf{Phát hiện sớm khi dữ liệu còn mỏng:} Cảnh báo ngay từ $25\%$ đầu thời lượng khóa học (ngày thứ $58$--$67$, tương đương Tuần $9$ trong học kỳ khoảng $33$--$38$ tuần) và theo dõi liên tục qua các mốc $50\%$, $75\%$, $100\%$~\cite{hlosta2017}, với độ nhạy (\textit{Recall}) cao vì chi phí bỏ sót một sinh viên sắp bỏ học (False Negative) lớn hơn nhiều so với chi phí gửi nhắc nhở nhầm (False Positive)~\cite{jayaprakash2014,elkan2001}.
+    \item \textbf{Độ tin cậy phương pháp luận (Không rò rỉ dữ liệu):} Loại bỏ hoàn toàn các nguồn rò rỉ dữ liệu (\textit{Data Leakage})~\cite{kaufman2012} phổ biến trong các nghiên cứu trước đây, bao gồm rò rỉ thời gian tương lai, rò rỉ nhãn mục tiêu từ bài thi cuối kỳ \texttt{Exam} hoặc ngày rút môn \texttt{date\_unregistration}, và rò rỉ định danh nhóm khi một sinh viên học nhiều môn đồng thời.
+    \item \textbf{Minh bạch và khả năng hành động sư phạm:} Vượt ra khỏi giới hạn của mô hình ``hộp đen'' chỉ trả về xác suất rủi ro hoặc đếm lượt click thô~\cite{bergdahl2024,fincham2019}, hệ thống cần lý giải được tác nhân cụ thể theo khung lý thuyết giáo dục để giảng viên và cố vấn học tập thiết kế can thiệp phù hợp cho từng sinh viên~\cite{lundberg2017,lundberg2020}.
+\end{enumerate}
+
+\section{Mục tiêu nghiên cứu}
+
+Mục tiêu tổng quát của đồ án là xây dựng một hệ thống phân tích dữ liệu học tập LMS và cảnh báo sớm sinh viên có nguy cơ kết hợp khung lý thuyết giáo dục số \textit{Adapted 3D-SEDL + Context}, quy trình học máy chống rò rỉ đa tầng, kỹ thuật giải thích \textit{Explainable AI} (XAI) đa phương pháp và ứng dụng web tương tác thực tế. Bốn mục tiêu cụ thể bao gồm:
+\begin{itemize}[leftmargin=6mm, itemsep=2pt]
+    \item \textbf{Mục tiêu 1 (Khai phá \& Kiến trúc dữ liệu):} Chuẩn hóa $7$ bảng dữ liệu OULAD, kiểm định toàn vẹn quan hệ, thực hiện phân tích khám phá (EDA) và kiểm định thống kê trên các chỉ số hành vi, nhận thức, xã hội và nhân khẩu học theo khung \textit{Adapted 3D-SEDL + Context}.
+    \item \textbf{Mục tiêu 2 (Đặc trưng động học \& Chống rò rỉ):} Xây dựng hệ thống trích xuất đặc trưng đa chiều theo $4$ lát cắt thời lượng ($25\%, 50\%, 75\%, 100\%$), kết hợp thiết kế chống rò rỉ theo cohort đang bám lớp (\textit{Dynamic Active Cohort}) và phân tầng theo mã sinh viên.
+    \item \textbf{Mục tiêu 3 (Mô hình hóa \& Kiểm chứng tổng quát hóa):} Đối chuẩn $10$ thuật toán học máy từ cơ sở đến nâng cao trên giao thức \textit{5-Fold Stratified Group Cross-Validation}, tối ưu siêu tham số lồng (\textit{Nested CV}) và tinh chỉnh ngưỡng nhạy chi phí nội bộ $\tau^*_k$, đồng thời kiểm chứng ngoại suy theo thời gian (\textit{Out-of-Time}) và theo học phần (\textit{Leave-One-Module-Out}).
+    \item \textbf{Mục tiêu 4 (XAI đa mốc \& Triển khai Demo):} Thiết lập cơ chế giải thích toàn cục và cục bộ bằng \textit{Exact TreeSHAP} khử thổi phồng One-Hot Encoding, trích xuất ngưỡng rủi ro sư phạm $\phi = 0$, và đóng gói thành ứng dụng Streamlit 3 phân hệ vận hành thuần \textit{Out-of-Fold}.
+\end{itemize}
+
+\section{Câu hỏi nghiên cứu, Giả thuyết và Tiêu chuẩn Nghiệm thu}
+
+Để định hướng toàn bộ quá trình thực nghiệm, đề tài xác lập $3$ câu hỏi nghiên cứu (\textbf{RQ1--RQ3}), các giả thuyết tương ứng và bộ $3$ tiêu chuẩn nghiệm thu định lượng:
+
+\begin{itemize}[leftmargin=6mm, itemsep=3pt]
+    \item \textbf{RQ1:} \textit{Các chỉ số tương tác nào trên LMS (lượt click, tính chuyên cần, hành vi nộp bài, thảo luận diễn đàn) có mối tương quan và khả năng phân biệt mạnh nhất đối với kết quả học tập cuối kỳ của sinh viên?}
+    \begin{itemize}[leftmargin=5mm, itemsep=1pt]
+        \item \textbf{H1a:} Nhóm \texttt{Not At-Risk} có tổng lượt click (\texttt{total\_\allowbreak clicks}) và số ngày hoạt động (\texttt{active\_\allowbreak days}) cao hơn có ý nghĩa thống kê ($p < 0.001$, hiệu ứng lớn).
+        \item \textbf{H1b:} Tương tác trước khai giảng (\texttt{pre\_course\_clicks} $> 0$), tỷ lệ nộp bài và việc tham gia/nộp sớm bài kiểm tra đầu tiên (\texttt{TMA1}) có liên hệ có ý nghĩa với tỷ lệ đạt môn (trong đó trạng thái có/không nộp bài tạo phân hóa mạnh hơn so với độ nộp sớm thuần túy trên nhóm đã nộp).
+        \item \textbf{H1c:} Tương tác diễn đàn (\texttt{clicks\_forumng}) tỷ lệ nghịch chặt chẽ với tỷ lệ bỏ học (\texttt{Withdrawn}).
+    \end{itemize}
+
+    \item \textbf{RQ2:} \textit{Mô hình học máy có thể phát hiện sinh viên có nguy cơ sớm tới mức độ nào qua các mốc $25\%, 50\%, 75\%, 100\%$ thời lượng khóa học~\cite{hlosta2017,jayaprakash2014} mà vẫn đáp ứng bộ tiêu chuẩn nghiệm thu thực tiễn ngay tại mốc $25\%$?}
+    \begin{itemize}[leftmargin=5mm, itemsep=1pt]
+            \item \textbf{Tiêu chuẩn nghiệm thu tại mốc $25\%$ (Dynamic Active Cohort):}
+        \begin{enumerate}[label=(\arabic*), leftmargin=5mm, itemsep=1pt]
+            \item $\mathbf{ROC\text{-}AUC \ge 0.80}$: Theo thang phân tách mức \textit{tốt/xuất sắc} ($0.80 \le \text{AUC} < 0.90$) của Hosmer, Lemeshow \& Sturdivant (2013, tr.~177)~\cite{hosmer2013}.
+            \item $\mathbf{Recall \ge 0.75}$ ($75\%$): Chỉ tiêu thực tiễn neo theo vùng độ nhạy cảnh báo sớm $74\%$--$80\%$ của sáng kiến OAAI (Jayaprakash et al., 2014~\cite{jayaprakash2014}; thử nghiệm dữ liệu sớm tuần $2$--$4$ và triển khai theo các mốc tiến độ $25\%, 50\%, 75\%$) cùng nguyên lý học nhạy chi phí~\cite{elkan2001}. Đề tài áp đặt tiêu chuẩn này trực tiếp trên \textit{Dynamic Active Cohort} (đã loại bỏ các trường hợp rút môn trước mốc cắt để tránh lạm phát giả tạo độ nhạy).
+            \item $\mathbf{F_1\text{-}Score \ge 0.70}$: Ràng buộc cân bằng nhằm tránh hiện tượng hạ ngưỡng quá mức gây quá tải cảnh báo giả (\textit{alert fatigue}); tại $\text{Recall} = 0.75$, ngưỡng $F_1 \ge 0.70$ đòi hỏi $\text{Precision} \ge 0.656$, bảo đảm tính khả dụng thực tiễn cho cố vấn học tập trên bài toán \textit{Dynamic Active Cohort}.
+        \end{enumerate}
+        \item \textbf{H2a:} Tại mốc $25\%$, mô hình tăng cường độ dốc cây quyết định kết hợp đặc trưng động học và học nhạy chi phí đạt $\text{Recall} \ge 0.75$ và $\text{ROC-AUC} \ge 0.80$.
+        \item \textbf{H2b:} Bổ sung điểm bài tập quá trình và đặc trưng chuỗi thời gian giúp $F_1$ và PR-AUC~\cite{davis2006} tăng đơn điệu qua các mốc $25\% \rightarrow 50\% \rightarrow 75\% \rightarrow 100\%$.
+    \end{itemize}
+
+    \item \textbf{RQ3:} \textit{Những đặc trưng nào giữ vai trò then chốt dẫn dắt dự đoán ở từng giai đoạn, tỷ trọng các chiều SEDL dịch chuyển ra sao suốt khóa học, và giải thích Exact TreeSHAP cung cấp gợi ý can thiệp cá nhân hóa như thế nào?}
+    \begin{itemize}[leftmargin=5mm, itemsep=1pt]
+        \item \textbf{H3a:} Các biến động học về hành vi và kết quả học tập có sức mạnh phân tách và giá trị SHAP vượt trội hơn các đặc trưng nhân khẩu học tĩnh.
+        \item \textbf{H3b:} Phân rã cục bộ Exact TreeSHAP kết hợp ngưỡng đảo dấu $\phi=0$ chỉ ra các tác nhân rủi ro gắn với từng hồ sơ cá nhân (\texttt{TP, FP, TN, FN}) dưới góc độ giải thích mô hình và quỹ đạo chuyển biến theo thời gian.
+    \end{itemize}
+\end{itemize}
+
+\section{Phạm vi nghiên cứu và Đóng góp chính}
+
+Đề tài nghiên cứu trong phạm vi $32{,}593$ lượt đăng ký ($28{,}785$ sinh viên duy nhất) của $22$ đợt mở khóa học ($7$ học phần \texttt{AAA}--\texttt{GGG} qua $4$ kỳ \texttt{2013B}, \texttt{2013J}, \texttt{2014B}, \texttt{2014J}) trong OULAD~\cite{kuzilek2017}. Bài toán trọng tâm là phân loại nhị phân \texttt{At-Risk} (\texttt{Fail + Withdrawn}) so với \texttt{Not At-Risk} (\texttt{Pass + Distinction}), kèm thực nghiệm đối sánh với phân loại đa lớp $4$-Class. Quá trình thiết kế được thực hiện độc lập bởi $01$ sinh viên.
+
+Bốn đóng góp chính của đồ án bao gồm:
+\begin{enumerate}[leftmargin=6mm, itemsep=2pt]
+    \item \textbf{Vận hành hóa khung lý thuyết Adapted 3D-SEDL + Context:} Giải quyết khoảng trống lý thuyết do OULAD thiếu khảo sát cảm xúc tự báo cáo mà không gán nhãn giả cho chiều \textit{Emotional}, đồng thời mở rộng không gian từ $63$ biến cơ sở lên $94$ biến gốc ($114$ cột mã hóa) bao gồm các đặc trưng chuỗi thời gian, gián đoạn tương tác và quỹ đạo điểm số.
+    \item \textbf{Quy trình chống rò rỉ dữ liệu đa tầng chuẩn mực:} Tách biệt \textit{Dynamic Active Cohort} tại từng mốc $25\%$--$100\%$ (loại bỏ các trường hợp đã rút môn trước mốc cắt vốn làm thổi phồng giả tạo độ chính xác), loại trừ $100\%$ bài thi \texttt{Exam}, kiểm soát \textit{Group Leakage} bằng \texttt{StratifiedGroupKFold(5)} theo \texttt{id\_student}, và khép kín hoàn toàn tiền xử lý cùng tinh chỉnh ngưỡng $\tau^*_k$ trong từng phân vùng.
+    \item \textbf{Hệ sinh thái XAI đa phương pháp khử thổi phồng OHE:} Lượng hóa và loại bỏ sai lệch thổi phồng của biến phân loại nhiều nhóm khi dùng One-Hot Encoding thông qua \textit{Parent-Grouped Exact TreeSHAP} và \textit{Joint OHE Permutation Importance}, chứng minh sự chuyển dịch tỷ trọng các chiều SEDL và trích xuất ngưỡng sư phạm định lượng $\phi=0$.
+    \item \textbf{Ứng dụng Web Demo vận hành Out-of-Fold đa mốc:} Đóng gói toàn bộ $20$ mô hình phân vùng ($5$ folds $\times$ $4$ mốc) thành dashboard tương tác 3 phân hệ không rò rỉ, hỗ trợ chấm điểm lô sinh viên mới và tra cứu hồ sơ $360^\circ$.
+\end{enumerate}
+
+%======================================================================
+% CHƯƠNG 2: TỔNG QUAN NGHIÊN CỨU
+%======================================================================
+\chapter{Tổng quan nghiên cứu}
+
+\section{Khung lý thuyết Gắn kết Học tập Số (SEDL) và Khoảng trống Nghiên cứu}
+
+Trong nghiên cứu giáo dục đại học, mức độ gắn kết của người học (\textit{Student Engagement}) được Fredricks, Blumenfeld \& Paris (2004)~\cite{fredricks2004} định nghĩa là cấu trúc đa chiều gồm hành vi, nhận thức và cảm xúc; sau đó được Bond \& Bedenlier (2019)~\cite{bond2019} mở rộng trong mô hình sinh thái công nghệ giáo dục. Hệ thống hóa $159$ công trình Learning Analytics giai đoạn 2011--2023 ($124$ bài báo tạp chí và $35$ kỷ yếu hội nghị), Bergdahl et al. (2024)~\cite{bergdahl2024} tổng quan và vận dụng khung \textbf{SEDL} (\textit{Student Engagement in Digital Learning}, kế thừa từ~\cite{fredricks2004,bond2019}) gồm bốn chiều cốt lõi:
+\begin{itemize}[leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item \textbf{Chiều Hành vi (\textit{Behavioural Engagement}):} Phản ánh mức độ chuyên cần, nỗ lực tham gia và tuân thủ nhiệm vụ (số lượt click, số ngày đăng nhập, tỷ lệ hoàn thành bài tập, chuỗi vắng mặt).
+    \item \textbf{Chiều Nhận thức (\textit{Cognitive Engagement}):} Phản ánh mức độ đầu tư trí tuệ và năng lực tự điều chỉnh việc học (\textit{Self-Regulated Learning -- SRL}) theo Zimmerman (2000)~\cite{zimmerman2000} (tương tác bài giảng số, tự kiểm tra quiz, điểm số quá trình, độ ổn định nhịp học, nộp bài đúng hạn).
+    \item \textbf{Chiều Xã hội (\textit{Social Engagement}):} Phản ánh mức độ kết nối, trao đổi và học tập cộng tác với giảng viên và bạn học (thảo luận diễn đàn \texttt{forumng}, đồng biên tập \texttt{ouwiki}, công cụ cộng tác trực tuyến).
+    \item \textbf{Chiều Cảm xúc (\textit{Emotional Engagement}):} Phản ánh thái độ, sự hứng thú hoặc chán nản, thất vọng đối với môn học --- vốn đòi hỏi khảo sát tự khai báo (\textit{self-reports}), nhật ký cảm xúc hoặc cảm biến sinh trắc để đo lường trực tiếp~\cite{bergdahl2024}.
+\end{itemize}
+
+Tổng quan hệ thống của Bergdahl et al. (2024)~\cite{bergdahl2024} chỉ ra một mất cân đối nghiêm trọng: có tới \textbf{$95.0\%$ nghiên cứu Learning Analytics} ($n = 151/159$) có đo lường gắn kết hành vi, và \textbf{$56.0\%$} ($n = 89/159$) chỉ đo đơn thuần chiều \textit{Behavioural} qua nhật ký click thô, trong khi \textit{Cognitive} chỉ chiếm $25.8\%$, còn \textit{Emotional} ($16.4\%$) và \textit{Social} ($16.4\%$) ít được đo lường có hệ thống. Tương tự, Fincham et al. (2019)~\cite{fincham2019} trong công trình \textit{``Counting clicks is not enough''} chứng minh rằng việc đồng nhất máy móc số lượt click cao với hiệu quả học tập dễ sai lệch trước hành vi lướt thụ động (\textit{passive lurking}) hoặc học dồn sát hạn (\textit{cramming}).
+
+\section{Tổng hợp các công trình liên quan về OULAD và Dự báo sớm}
+
+Nhiều công trình kinh điển đã đặt nền móng cho bài toán nhận diện sinh viên có nguy cơ trên OULAD và các hệ thống LMS tương đương:
+\begin{enumerate}[leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item \textbf{Kuzilek, Hlosta \& Zdrahal (2017)~\cite{kuzilek2017} (Công bố dữ liệu OULAD):} Giới thiệu bộ dữ liệu chuẩn gồm $7$ bảng quan hệ với $32{,}593$ lượt đăng ký ($28{,}785$ sinh viên duy nhất), $22$ đợt mở lớp và $10{,}655{,}280$ bản ghi nhật ký VLE. Công trình thiết lập chuẩn nhãn $4$ lớp (\texttt{Distinction, Pass, Fail, Withdrawn}) và cung cấp nền tảng đối chuẩn chung cho cộng đồng nghiên cứu.
+    \item \textbf{Jayaprakash et al. (2014)~\cite{jayaprakash2014} (Sáng kiến Cảnh báo sớm Mã nguồn mở OAAI):} Triển khai trên hệ thống Sakai LMS tại Marist College, chỉ ra nguyên lý học nhạy chi phí trong giáo dục (\textit{cost-sensitive learning}~\cite{elkan2001}): tổn thất bỏ sót sinh viên nguy cơ (False Negative) nghiêm trọng hơn nhiều so với cảnh báo nhầm (False Positive). Hệ thống OAAI đặt mục tiêu ưu tiên độ nhạy ($\text{Recall} \approx 74\%$--$80\%$), đánh giá thử nghiệm trên dữ liệu tuần $2$--$4$ của học kỳ và triển khai cảnh báo vận hành theo các mốc tiến độ $25\%, 50\%, 75\%$.
+    \item \textbf{Hlosta, Zdrahal \& Zendulka (2017)~\cite{hlosta2017} (Hệ thống Ouroboros):} Tập trung giải quyết bài toán \textit{cold-start} khi khóa học mới khai giảng chưa có dữ liệu lịch sử cùng đợt, chứng minh khả năng phát hiện sinh viên nguy cơ ngay trong $25\%$--$30\%$ thời lượng đầu khóa dựa trên hành vi nộp bài và tương tác sớm.
+    \item \textbf{Umer et al. (2017)~\cite{umer2017} (Khai phá quy trình học tập):} Áp dụng \textit{Process Mining} trên dữ liệu Moodle, khẳng định trật tự tuần tự của hoạt động học (đọc bài giảng $\rightarrow$ làm trắc nghiệm $\rightarrow$ thảo luận $\rightarrow$ nộp bài) phản ánh năng lực tự điều chỉnh học tập tốt hơn tổng số click đơn lẻ.
+\end{enumerate}
+
+Bảng~\ref{tab:lit_comparison} tổng hợp so sánh bốn công trình nền tảng với hướng tiếp cận của đề tài.
+
+\begin{table}[H]
+\centering
+\caption{Ma trận So sánh Các công trình Nghiên cứu Liên quan và Cách tiếp cận của Đề tài}
+\label{tab:lit_comparison}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}L{1.85cm} *{6}{Y}@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Bergdahl~\cite{bergdahl2024}} & \textbf{Kuzilek~\cite{kuzilek2017}} & \textbf{Hlosta~\cite{hlosta2017}} & \textbf{Umer~\cite{umer2017}} & \textbf{Jayaprakash~\cite{jayaprakash2014} (OAAI)} & \textbf{Đề tài hiện tại} \\
+\midrule
+\textbf{Dữ liệu} & 159 bài báo LA & OULAD (7 bảng) & OULAD (module chọn lọc) & Moodle LMS & Sakai LMS (Marist) & \textbf{OULAD toàn bộ 7 bảng} \\
+\textbf{Khung lý thuyết} & SEDL (4 chiều gốc) & Mô tả thống kê & Tín hiệu sớm & Process Mining & Cost-Sensitive OAAI & \textbf{Adapted 3D-SEDL + Context} \\
+\textbf{Đặc trưng} & Tổng quan 4 chiều & Clicks, nhân khẩu học & Clicks, điểm đầu kỳ & Chuỗi sự kiện & Logins, điểm số & \textbf{94 gốc / 114 mã hóa (tĩnh + chuỗi thời gian)} \\
+\textbf{Kiểm soát rò rỉ} & Không áp dụng & Không áp dụng & Một phần thời gian & Cuối khóa & Không áp dụng & \textbf{4 tầng (Dynamic Active, no Exam, SGKF, In-Fold)} \\
+\textbf{Mốc dự đoán} & Không áp dụng & Cuối khóa & Tuần 2--10 & Toàn khóa & Sau 2--4 tuần học (25\%--75\%) & \textbf{4 mốc: 25\%, 50\%, 75\%, 100\%} \\
+\textbf{Mô hình} & Phân tích tổng hợp & Thống kê cơ bản & Legacy / ML đơn & Process Mining & Logistic, Decision Tree & \textbf{10 mô hình + Nested Tuning + $\tau^*_k$} \\
+\textbf{Giải thích XAI} & Không & Không & Tầm quan trọng cơ bản & Đồ thị quy trình & Cây quyết định trực quan & \textbf{3 phương pháp khử OHE + Exact TreeSHAP} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Các vấn đề tồn tại và Thách thức Phương pháp luận}
+
+Từ tổng quan tài liệu, nghiên cứu xác định bốn lỗ hổng kỹ thuật phổ biến làm giảm độ tin cậy khi triển khai thực tế các mô hình dự báo trên OULAD:
+\begin{enumerate}[leftmargin=6mm, itemsep=0pt, topsep=1pt, parsep=0pt]
+    \item \textbf{Rò rỉ dữ liệu đa nguồn (\textit{Data Leakage})~\cite{kaufman2012}:}
+    \begin{itemize}[leftmargin=5mm, itemsep=0pt, topsep=0pt, parsep=0pt]
+        \item \textit{Rò rỉ nhóm sinh viên (\textit{Group Leakage}):} Trong OULAD có $3{,}538$ sinh viên đăng ký từ $2$ đến $5$ học phần. Nếu chia ngẫu nhiên theo dòng (\textit{Random Split} tỷ lệ $70/15/15$), có tới $16.90\%$ số sinh viên duy nhất trong tập kiểm thử ($812 / 4{,}805$ SV duy nhất trên $4{,}889$ lượt kiểm thử) bị trùng mã sinh viên với tập huấn luyện, khiến mô hình ghi nhớ đặc điểm cá nhân thay vì tổng quát hóa.
+        \item \textit{Rò rỉ bài thi và nhãn rút môn (\textit{Target Leakage}):} Việc giữ lại điểm bài thi cuối kỳ \texttt{Exam} (diễn ra ở ngày $240$--$261$) hoặc biến \texttt{date\_unregistration} làm lộ trực tiếp kết quả cuối kỳ.
+        \item \textit{Rò rỉ đánh giá trên tập đã rút môn (\textit{Cohort Inflation}):} Đánh giá mô hình ở mốc $25\%$ trên toàn bộ $32{,}593$ lượt đăng ký bao gồm cả $6{,}345$ lượt đã chính thức hủy môn trước hoặc tại mốc cắt (trong đó $46.04\%$, tức $2{,}921/6{,}345$ lượt, có $0$ click tại mốc $25\%$, và lên tới $82.64\%$ có $0$ click trong nhóm $2{,}678$ lượt rút trước khai giảng) làm nâng khống ROC-AUC và Recall nhưng không phản ánh bài toán can thiệp người học đang bám lớp.
+    \end{itemize}
+    \item \textbf{Khoảng trống đặc trưng động học ở giai đoạn đầu khóa:} Nếu chỉ đếm tổng số click và điểm trung bình tĩnh, tại mốc $25\%$ trên nhóm đang học thực tế (\textit{Dynamic Active Cohort}), các mô hình chuẩn ở ngưỡng mặc định $\tau = 0.50$ không đạt $\text{Recall} \ge 0.75$.
+    \item \textbf{Sai lệch thổi phồng One-Hot Encoding trong XAI:} Khi mã hóa biến danh mục nhiều mức như \texttt{region} ($13$ cột) hoặc \texttt{code\_module} ($7$ cột), việc cộng dồn $|\phi_k|$ từng cột rời hoặc hoán vị từng cột đơn lẻ làm thổi phồng tầm quan trọng giả tạo (bất đẳng thức tam giác $\sum |\phi_k| \ge |\sum \phi_k|$) và gây nhiễu thứ hạng.
+    \item \textbf{Thiếu tính nhất quán giữa các thước đo XAI (\textit{Disagreement Problem})~\cite{krishna2022}:} Tầm quan trọng \textit{Split Gain} vốn không thỏa mãn tính nhất quán toán học~\cite{lundberg2020}, còn \textit{Permutation Importance} nhạy với cộng tuyến, đòi hỏi cơ chế hợp nhất đa phương pháp có trọng số rõ ràng~\cite{saarela2021,rengasamy2021}.
+\end{enumerate}
+
+%======================================================================
+% CHƯƠNG 3: PHƯƠNG PHÁP ĐỀ XUẤT
+%======================================================================
+\chapter{Phương pháp đề xuất}
+
+\section{Khung Lý thuyết Adapted 3D-SEDL + Demographic \& Context}
+
+Kế thừa khung lý thuyết gắn kết học tập số SEDL của Bergdahl et al. (2024)~\cite{bergdahl2024} (phát triển từ Fredricks et al., 2004~\cite{fredricks2004} và Bond \& Bedenlier, 2019~\cite{bond2019}) cùng lý thuyết tự điều chỉnh học tập SRL của Zimmerman (2000)~\cite{zimmerman2000}, đề tài thiết kế cấu trúc vận hành hóa \textbf{Adapted 3D-SEDL + Demographic \& Context}.
+
+Do nhật ký clickstream thuần túy trong OULAD~\cite{kuzilek2017} không ghi nhận khảo sát cảm xúc tự khai báo hay dữ liệu cảm biến sinh trắc cho chiều \textit{Emotional}~\cite{bergdahl2024}, nghiên cứu không gán nhãn giả cho chiều cảm xúc mà ánh xạ tường minh toàn bộ $94$ biến gốc ($114$ cột đầu vào sau mã hóa One-Hot) thành $4$ nhóm:
+\begin{enumerate}[leftmargin=6mm, itemsep=0.5pt, topsep=1pt]
+    \item \textbf{Behavioural Engagement ($42$ biến gốc / $42$ cột):} Đo lường nỗ lực tương tác tổng thể, tính chuyên cần theo ngày, độ ổn định hàng tuần, tương tác điều hướng cơ bản (\texttt{clicks\_\allowbreak homepage}, \texttt{clicks\_\allowbreak subpage}, \texttt{clicks\_\allowbreak folder}, \texttt{clicks\_\allowbreak questionnaire}), thời điểm đăng ký (\texttt{days\_\allowbreak before\_\allowbreak start}, \texttt{is\_\allowbreak late\_\allowbreak registration}), chuỗi ngày gián đoạn (\texttt{days\_\allowbreak since\_\allowbreak last\_\allowbreak activity}, \texttt{max\_\allowbreak inactivity\_\allowbreak streak}, \texttt{inactivity\_\allowbreak ratio}), nhịp độ cuối tuần, hành vi học dồn (\texttt{burst\_\allowbreak count}, \texttt{burst\_\allowbreak ratio}), tỷ lệ hoàn thành bài tập đến hạn (\texttt{submission\_\allowbreak rate}, \texttt{course\_\allowbreak progress\_\allowbreak submission\_\allowbreak rate}), độ kịp thời khi nộp bài và các cờ không tương tác/không nộp bài (\texttt{has\_\allowbreak no\_\allowbreak clicks}, \texttt{has\_\allowbreak no\_\allowbreak submissions}).
+    \item \textbf{Cognitive Engagement ($29$ biến gốc / $29$ cột):} Đo lường mức độ đầu tư nhận thức vào tài liệu học thuật (\texttt{cognitive\_\allowbreak clicks}, \texttt{clicks\_\allowbreak oucontent}, \texttt{clicks\_\allowbreak quiz}, \texttt{clicks\_\allowbreak resource}, \texttt{clicks\_\allowbreak page}, \texttt{clicks\_\allowbreak glossary}, \texttt{clicks\_\allowbreak url}, \texttt{clicks\_\allowbreak dataplus}, \texttt{clicks\_\allowbreak dualpane}, \texttt{clicks\_\allowbreak externalquiz}, \texttt{clicks\_\allowbreak htmlactivity}, \texttt{clicks\_\allowbreak repeatactivity} cùng các tỷ trọng tương ứng), độ đa dạng và độ hỗn loạn Shannon (\texttt{activity\_\allowbreak diversity}, \texttt{activity\_\allowbreak entropy}~\cite{shannon1948}), năng lực điểm số quá trình (\texttt{weighted\_\allowbreak avg\_\allowbreak score}, \texttt{earned\_\allowbreak weight\_\allowbreak score}, \texttt{avg\_\allowbreak score}, \texttt{first\_\allowbreak score}, \texttt{tma1\_\allowbreak score}) và quỹ đạo biến thiên điểm số (\texttt{last\_\allowbreak minus\_\allowbreak first\_\allowbreak score}, \texttt{score\_\allowbreak trend\_\allowbreak slope}).
+    \item \textbf{Social Engagement ($8$ biến gốc / $8$ cột):} Đo lường tương tác cộng đồng trên diễn đàn (\texttt{clicks\_\allowbreak forumng}, \texttt{forumng\_\allowbreak ratio}), cộng tác wiki (\texttt{clicks\_\allowbreak ouwiki}), trao đổi trực tuyến (\texttt{clicks\_\allowbreak oucollaborate}, \texttt{clicks\_\allowbreak ouelluminate}), chia sẻ tài nguyên (\texttt{clicks\_\allowbreak sharedsubpage}) và tổng tỷ trọng tương tác xã hội (\texttt{social\_\allowbreak clicks}, \texttt{social\_\allowbreak ratio}).
+    \item \textbf{Demographic \& Context ($15$ biến gốc / $35$ cột mã hóa):} Gồm $7$ biến tải học vụ và cấu trúc khóa học (\texttt{studied\_\allowbreak credits}, \texttt{credit\_\allowbreak overload}, \texttt{num\_\allowbreak of\_\allowbreak prev\_\allowbreak attempts}, \texttt{is\_\allowbreak repeat\_\allowbreak student}, \texttt{module\_\allowbreak presentation\_\allowbreak length}, \texttt{total\_\allowbreak course\_\allowbreak assessments}, \texttt{due\_\allowbreak course\_\allowbreak assessments}), $3$ biến thứ bậc (\texttt{highest\_\allowbreak education}, \texttt{imd\_\allowbreak band}~\cite{dclg2015}, \texttt{age\_\allowbreak band}), $1$ cờ chỉ báo khuyết thiếu vùng kinh tế (\texttt{imd\_\allowbreak was\_\allowbreak missing}) và $4$ biến danh mục gốc mã hóa thành $24$ cột nhị phân One-Hot (\texttt{gender} $2$, \texttt{disability} $2$, \texttt{code\_\allowbreak module} $7$, \texttt{region} $13$). Lưu ý rằng tài liệu~\cite{dclg2015} trình bày hệ thống chỉ số thiếu thốn riêng cho nước Anh (công bố năm 2015), được dùng ở đây như ngữ cảnh tham chiếu phương pháp phân tầng $10\%$ cho biến \texttt{imd\_band} trong OULAD (thu thập giai đoạn 2013--2014 trên $13$ vùng toàn Vương quốc Anh, bao gồm cả Scotland, Wales và Bắc Ireland).
+\end{enumerate}
+
+\section{Kiến trúc Tổng thể Hệ thống}
+
+Hình~\ref{fig:system_architecture} minh họa kiến trúc đường ống (\textit{pipeline}) khép kín gồm $7$ khối chức năng xếp theo $3$ giai đoạn từ dữ liệu thô OULAD đến ứng dụng Web Demo cảnh báo sớm và giải thích XAI đa mốc.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.35cm and 0.55cm,
+    stage/.style={rectangle, draw=black, fill=white, rounded corners=1.2mm, inner sep=3.8pt, text width=3.35cm, font=\scriptsize, align=center, line width=0.7pt},
+    wide/.style={rectangle, draw=black, fill=white, rounded corners=1.2mm, inner sep=3.8pt, text width=5.45cm, font=\scriptsize, align=center, line width=0.7pt},
+    arrow/.style={-{Latex[length=2.2mm,width=1.6mm]}, thick}
+]
+
+% Hàng 1: Dữ liệu & Lát cắt
+\node[stage] (raw) {\textbf{1. Dữ liệu thô OULAD}\\7 bảng quan hệ\\($32{,}593$ ĐK / $28{,}785$ SV\\$10.65$M dòng VLE)};
+\node[stage, right=0.75cm of raw] (snapshot) {\textbf{2. Lọc Lát cắt \& Cohort}\\$T_{\text{cutoff}} = L \times c$\\($25\%, 50\%, 75\%, 100\%$)\\Dynamic Active Cohort\\(Loại $100\%$ bài thi \texttt{Exam})};
+\node[stage, right=0.75cm of snapshot] (fe) {\textbf{3. Adapted SEDL Features}\\$94$ biến gốc $\rightarrow$ $114$ cột\\Behavioural ($42$), Cognitive ($29$),\\Social ($8$), Context ($15$/$35$)};
+
+% Hàng 2: CV & Modeling
+\node[wide, below=0.5cm of fe, xshift=-0.9cm] (cv) {\textbf{4. 5-Fold Stratified Group CV \& In-Fold Engine}\\Gom nhóm nghiêm ngặt \texttt{id\_student} ($0$ SV trùng lặp)\\In-Fold: Imputation, Capping ($Q_3+3\text{IQR}$ / $q_{99}$),\\$\ln(1+x)$, OHE, \texttt{RobustScaler}, Nested Tuning + $\tau^*_k$};
+\node[wide, left=0.8cm of cv] (models) {\textbf{5. Đối chuẩn 10 Mô hình}\\5 Baseline (LR, RF, SVM, DT, KNN)\\5 Nâng cao (XGBoost, LightGBM,\\CatBoost, MLP, Stacking)\\Kiểm định OOT \texttt{2014J} \& LOMO};
+
+% Hàng 3: XAI & Web Demo
+\node[wide, below=0.5cm of models] (xai) {\textbf{6. Explainable AI Đa phương pháp}\\Grouped Exact C++ TreeSHAP ($\le 3.91\times 10^{-7}$)\\Joint OHE 5-Fold Permutation + XGBoost Gain\\Consensus Score ($0.45\text{S}+0.35\text{P}+0.20\text{G}$) \& Ngưỡng $\phi=0$};
+\node[wide, right=0.8cm of xai] (demo) {\textbf{7. Web Demo 3 Phân hệ (OOF)}\\Tab 1: Tổng quan KPI \& Grouped XAI\\Tab 2: Ưu tiên Can thiệp \& Cold-Start CSV\\Tab 3: Hồ sơ SV $360^\circ$ theo ID ($4$ mốc)};
+
+\draw[arrow] (raw) -- (snapshot);
+\draw[arrow] (snapshot) -- (fe);
+\draw[arrow] (fe.south) -- ++(0,-0.25) -| (cv.north);
+\draw[arrow] (cv) -- (models);
+\draw[arrow] (models.south) -- ++(0,-0.25) -| (xai.north);
+\draw[arrow] (xai) -- (demo);
+
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể hệ thống Phân tích Dữ liệu Học tập LMS, Dự báo sớm và Giải thích XAI đa mốc.}
+\label{fig:system_architecture}
+\end{figure}
+
+\section{Thiết kế Chống Rò rỉ Dữ liệu Đa tầng}
+
+Tuân thủ nguyên tắc phòng chống rò rỉ dữ liệu của Kaufman et al. (2012)~\cite{kaufman2012}, hệ thống áp dụng cơ chế bảo vệ $4$ lớp độc lập từ khâu cắt dữ liệu đến khâu tinh chỉnh ngưỡng quyết định:
+
+\begin{enumerate}[leftmargin=6mm, itemsep=1pt, topsep=1.5pt]
+    \item \textbf{Tầng 1 --- Lát cắt thời gian (\textit{Temporal Snapshots}) và Loại trừ rò rỉ mục tiêu:} Tại mỗi mốc tiến độ $c \in \{0.25, 0.50, 0.75, 1.00\}$ tương ứng lưới phần tư học kỳ của Hlosta et al. (2017)~\cite{hlosta2017} và các mốc cảnh báo OAAI~\cite{jayaprakash2014}, ngày chốt dữ liệu của từng đợt mở môn có độ dài $L = \texttt{module\_presentation\_length} \in [234, 269]$ ngày được tính bằng phép làm tròn xuống:
+    \begin{equation}
+    T_{\text{cutoff}} = \lfloor L \times c \rfloor
+    \end{equation}
+    (cho các khoảng giá trị thực $L \times c$ lần lượt là $[58.5, 67.25]$, $[117.0, 134.5]$, $[175.5, 201.75]$, $[234.0, 269.0]$, tức $58$--$67$ ngày tại $25\%$, $117$--$134$ ngày tại $50\%$, $175$--$201$ ngày tại $75\%$ và $234$--$269$ ngày tại $100\%$). Mọi bản ghi tương tác trong \texttt{studentVle} có $\texttt{date} > T_{\text{cutoff}}$ và bài nộp có $\texttt{date\_\allowbreak submitted} > T_{\text{cutoff}}$ đều bị loại bỏ. Toàn bộ $24$ bài thi kết thúc học phần (\texttt{Exam}, diễn ra quanh ngày $240$--$261$) cùng cột \texttt{date\_\allowbreak unregistration} bị loại bỏ hoàn toàn khỏi tập đặc trưng $X$; riêng bài bảo lưu điểm (\texttt{is\_\allowbreak banked == 1}) chỉ giữ lại khi bài đánh giá có hạn nộp chuẩn $\le T_{\text{cutoff}}$. Quy tắc lọc $\texttt{date\_submitted} \le T_{\text{cutoff}}$ đặt giả định vận hành rằng điểm số của bài nộp trước mốc cắt đã sẵn có tại thời điểm dự báo (do OULAD không lưu trường thời gian trả điểm; độ trễ chấm bài tự luận TMA sát ngày cắt được thảo luận ở Mục~6.2).
+
+    \item \textbf{Tầng 2 --- Phân tách \textit{Dynamic Active Cohort}:} Trong OULAD, có $2{,}678$ lượt đăng ký ($8.22\%$) rút môn trước ngày khai giảng ($\texttt{date\_unregistration} < 0$, trong đó $82.64\%$ có $0$ click và $99.93\%$ mang nhãn \texttt{Withdrawn}), và đến mốc $25\%$ có $6{,}345$ lượt ($19.47\%$) đã chính thức hủy môn. Để tránh mô hình học mẹo nhận diện người đã rời hệ thống, đề tài sử dụng \textbf{Dynamic Active Cohort} làm trục đánh giá chính --- chỉ giữ lại các sinh viên còn đang theo học tại mốc $T_{\text{cutoff}}$ ($\texttt{date\_unregistration}$ khuyết thiếu hoặc $> T_{\text{cutoff}}$), dẫn tới quy mô thực tế $N = 26{,}248$ ($25\%$), $24{,}601$ ($50\%$), $23{,}159$ ($75\%$) và $22{,}522$ ($100\%$), song song đối chiếu với \textit{Full Cohort} ($N = 32{,}593$) và \textit{Pre-Course Active Cohort} ($N = 29{,}915$).
+
+    \item \textbf{Tầng 3 --- Kiểm soát \textit{Group Leakage} bằng \texttt{StratifiedGroupKFold}:} Do OULAD chứa $3{,}538$ sinh viên học từ $2$ đến $5$ môn, mọi bước chia dữ liệu và kiểm định chéo đều dùng chiến lược \mbox{\texttt{StratifiedGroupKFold}} ($5$ phân vùng, xáo trộn ngẫu nhiên với hạt giống cố định)~\cite{pedregosa2011} gom nhóm theo \texttt{id\_student}, bảo đảm $0$ sinh viên trùng lặp giữa tập huấn luyện và tập kiểm thử ở cả $5/5$ phân vùng.
+
+    \item \textbf{Tầng 4 --- Tiền xử lý và Tối ưu ngưỡng \textit{100\% In-Fold}:} Bộ chuẩn hóa khép kín (\textit{In-Fold Preprocessing Engine}) chỉ ước lượng mode, trung vị, biên chặn ngoại lai ($Q_3 + 3\times\text{IQR}$ hoặc phân vị $q_{99}$ cho $10$ cột click thưa có $\text{IQR} = 0$), bộ mã hóa One-Hot và tham số \texttt{RobustScaler} trên tập huấn luyện của phân vùng $k$ ($80\%$). Quá trình tinh chỉnh siêu tham số lồng (\textit{Nested 5-Fold $\times$ 3-Fold CV}~\cite{varma2006}) và tìm ngưỡng quyết định nhạy chi phí $\tau^*_k \in [0.15, 0.70]$ giải bài toán:
+    \begin{equation}
+    \tau^*_k = \arg\max_{\tau \in [0.15,\, 0.70]} F_1^{\text{inner-val}}(\tau) \qquad \text{sao cho} \qquad \text{Recall}^{\text{inner-val}}(\tau) \ge 0.76
+    \end{equation}
+    (nếu không có ngưỡng nào thỏa mãn $\text{Recall}^{\text{inner-val}} \ge 0.76$, nhánh dự phòng chọn $\tau^*_k$ tối đa hóa Recall rồi phá hòa theo $F_1$) đều thực hiện khép kín bên trong tập huấn luyện của phân vùng $k$, tuyệt đối không chạm tập kiểm thử ngoài.
+\end{enumerate}
+
+\section{Công thức Trích xuất Các Nhóm Đặc trưng Cốt lõi}
+
+Tiến hóa từ $63$ đặc trưng tiền xử lý cơ sở (giai đoạn chuẩn hóa dữ liệu) lên $78$ biến gốc ($98$ cột mã hóa, giai đoạn đặc trưng tương tác cơ sở; tương ứng $76$ dòng danh mục phân tích khám phá) và hoàn thiện ở bộ $94$ biến gốc ($114$ cột mã hóa, giai đoạn đặc trưng động học chuỗi thời gian; phân biệt với $92$ dòng danh mục phân tích khám phá do bổ sung \texttt{code\_module} và $3$ cờ khuyết thiếu vào ma trận đầu vào trong khi chỉ giữ $2$ mốc ngày thô \texttt{first\_click\_day}, \texttt{last\_click\_day} cho mục đích mô tả), các công thức định lượng chủ chốt được thiết kế như sau:
+{\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\jot}{2pt}
+\begin{itemize}[leftmargin=6mm, itemsep=1pt, topsep=1.5pt]
+    \item \textbf{Chuyên cần và cường độ tương tác:}
+    \begin{equation}
+    \text{active\_days\_ratio} = \frac{\text{active\_days\_in\_course}}{\max(1, \lfloor T_{\text{cutoff}} \rfloor + 1)}, \qquad \text{clicks\_per\_day} = \frac{\text{total\_clicks}}{\max(1, T_{\text{cutoff}})}
+    \end{equation}
+    \item \textbf{Độ hỗn loạn học liệu Shannon Entropy (\texttt{activity\_entropy})~\cite{shannon1948}:} Đo mức độ cân bằng khi khai thác $K \le 20$ loại tài nguyên VLE với tỷ trọng $p_k = \text{clicks}_k / \text{total\_clicks}$:
+    \begin{equation}
+    \text{activity\_entropy} = \begin{cases} -\sum_{k=1}^{K} p_k \ln(p_k), & \text{total\_clicks} > 0 \\ 0, & \text{total\_clicks} = 0 \end{cases}
+    \end{equation}
+    \item \textbf{Quỹ đạo điểm số và tuân thủ nhiệm vụ Coursework (loại $100\%$ \texttt{Exam}):}
+    \begin{align}
+    \text{weighted\_avg\_score} &= \begin{cases} \dfrac{\sum_{i \in \text{Graded}} \text{score}_i \times \text{weight}_i}{\sum_{i \in \text{Graded}} \text{weight}_i}, & \sum_{i \in \text{Graded}} \text{weight}_i > 0 \\ \text{avg\_score}, & \text{Graded} \ne \emptyset \text{ và } \sum \text{weight}_i = 0 \\ 0, & \text{Graded} = \emptyset \end{cases} \\
+    \text{earned\_weight\_score} &= \frac{\sum_{i \in \text{Graded}} \text{score}_i \times \text{weight}_i}{100} \\
+    \text{submission\_rate} &= \min\left(1, \frac{N_{\text{đã nộp}}}{\max(1, N_{\text{đến hạn}})}\right) \\
+    \text{course\_progress\_submission\_rate} &= \min\left(1, \frac{N_{\text{đã nộp}}}{\max(1, N_{\text{tổng}})}\right)
+    \end{align}
+    \item \textbf{Động lượng suy giảm gắn kết làm mượt Laplace (\texttt{engagement\_decay}) và độ dốc xu hướng tuần (\texttt{clicks\_trend}):} Gọi $W_{\text{full}} = \max(1, \lfloor (\lfloor T_{\text{cutoff}} \rfloor + 1)/7 \rfloor - 1)$ là chỉ số tuần $7$ ngày hoàn chỉnh cuối cùng (loại bỏ tuần đuôi cắt dở) và $N_w = W_{\text{full}} + 1$:
+    \begin{equation}
+    \text{engagement\_decay} = \min\left(10.0,\; \frac{\text{clicks\_last\_2\_weeks} + 1}{(\text{clicks\_week\_1\_to\_4} / 2) + 1}\right)
+    \end{equation}
+    \begin{equation}
+    \text{clicks\_trend} = \frac{\sum_{w=0}^{W_{\text{full}}} w \cdot \text{weekly\_click}_w - \frac{W_{\text{full}}}{2} \sum_{w=0}^{W_{\text{full}}} \text{weekly\_click}_w}{\frac{1}{12} N_w (N_w^2 - 1)}
+    \end{equation}
+    \item \textbf{Gián đoạn tương tác và độ đều đặn theo tuần (\texttt{consistency\_score}):}
+    \begin{equation}
+    \text{days\_since\_last\_activity} = \begin{cases} \max(0, T_{\text{cutoff}} - t_{\text{cuối}}), & t_{\text{cuối}} \in [0, T_{\text{cutoff}}] \text{ tồn tại} \\ T_{\text{cutoff}} + 1, & \text{ngược lại} \end{cases}
+    \end{equation}
+    \begin{equation}
+    \text{consistency\_score} = \begin{cases} \dfrac{-\sum_{w: p_w > 0} p_w \ln(p_w)}{\ln(W_{\text{full}} + 1)}, & W_{\text{full}} \ge 1 \text{ và } \text{total\_clicks} > 0 \\ 0, & \text{ngược lại} \end{cases}
+    \end{equation}
+    \begin{equation}
+    \text{max\_inactivity\_streak} = \max_i (\Delta t_{\text{inactive}, i})
+    \end{equation}
+    \item \textbf{Học dồn bất thường (\textit{Burst})~\cite{chandola2009,shiffler1988} và Quỹ đạo điểm số:} Với sinh viên có $\text{active\_days} \ge 3$ và độ lệch chuẩn ngày $s_c > 0$, áp dụng ngưỡng dị thường thống kê $\bar{c} + 2s_c$ (thay vì $3s_c$ do chặn trên $z$-score mẫu hữu hạn $(n-1)/\sqrt{n}$ của Shiffler~\cite{shiffler1988} giúp kích hoạt sớm từ $n \ge 6$ ngày):
+    \begin{equation}
+    \text{burst\_count} = \left|\{ d : c_d > \bar{c} + 2 s_c \}\right|
+    \end{equation}
+    \begin{equation}
+    \text{score\_trend\_slope} = \begin{cases} \dfrac{\sum_{i=0}^{m-1} i \cdot s_i - \frac{m-1}{2}\sum_{i=0}^{m-1} s_i}{\frac{1}{12}m(m^2-1)}, & m \ge 2 \\ 0, & m < 2 \end{cases}
+    \end{equation}
+\end{itemize}
+}
+
+\section{Thuật toán Học máy và Phương pháp Kiểm định Thống kê}
+
+Hệ thống đối chuẩn đồng bộ $10$ thuật toán phân loại trên cùng giao thức 5-Fold SGKF qua cả $4$ mốc thời gian:
+\begin{itemize}[leftmargin=6mm, itemsep=1pt, topsep=1.5pt]
+    \item \textbf{5 Mô hình Cơ sở (Baseline):} Logistic Regression~\cite{cox1958}, Decision Tree~\cite{breiman1984}, Random Forest~\cite{breiman2001}, Support Vector Machine (SVM)~\cite{cortes1995}, và $k$-Nearest Neighbors (KNN)~\cite{cover1967}.
+    \item \textbf{5 Mô hình Nâng cao (Advanced):} Gradient Boosting~\cite{friedman2001} qua ba bộ giải tối ưu hiện đại gồm XGBoost~\cite{chen2016}, LightGBM~\cite{ke2017} và CatBoost nguyên bản~\cite{prokhorenkova2018}; mạng nơ-ron đa tầng (MLP)~\cite{rumelhart1986}; và mô hình kết hợp đa tầng \textit{Ensemble / Stacking}~\cite{wolpert1992} dùng \texttt{GroupKFold(3)} theo \texttt{id\_student} cùng \texttt{LogisticRegression} meta-learner không trọng số hiệu chuẩn.
+\end{itemize}
+
+Để khắc phục nghịch lý $p$-value trên cỡ mẫu lớn ($N > 20{,}000$)~\cite{lin2013}, phân tích thống kê kết hợp đồng thời Welch's $t$-test~\cite{welch1947}, One-Way ANOVA~\cite{fisher1925}, Mann--Whitney $U$~\cite{mann1947}, Kruskal--Wallis $H$~\cite{kruskal1952}, hiệu chỉnh đa kiểm định Bonferroni~\cite{dunn1961} và Holm--Bonferroni~\cite{holm1979}, độ lớn hiệu ứng Cohen's $d$~\cite{cohen1988} (quy đổi Point-Biserial $|r| = |d|/\sqrt{d^2 + 1/(pq)}$), kiểm định $\chi^2$~\cite{pearson1900} với Cramér's $V$~\cite{cramer1946}, cùng Paired $t$-test 5-Fold và kiểm định McNemar OOF~\cite{mcnemar1947,dietterich1998} để so sánh mô hình trên Brier Score~\cite{brier1950}, ROC-AUC~\cite{fawcett2006} và PR-AUC~\cite{davis2006}.
+
+\section{Khung Giải thích XAI Đa phương pháp Khử Thổi phồng OHE}
+
+Để giải quyết bài toán \textit{Disagreement Problem} giữa các kỹ thuật XAI~\cite{krishna2022} và loại bỏ thiên kiến cộng gộp cột One-Hot Encoding, đề tài triển khai ba kỹ thuật bổ trợ trên toàn bộ $96{,}530$ lượt dự đoán OOF qua $4$ mốc của mô hình \textbf{XGBoost (Tuned)} hiệu chuẩn (\texttt{scale\_pos\_weight=1.0}):
+\begin{enumerate}[leftmargin=6mm, itemsep=1pt, topsep=1.5pt]
+    \item \textbf{Grouped Exact C++ TreeSHAP~\cite{lundberg2017,lundberg2020}:} Tính đóng góp Shapley chính xác trong không gian log-odds ($f(x) = \phi_0 + \sum_{i=1}^{114} \phi_i(x)$ với $\widehat{P}(\text{At-Risk} \mid x) = \sigma(f(x))$). Với mỗi biến danh mục gốc $g$, đóng góp cá nhân được gộp cộng tính $\phi_g(x) = \sum_{k \in \text{OHE}(g)} \phi_k(x)$ trước khi lấy trung bình trị tuyệt đối $\mathbb{E}[|\phi_g|]$, triệt tiêu hoàn toàn thổi phồng do bất đẳng thức tam giác.
+    \item \textbf{Joint OHE 5-Fold Permutation Importance~\cite{breiman2001}:} Hoán vị đồng thời toàn bộ khối cột OHE của biến gốc $g$ trên từng phân vùng kiểm thử $k$ và đo độ sụt giảm ROC-AUC trung bình qua $5$ phân vùng.
+    \item \textbf{XGBoost Built-in Gain~\cite{chen2016}:} Đo mức giảm hàm mất mát trung bình tại các nút chia cây.
+\end{enumerate}
+
+Dựa trên nguyên lý hợp nhất đa thước đo~\cite{saarela2021,rengasamy2021} và tính nhất quán lý thuyết của Shapley cộng tính cho mô hình cây so với độ giảm tách nút~\cite{lundberg2020}, nghiên cứu gán trọng số ưu tiên giảm dần theo trình tự từ đại lượng Shapley cục bộ đến tầm quan trọng hoán vị và độ giảm tách nút cây ($0.45 / 0.35 / 0.20$), đồng thời đo độ khớp thứ hạng Spearman~\cite{spearman1904} và kiểm định độ nhạy trọng số ở Chương~5:
+\begin{equation}
+\text{Consensus Score (\%)} = 0.45 \times \text{Grouped SHAP}_{\text{share}} + 0.35 \times \text{Joint Perm}_{\text{share}} + 0.20 \times \text{Gain}_{\text{share}}
+\end{equation}
+trong đó tỷ trọng chuẩn hóa của mỗi thước đo áp dụng phép kẹp không âm $\text{share}_g = \frac{\max(0, v_g)}{\sum_j \max(0, v_j)} \times 100\%$ (trên $94 \times 4 = 376$ lượt đánh giá qua $4$ mốc, có $86$ lượt đặc trưng mang độ giảm Permutation âm được kẹp về $0\%$ trước khi hợp nhất). Từ phân phối Exact TreeSHAP OOF, nghiên cứu chia miền giá trị từng biến thành $12$ khoảng (\textit{bins}) đều nhau, lọc giữ các khoảng có cỡ mẫu $n \ge 10$, tính trung bình giá trị Shapley $\bar{\phi}$ trong mỗi khoảng và nội suy tuyến tính điểm đổi dấu đầu tiên $\phi = 0$ (ranh giới mô tả giữa tác động giảm rủi ro dự báo $\phi < 0$ và tăng rủi ro dự báo $\phi > 0$, phản ánh phân bổ kỳ vọng có điều kiện của mô hình chứ không khẳng định quan hệ nhân quả can thiệp).
+
+%======================================================================
+% CHƯƠNG 4: THỰC NGHIỆM VÀ TRIỂN KHAI
+%======================================================================
+\chapter{Thực nghiệm và triển khai}
+
+\section{Bộ dữ liệu OULAD và Kiểm định Toàn vẹn Dữ liệu}
+
+Bộ dữ liệu OULAD~\cite{kuzilek2017} bao gồm $7$ bảng quan hệ với tổng cộng $10{,}900{,}970$ dòng dữ liệu ($442.861$ MB), bao phủ $7$ học phần (\texttt{AAA}--\texttt{GGG}) qua $4$ kỳ (\texttt{2013B}, \texttt{2013J}, \texttt{2014B}, \texttt{2014J}; độ dài khóa $234$--$269$ ngày). Bảng~\ref{tab:oulad_7tables} tổng hợp quy mô và kết quả kiểm định chất lượng $7$ bảng.
+
+\begin{table}[H]
+\centering
+\caption{Thống kê Quy mô, Giá trị Khuyết thiếu và Bản chất Dữ liệu của 7 Bảng OULAD}
+\label{tab:oulad_7tables}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{3.15cm} R{1.45cm} C{0.9cm} R{1.45cm} R{1.5cm} Y@{}}
+\toprule
+\textbf{Bảng dữ liệu} & \textbf{Số dòng} & \textbf{Số cột} & \textbf{Số ô thiếu} & \textbf{Tỷ lệ thiếu} & \textbf{Đặc điểm \& Nghiệp vụ chính} \\
+\midrule
+\texttt{courses} & 22 & 3 & 0 & 0.00\% & $22$ đợt mở lớp ($7$ môn $\times$ $2$--$4$ kỳ) \\
+\texttt{assessments} & 206 & 6 & 11 & 0.89\% & $182$ Coursework (TMA/CMA) + $24$ Exam (thiếu $11$ ngày thi Exam) \\
+\texttt{studentInfo} & 32,593 & 12 & 1,111 & 0.28\% & Nhân khẩu học của $28{,}785$ SV duy nhất \& nhãn \texttt{final\_result} \\
+\texttt{studentRegistration} & 32,593 & 5 & 22,566 & 13.85\% & Ngày ĐK ($45$ thiếu) và ngày rút môn ($22{,}521$ không rút) \\
+\texttt{studentAssessment} & 173,912 & 5 & 173 & 0.02\% & Điểm số ($0$--$100$), ngày nộp, cờ bảo lưu \texttt{is\_banked} \\
+\texttt{vle} & 6,364 & 6 & 10,486 & 27.46\% & $20$ loại tài nguyên Moodle (thiếu \texttt{week\_from/to} do mở tự do) \\
+\texttt{studentVle} & 10,655,280 & 6 & 0 & 0.00\% & Nhật ký tương tác theo ngày ($\sum \texttt{sum\_click} = 39{,}605{,}099$) \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Kiểm định $4$ liên kết khóa ngoại giữa các bảng đạt $0$ bản ghi mồ côi ($100\%$ toàn vẹn). Trong \texttt{studentVle}, có $2{,}195{,}960$ dòng trùng khóa $5$ trường ($20.61\%$) và $787{,}170$ dòng trùng cả $6$ trường ($7.39\%$) phản ánh logging theo phiên trong ngày; việc cộng gộp $\sum \texttt{sum\_click}$ theo khóa $5$ trường bảo toàn trọn vẹn $39{,}605{,}099$ lượt click.}
+\end{table}
+
+Trên $32{,}593$ lượt đăng ký, nhãn mục tiêu \texttt{final\_result} phân bố gồm: \texttt{Pass} ($12{,}361$ lượt, $37.93\%$), \texttt{Distinction} ($3{,}024$, $9.28\%$) hợp thành lớp âm tính \textbf{\texttt{Not At-Risk}} ($15{,}385$ lượt, $47.20\%$); và \texttt{Fail} ($7{,}052$, $21.64\%$), \texttt{Withdrawn} ($10{,}156$, $31.16\%$) hợp thành lớp dương tính \textbf{\texttt{At-Risk}} ($17{,}208$ lượt, $52.80\%$).
+
+\section{Quy trình Làm sạch và Tiền xử lý Dữ liệu}
+
+Dựa trên phân loại cơ chế khuyết thiếu của Rubin (1976)~\cite{rubin1976}, toàn bộ quy trình làm sạch và tiền xử lý được thiết kế chặt chẽ:
+\begin{itemize}[leftmargin=6mm, itemsep=2pt]
+    \item \textbf{Xử lý khuyết thiếu có bảo toàn tín hiệu:} Gán điểm $0$ cho trường hợp chưa nộp bài ở \texttt{avg\_\allowbreak score} ($6{,}773$ lượt, $20.78\%$) và \texttt{tma1\_\allowbreak score} ($8{,}167$ lượt, $25.06\%$), đồng thời tạo cờ chỉ báo \texttt{has\_\allowbreak no\_\allowbreak submissions} và \texttt{submitted\_\allowbreak tma1}; gán giá trị phạt trễ danh nghĩa $-10.0$ ngày cho \texttt{avg\_\allowbreak days\_\allowbreak early} / \texttt{avg\_\allowbreak days\_\allowbreak before\_\allowbreak deadline} ($6{,}751$ lượt) và \texttt{tma1\_\allowbreak days\_\allowbreak early} ($8{,}128$ lượt) để tạo biên tách biệt vượt ngoài phân vị $99\%$ nhóm nộp muộn thực tế ($1$--$5$ ngày); điền \texttt{date\_\allowbreak registration} khuyết thiếu ($45$ lượt, $0.14\%$) bằng trung vị tập huấn luyện ($-57$ ngày); điền \texttt{imd\_\allowbreak band} khuyết thiếu ($1{,}111$ lượt, $3.41\%$) bằng giá trị phổ biến nhất tập huấn luyện (\texttt{20-30\%} ánh xạ mức $2$, áp dụng đồng nhất ở cả huấn luyện lẫn chế độ phục vụ lô cho mọi giá trị khuyết thiếu; các chuỗi lạ hoặc \texttt{Unknown} được quy chuẩn về \texttt{NaN} trước bước làm sạch để kích hoạt cờ \texttt{imd\_\allowbreak was\_\allowbreak missing} $= 1$ và điền mode thay vì ánh xạ nhầm vào mức $4$ tương ứng vùng \texttt{40-50\%}); và gán hạn thi \texttt{Exam} thiếu ngày bằng \texttt{module\_\allowbreak presentation\_\allowbreak length}.
+    \item \textbf{Chuẩn hóa lỗi định dạng \texttt{imd\_band}:} Khắc phục lỗi nhãn gốc trong OULAD khi phân vị $10$--$20\%$ bị lưu dưới dạng chuỗi \texttt{'10-20'} thiếu ký tự \texttt{\%}, bảo đảm ánh xạ thứ bậc chính xác $0$--$9$.
+    \item \textbf{Xử lý ngoại lai và phân phối lệch phải:} Ở giai đoạn tiền xử lý chuẩn, áp dụng Winsorization~\cite{dixon1960} kết hợp ngưỡng cực trị $Q_3 + 3\times\text{IQR}$ theo Tukey (1977)~\cite{tukey1977} trên $13$ biến lệch phải (giới hạn \texttt{studied\_credits} $\le 300.0$, \texttt{total\_clicks} $\le 5{,}970.0$, \texttt{active\_days} $\le 311.0$). Trong \textit{In-Fold Engine} đa mốc của bộ $114$ biến, bổ sung chặn trên phân vị $q_{99}$ cho $10$ biến click tài nguyên thưa có $\text{IQR} = 0$, áp dụng đồng bộ phép biến đổi $\ln(1 + x)$ cho $34$ biến lệch phải (giữ nguyên dấu âm của \texttt{clicks\_trend}) và chuẩn hóa bằng \texttt{RobustScaler}~\cite{pedregosa2011} ước lượng duy nhất từ tập Train của từng phân vùng.
+    \item \textbf{Đối sánh cân bằng lớp:} Thử nghiệm đối sánh trên bộ dữ liệu tiền xử lý chuẩn ($63$ cột) giữa cấu hình chuẩn, trọng số nghịch tần suất (\textit{Balanced Weights}~\cite{elkan2001}) và kỹ thuật sinh mẫu tổng hợp SMOTE~\cite{chawla2002} ($23{,}280 \rightarrow 24{,}582$ mẫu Train trên Group Split) cho thấy hiệu năng $F_1$ và ROC-AUC gần như tương đương (trình bày chi tiết ở Bảng~5.2), nên không cần sinh mẫu tổng hợp cho phân phối nhị phân tương đối cân bằng ($52.80\%$ vs $47.20\%$). Cấu hình trọng số lớp của toàn bộ $10$ mô hình đối chuẩn và phân tích hiệu chuẩn xác suất Brier Score / ECE được đối chứng đầy đủ tại Mục~5.4--5.5.
+\end{itemize}
+
+\section{Môi trường Tính toán và Công cụ Triển khai}
+
+Toàn bộ quy trình xử lý, mô hình hóa, giải thích XAI và ứng dụng Web Demo được thực thi bằng ngôn ngữ \textbf{Python 3.12.10} theo kiến trúc notebook khép kín, với các thư viện khoa học được liệt kê trong Bảng~\ref{tab:env_stack}.
+
+\begin{table}[H]
+\centering
+\caption{Môi trường Tính toán và Hệ sinh thái Thư viện Triển khai}
+\label{tab:env_stack}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{3.5cm} L{2.8cm} Y@{}}
+\toprule
+\textbf{Nhóm chức năng} & \textbf{Thư viện (Phiên bản)} & \textbf{Vai trò trong Đồ án} \\
+\midrule
+Xử lý dữ liệu & \texttt{pandas} ($\ge 2.2$), \texttt{numpy} ($\ge 1.26$), \texttt{scipy} ($\ge 1.12$) & Nạp và kết nối 7 bảng OULAD, tạo lát cắt thời gian, kiểm định thống kê tham số và phi tham số \\
+Học máy \& Cân bằng & \texttt{scikit-learn} ($\ge 1.5$)~\cite{pedregosa2011}, \texttt{imbalanced-learn} ($\ge 0.12$)~\cite{lemaitre2017} & \texttt{StratifiedGroupKFold}, \texttt{RobustScaler}, 5 Baseline, MLP, Stacking, SMOTE, thước đo ROC/PR/Brier \\
+Gradient Boosting & \texttt{xgboost} ($\ge 2.1$)~\cite{chen2016}, \texttt{lightgbm} ($\ge 4.3$)~\cite{ke2017}, \texttt{catboost} ($\ge 1.2.5$)~\cite{prokhorenkova2018} & Huấn luyện mô hình GBDT, tối ưu siêu tham số lồng, nhân tính toán C++ Exact TreeSHAP \\
+Giải thích & \texttt{shap} ($\ge 0.45$)~\cite{lundberg2017,lundberg2020} & Khung phân bổ Shapley additive explanations và kiểm chứng cộng tính \\
+Demo \& Trực quan & \texttt{streamlit} ($\ge 1.50$)~\cite{streamlit2024}, \texttt{plotly} ($\ge 5.20$), \texttt{matplotlib}, \texttt{seaborn} & Biểu đồ phân tích chất lượng cao và ứng dụng web tương tác \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Kịch bản Thực nghiệm Kiểm chứng Tổng quát hóa}
+
+Hệ thống được kiểm chứng qua bốn kịch bản độc lập:
+\begin{enumerate}[leftmargin=6mm, itemsep=2pt]
+    \item \textbf{Kịch bản 1 --- 5-Fold Stratified Group CV đa mốc:} Đánh giá toàn bộ $10$ mô hình qua $4$ lát cắt $25\%, 50\%, 75\%, 100\%$ trên \textit{Dynamic Active Cohort} ($26{,}248 \rightarrow 22{,}522$) tại ngưỡng mặc định $\tau = 0.50$ và tinh chỉnh ngưỡng nội bộ $\tau^*_k$ cho nhóm Tree-Boosting/Stacking; song song đối chiếu với \textit{Full Cohort} ($N = 32{,}593$) và \textit{Pre-Course Active Cohort} ($N = 29{,}915$).
+    \item \textbf{Kịch bản 2 --- Temporal Out-of-Time (OOT \texttt{2014J}):} Huấn luyện trên $3$ kỳ trước (\texttt{2013B + 2013J + 2014B}) và đánh giá ngoại suy trên kỳ tương lai cuối cùng \texttt{2014J} tại mốc $25\%$ ($N_{\text{train}} = 16{,}314$, $N_{\text{test}} = 8{,}753$) và $50\%$ ($N_{\text{train}} = 15{,}507$, $N_{\text{test}} = 8{,}160$), chủ động loại bỏ hoàn toàn các sinh viên học lại bị trùng với tập kiểm thử khỏi tập huấn luyện ($1{,}181$ SV tại $25\%$ và $934$ SV tại $50\%$), đồng thời tinh chỉnh siêu tham số và ngưỡng nội bộ tách biệt hoàn toàn khỏi kỳ \texttt{2014J}.
+    \item \textbf{Kịch bản 3 --- Cross-Module Leave-One-Module-Out (LOMO):} Lần lượt giữ lại $1$ trong $7$ học phần (\texttt{AAA}--\texttt{GGG}) làm tập kiểm thử mới hoàn toàn và huấn luyện trên $6$ học phần còn lại tại mốc $25\%$ Dynamic Active. Nhằm loại bỏ triệt để rò rỉ nhóm sinh viên học nhiều học phần, hệ thống lọc bỏ mọi lượt đăng ký của các \texttt{id\_student} xuất hiện trong học phần kiểm thử khỏi tập huấn luyện (\texttt{~isin}), tương ứng loại bỏ $2$ lượt ở \texttt{AAA}, $52$ ở \texttt{BBB}, $1{,}569$ ở \texttt{CCC}, $568$ ở \texttt{DDD}, $748$ ở \texttt{EEE}, $387$ ở \texttt{FFF} và $43$ ở \texttt{GGG}, kèm tinh chỉnh siêu tham số và ngưỡng nội bộ riêng trên $6$ học phần huấn luyện.
+    \item \textbf{Kịch bản 4 --- Phân loại 4 lớp (\texttt{Distinction, Pass, Fail, Withdrawn}):} Thử nghiệm trên $4$ lớp gốc với trọng số cân bằng mẫu tại mốc $25\%$ và $100\%$, đối chiếu với khả năng gộp xác suất sang nhị phân $P(\text{At-Risk}) = P(\text{Fail}) + P(\text{Withdrawn})$.
+\end{enumerate}
+
+\section{Thiết kế và Triển khai Hệ thống Web Demo Tương tác}
+
+\begin{tcolorbox}[colback=blue!4!white, colframe=blue!55!black, title={\textbf{Địa chỉ Truy cập Web Demo Trực tuyến (Streamlit Community Cloud)}}]
+\textbf{Live Demo URL:} \href{https://lms-early-warning-xai.streamlit.app/}{\texttt{https://lms-early-warning-xai.streamlit.app/}}
+\end{tcolorbox}
+
+Ứng dụng Web Demo trên nền tảng Streamlit~\cite{streamlit2024} vận hành thuần túy chế độ \textbf{5-Fold Out-of-Fold} ($0\%$ rò rỉ dữ liệu) với đầy đủ bộ lọc thanh bên (\textit{Sidebar}): chọn mốc tiến độ ($25\%, 50\%, 75\%, 100\%$), chuyển đổi giữa \textit{Dynamic Active Cohort} và \textit{Full Cohort} (tránh thổi phồng metric bằng cách tính riêng chỉ số đánh giá trên tập OOF đang hoạt động khi bật Full Cohort), lọc học phần, kỳ học và thanh trượt ngưỡng $\tau$ (tự động đồng bộ ngưỡng $\tau^*_k$ tối ưu theo từng phân vùng). Ứng dụng được tổ chức thành $3$ tab chức năng chính:
+\begin{enumerate}[leftmargin=6mm, itemsep=2pt]
+    \item \textbf{Tab 1 --- Tổng quan \& XAI:} Hiển thị $5$ thẻ KPI OOF theo mốc (quy mô Cohort, số SV cảnh báo, Recall, Precision/F1/Brier, ROC-AUC/PR-AUC và sai số TreeSHAP), biểu đồ Donut phân tầng $4$ mức rủi ro (\textit{Rủi ro thấp}, \textit{Theo dõi}, \textit{Nguy cơ Cao}, \textit{Nguy cơ Rất cao}), biểu đồ so sánh tỷ lệ cảnh báo vs thực tế theo từng học phần, ma trận nhầm lẫn động, và bảng xếp hạng \textbf{Top 10 Grouped OHE Consensus XAI} kèm tương quan Spearman.
+    \item \textbf{Tab 2 --- Ưu tiên Can thiệp \& Cold-Start CSV Upload:} Cho phép tra cứu nhanh theo mã sinh viên, lọc theo phân tầng rủi ro, xuất danh sách ưu tiên định dạng CSV (mã hóa UTF-8 BOM) và tích hợp phân hệ tải lên tệp CSV sinh viên mới (\textit{Cold-Start Batch Scoring}), tự động tải tệp mẫu, chấm điểm bằng Ensemble 5-Fold XGBoost và xuất Top-3 tác nhân Exact TreeSHAP cho từng sinh viên mới.
+    \item \textbf{Tab 3 --- Chẩn đoán Cá nhân hóa \& Hồ sơ SV $360^\circ$ theo ID (Tra cứu Toàn cục OULAD $\times$ SEDL):} Cho phép chẩn đoán cục bộ Exact TreeSHAP kết hợp biểu đồ Radar đối chiếu nhóm an toàn, đồng thời tra cứu độc lập với bộ lọc thanh bên trên toàn bộ $28{,}785$ sinh viên / $32{,}593$ lượt đăng ký: hồ sơ nhân khẩu học và xác suất rủi ro OOF qua $4$ mốc, đồ thị quỹ đạo $25\% \rightarrow 100\%$, bảng chi tiết bài đánh giá, chuỗi tương tác VLE theo ngày/tuần và phân rã $20$ loại tài nguyên, cùng kho tra cứu toàn bộ $114$ cột đặc trưng và xuất hồ sơ CSV/JSON.
+\end{enumerate}
+Kiểm thử giao diện tự động trên Streamlit xác nhận toàn bộ các phân hệ vận hành ổn định với $0$ ngoại lệ thời gian chạy.
+
+%======================================================================
+% CHƯƠNG 5: KẾT QUẢ VÀ ĐÁNH GIÁ
+%======================================================================
+\chapter{Kết quả và đánh giá}
+
+\section{Kết quả EDA và Kiểm định Thống kê (RQ1: H1a--H1c, H3a)}
+
+Phân tích mô tả sơ bộ trên toàn bộ $32{,}593$ lượt đăng ký toàn khóa ($28{,}785$ sinh viên duy nhất) cho thấy sự chênh lệch hậu kiểm rõ rệt giữa nhóm \texttt{Not At-Risk} ($15{,}385$ lượt) và \texttt{At-Risk} ($17{,}208$ lượt): nhóm an toàn duy trì trung bình $91.56$ ngày học và $2{,}068.23$ lượt click so với $23.21$ ngày và $452.43$ lượt click ở nhóm nguy cơ. Tuy nhiên, trên toàn khóa, nhóm \texttt{Withdrawn} ($10{,}156$ lượt) ngưng học sớm nên tạo hiệu ứng nhân quả ngược rất mạnh ở các chỉ số tích lũy (\texttt{submission\_rate} $d = 2.782$, \texttt{active\_days} $d = 1.608$, không nộp \texttt{TMA1} $94.37\%$ At-Risk, cô lập diễn đàn \texttt{forumng} $70.94\%$ rút môn).
+
+Để kiểm định các giả thuyết \textbf{H1a--H1c} và bước đầu đối chiếu \textbf{H3a} một cách công bằng, không rò rỉ tương lai ở giai đoạn cảnh báo sớm, nghiên cứu thực hiện toàn bộ kiểm định thống kê chính thức trên lát cắt \textbf{25\% Dynamic Active Cohort} ($N = 26{,}248$ lượt đăng ký còn bám lớp của $23{,}904$ sinh viên duy nhất; gồm $15{,}385$ lượt \texttt{Not At-Risk} [$58.61\%$] và $10{,}863$ lượt \texttt{At-Risk} [$41.39\%$]). Bảng~\ref{tab:eda_stat_tests} và Hình~\ref{fig:12_stat_tests} tổng hợp kết quả kiểm định Welch's $t$-test, ANOVA 4 nhóm kết quả, Mann--Whitney $U$, Kruskal--Wallis $H$ và hiệu chỉnh Holm--Bonferroni.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả Kiểm định Thống kê Biến Liên tục và Phân loại đối với \texttt{At-Risk} tại 25\% Dynamic Active ($N = 26{,}248$)}
+\label{tab:eda_stat_tests}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm} L{1.65cm} R{1.15cm} R{1.15cm} R{1.15cm} R{1.25cm} R{1.1cm} Y@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{A. Kiểm định Welch's $t$-test, ANOVA $F$, Cohen's $d$ và Point-Biserial $r$ (toàn bộ $p_{\text{Holm}} \le 5.55\times 10^{-22}$)}} \\
+\midrule
+\textbf{Đặc trưng} & \textbf{Chiều SEDL} & \textbf{Mean (0)} & \textbf{Mean (1)} & \textbf{Welch $t$} & \textbf{ANOVA $F$} & \textbf{Cohen's $d$} & \textbf{$|r|$} \\
+\midrule
+\texttt{weighted\_avg\_score}$^\ddagger$ & Cognitive & 77.73 & 54.64 & 73.47 & 2,479.2 & \textbf{1.021} & 0.4494 \\
+\texttt{avg\_score}$^\ddagger$ & Cognitive & 78.61 & 55.45 & 71.69 & 2,289.6 & \textbf{0.991} & 0.4387 \\
+\texttt{tma1\_score}$^\ddagger$ & Cognitive & 75.08 & 53.08 & 58.40 & 1,348.2 & \textbf{0.776} & 0.3570 \\
+\texttt{submission\_rate} & Behavioural & 0.92 & 0.69 & 55.04 & 1,248.3 & \textbf{0.754} & 0.3480 \\
+\texttt{active\_days\_ratio} & Behavioural & 0.43 & 0.26 & 60.50 & 1,357.0 & \textbf{0.740} & 0.3422 \\
+\texttt{active\_days} & Behavioural & 32.04 & 19.45 & 59.27 & 1,312.3 & \textbf{0.721} & 0.3346 \\
+\texttt{tma1\_days\_early}$^\dagger$ (phạt $-10$) & Behavioural & 1.98 & $-2.13$ & 52.69 & 1,009.1 & \textbf{0.679} & 0.3172 \\
+\texttt{total\_clicks} & Behavioural & 755.59 & 397.94 & 44.11 & 719.7 & \textbf{0.514} & 0.2455 \\
+\texttt{clicks\_oucontent} & Cognitive & 182.96 & 92.22 & 35.44 & 401.4 & \textbf{0.412} & 0.1990 \\
+\texttt{clicks\_forumng} & Social & 198.01 & 90.44 & 31.84 & 394.9 & \textbf{0.365} & 0.1771 \\
+\texttt{avg\_\allowbreak days\_\allowbreak before\_\allowbreak deadline}$^\dagger$ & Behavioural & 15.01 & 4.04 & 29.67 & 293.6 & \textbf{0.354} & 0.1719 \\
+\texttt{pre\_course\_clicks} & Behavioural & 94.41 & 49.88 & 28.20 & 336.0 & \textbf{0.328} & 0.1593 \\
+\texttt{clicks\_per\_active\_day} & Behavioural & 20.55 & 17.04 & 23.50 & 233.7 & \textbf{0.294} & 0.1432 \\
+\texttt{clicks\_quiz} & Cognitive & 103.11 & 56.55 & 23.36 & 250.0 & \textbf{0.274} & 0.1336 \\
+\texttt{studied\_credits} & Demog. \& Ctx & 73.74 & 78.44 & $-9.79$ & 63.1 & $-0.125$ & 0.0615 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{B. Kiểm định Độc lập $\chi^2$ và Cramér's $V$ cho Biến Phân loại / Bối cảnh (toàn bộ $p_{\text{Holm}} \le 4.82\times 10^{-6}$)}} \\
+\midrule
+\textbf{Biến phân loại} & \textbf{Bậc $df$} & \textbf{$\chi^2$} & \textbf{Cramér's $V$} & \multicolumn{4}{l}{\textbf{Phân hóa tỷ lệ \texttt{At-Risk}}} \\
+\midrule
+\texttt{submitted\_tma1} & 1 & 2,148.30 & \textbf{0.2861} & \multicolumn{4}{l}{Chưa nộp ($n=3{,}014$): $80.52\%$ vs Có nộp ($n=23{,}234$): $36.31\%$} \\
+\texttt{has\_pre\_course\_clicks} & 1 & 680.21 & \textbf{0.1610} & \multicolumn{4}{l}{Không ($n=5{,}183$): $57.38\%$ vs Có ($n=21{,}065$): $37.45\%$} \\
+\texttt{highest\_education} & 4 & 562.34 & \textbf{0.1464} & \multicolumn{4}{l}{Không bằng cấp: $57.44\%$ $\rightarrow$ Sau ĐH: $25.99\%$} \\
+\texttt{imd\_band} (gồm Missing) & 10 & 509.69 & \textbf{0.1393} & \multicolumn{4}{l}{Vùng $0$--$10\%$: $53.63\%$ $\rightarrow$ $90$--$100\%$: $32.11\%$ (Missing: $26.63\%$)} \\
+\texttt{is\_repeat\_student} & 1 & 438.97 & \textbf{0.1293} & \multicolumn{4}{l}{Không: $38.97\%$ vs Có: $58.19\%$} \\
+\texttt{age\_band} / \texttt{disability} / \texttt{overload} / \texttt{gender} & 2/1/1/1 & 103 / 94 / 75 / 21 & 0.063 / 0.060 / 0.053 / 0.028 & \multicolumn{4}{l}{Liên kết yếu ($V < 0.07$)} \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} ($^\ddagger$) Gán $0$ cho lượt chưa nộp bài; kiểm tra độ nhạy chỉ trên nhóm có nộp thực tế cho kết quả: \texttt{weighted\_avg\_score} ($N=24{,}121$, $78.70$ vs $66.49$, $d=0.830, F=1{,}731.7$), \texttt{avg\_score} ($79.59$ vs $67.49$, $d=0.775, F=1{,}440.7$), \texttt{tma1\_score} ($N=23{,}234$, $78.06$ vs $68.35$, $d=0.497, F=582.8$). ($^\dagger$) Gán phạt trễ $-10.0$ ngày khi chưa nộp; trên tập có nộp thực tế: \texttt{tma1\_days\_early} ($N=22{,}778$, $2.59$ vs $0.50$ ngày, $d=0.398, F=328.7$) và \texttt{avg\_days\_before\_deadline} ($N=23{,}707$, $15.53$ vs $7.65$ ngày, $d=0.246, F=132.5$). Với \texttt{imd\_band} bỏ nhóm khuyết thiếu ($N=25{,}253, df=9$), $\chi^2 = 415.24, V = 0.1282$. Kiểm chứng phi tham số Mann--Whitney $U$ và Kruskal--Wallis $H$ đều đạt $p < 10^{-4}$; kiểm tra độ nhạy khử trùng chỉ giữ $1$ lượt của từng sinh viên ($N = 23{,}904$) xác nhận $24/24$ biến đạt ý nghĩa sau Holm--Bonferroni ($\max p_{\text{Holm}} = 2.97\times 10^{-4}$).}
+\end{table}
+
+Bảng~\ref{tab:eda_stat_tests} và Hình~\ref{fig:12_stat_tests} xác nhận các giả thuyết trên lát cắt cảnh báo sớm $25\%$ không rò rỉ: \textbf{(H1a)} nhóm \texttt{Not At-Risk} vượt trội có ý nghĩa ở cả \texttt{active\_days} ($32.04$ vs $19.45$, $d=0.721$) và \texttt{total\_clicks} ($755.59$ vs $397.94$, $d=0.514$); \textbf{(H1b)} không nộp \texttt{TMA1} dẫn tới tỷ lệ \texttt{At-Risk} lên tới $80.52\%$ (so với $36.31\%$ ở nhóm có nộp, $V = 0.2861$), tương tác trước khai giảng giảm tỷ lệ nguy cơ từ $57.38\%$ xuống $37.45\%$, còn riêng độ nộp sớm trên nhóm đã nộp tạo hiệu ứng mức nhỏ đến trung bình ($d = 0.398$ cho \texttt{tma1\_days\_early} và $d = 0.246$ cho \texttt{avg\_days\_before\_deadline}); \textbf{(H1c)} ở chiều Xã hội, nhóm không tương tác diễn đàn \texttt{forumng} ($0$ clicks, $n=3{,}527$) có tỷ lệ \texttt{At-Risk} lên tới $63.82\%$ (gồm $16.33\%$ rút môn), cao gấp $2.33\times$ nhóm thảo luận $>100$ clicks ($n=10{,}319$, \texttt{At-Risk} $27.41\%$, rút môn $11.59\%$). Đồng thời, độ lớn liên kết của các biến điểm số và hành vi tương tác ($|r| \in [0.134, 0.449]$) gấp khoảng $0.9$--$3.1$ lần biến nhân khẩu học mạnh nhất là \texttt{highest\_education} ($V = 0.1464$; lưu ý phép đối chiếu giữa Point-Biserial $|r|$ và Cramér's $V$ chỉ mang tính tham khảo định hướng), khẳng định bước đầu \textbf{H3a}. Bên cạnh đó, biến học lại (\texttt{is\_repeat\_student}) phân hóa mạnh từ ngày $0$ ($37.74\%$ ở lần đầu $\le 60$ tín chỉ và $41.85\%$ khi quá tải $>60$ tín chỉ, tăng lên $58.32\%$ và $58.09\%$ ở nhóm học lại).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{12_statistical_tests_effect_size.png}
+    \caption{Tổng hợp độ lớn hiệu ứng Cohen's $d$ (A) và hệ số liên kết Cramér's $V$ (B) giữa các đặc trưng SEDL và biến mục tiêu \texttt{At-Risk} tại lát cắt 25\% Dynamic Active ($N = 26{,}248$).}
+    \label{fig:12_stat_tests}
+\end{figure}
+
+\section{Kết quả Tiền xử lý và Đối sánh Bài toán 4 Lớp vs 2 Lớp}
+
+Việc áp dụng quy trình làm sạch, chặn ngoại lai $Q_3 + 3\times\text{IQR}$ kết hợp $\ln(1+x)$ và \texttt{RobustScaler} trên dữ liệu cuối khóa \textit{Full Cohort} ($100\%$, bộ $63$ biến giai đoạn tiền xử lý) giúp giảm mạnh độ lệch phải cực đoan (dù chưa triệt tiêu hoàn toàn do vẫn bảo toàn nhóm không tương tác): trên \texttt{total\_clicks}, hệ số bất đối xứng (Skewness) chuyển từ $+3.03$ sang $-1.00$ ở nhóm có tương tác ($-1.25$ trên toàn mẫu Train $N=23{,}280$ do bảo toàn $10.3\%$ sinh viên $0$ click), qua đó giúp mô hình tuyến tính Logistic Regression trên cấu hình $100\%$ Full Cohort ($63$ biến) tăng từ $\text{Acc} = 89.58\%, \text{AUC} = 0.9588$ lên $\text{Acc} = 92.20\%, \text{AUC} = 0.9767$ trên tập kiểm thử độc lập Group Split (Hình~\ref{fig:17_outliers} và Bảng~\ref{tab:smote_vs_weights}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{17_outliers_boxplots_and_capping.png}
+    \caption{Hiệu quả chặn ngoại lai cực trị ($Q_3 + 3\times\text{IQR}$) kết hợp biến đổi $\ln(1+x)$ trên các biến hành vi và tín chỉ lệch phải.}
+    \label{fig:17_outliers}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Đối sánh Chiến lược Tiền xử lý, Trọng số Lớp và SMOTE trên Tập Kiểm thử Group Split (100\% Full Cohort, 63 Biến)}
+\label{tab:smote_vs_weights}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} L{3.6cm} Z Z Z Z Z@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Chiến lược Tiền xử lý} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
+\midrule
+Logistic Regression & Robust (Chuẩn) & 0.9220 & 0.9525 & \textbf{0.8971} & \textbf{0.9239} & 0.9767 \\
+Logistic Regression & Balanced Weights & 0.9207 & 0.9563 & 0.8906 & 0.9223 & 0.9767 \\
+Logistic Regression & SMOTE Train & 0.9214 & 0.9560 & 0.8922 & 0.9230 & 0.9767 \\
+Decision Tree & $\texttt{max\_depth}=6$ & 0.9184 & 0.9541 & 0.8881 & 0.9199 & 0.9712 \\
+Random Forest & 100 Trees (Chuẩn) & 0.9223 & 0.9645 & 0.8853 & 0.9232 & \textbf{0.9777} \\
+Random Forest & Balanced Weights & 0.9218 & 0.9687 & 0.8804 & 0.9224 & 0.9775 \\
+Random Forest & SMOTE Train & \textbf{0.9229} & \textbf{0.9704} & 0.8808 & 0.9234 & 0.9774 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Thử nghiệm trên phép chia Stratified Group Split ($N_{\text{train}}=23{,}280 \rightarrow 24{,}582$ sau SMOTE; $N_{\text{test}}=4{,}656$). Kết quả cho thấy SMOTE không cải thiện ROC-AUC hay $F_1$ so với cấu hình không sinh mẫu tổng hợp.}
+\end{table}
+
+Để kiểm chứng lựa chọn ánh xạ bài toán nhị phân \texttt{At-Risk} thay vì phân loại $4$ lớp trực tiếp, Bảng~\ref{tab:4class_vs_2class} và Hình~\ref{fig:36_tuning_4class} tổng hợp kết quả thí nghiệm $4$-Class cân bằng trọng số mẫu tự động qua giao thức 5-Fold SGKF trên bộ $114$ cột.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả Phân loại 4 Lớp Cân bằng Trọng số và Quy đổi Xác suất về Nhị phân trên 5-Fold CV}
+\label{tab:4class_vs_2class}
+{\footnotesize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}C{1.0cm} L{2.2cm} L{2.8cm} Z Z Z Z Z@{}}
+\toprule
+\textbf{Mốc} & \textbf{Cohort ($N$)} & \textbf{Mô hình 4-Class} & \textbf{4-Cls Acc} & \textbf{Macro-F1} & \textbf{OvR AUC} & \textbf{Binary AUC} & \textbf{Bin. Recall} \\
+\midrule
+25\% & Dynamic ($26{,}248$) & LightGBM (4-Class) & \textbf{0.5177} & \textbf{0.4864} & \textbf{0.7914} & \textbf{0.8473} & \textbf{0.7744} \\
+25\% & Dynamic ($26{,}248$) & XGBoost (4-Class) & 0.5095 & 0.4821 & 0.7908 & 0.8455 & \textbf{0.7744} \\
+100\% & Dynamic ($22{,}522$) & LightGBM (4-Class) & \textbf{0.7844} & \textbf{0.6963} & \textbf{0.9427} & \textbf{0.9650} & \textbf{0.8424} \\
+100\% & Dynamic ($22{,}522$) & XGBoost (4-Class) & 0.7692 & 0.6704 & 0.9394 & 0.9640 & 0.8313 \\
+100\% & Full ($32{,}593$) & LightGBM (4-Class) & 0.7296 & 0.7014 & 0.9290 & 0.9842 & 0.9304 \\
+100\% & Full ($32{,}593$) & XGBoost (4-Class) & 0.7209 & 0.6935 & 0.9276 & 0.9836 & 0.9265 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} \texttt{Binary AUC} và \texttt{Bin. Recall} (tại ngưỡng quy đổi $0.50$) được tính khi gộp xác suất hậu nghiệm $P(\text{At-Risk}) = P(\text{Fail}) + P(\text{Withdrawn})$. Số ca \texttt{Withdrawn} tại mốc $25\%$ Dynamic là $3{,}819$ (Recall lớp \texttt{Withdrawn}: LightGBM $0.3684$, XGBoost $0.3828$), tại $100\%$ Dynamic là $94$, và tại $100\%$ Full là $10{,}156$.}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{36_week7_hyperparameter_tuning_and_4class_analysis.png}
+    \caption{So sánh Test Recall trước và sau Nested Tuning cùng ngưỡng tối ưu nội bộ $\tau^*_k$ qua 5 Fold của XGBoost (Nested CV thuần) (A) và Ma trận nhầm lẫn 4-Class OOF tại mốc 25\% (B).}
+    \label{fig:36_tuning_4class}
+\end{figure}
+
+Kết quả Bảng~\ref{tab:4class_vs_2class} cho thấy tại mốc $25\%$ Dynamic Active, dù đã cân bằng trọng số lớp, độ chính xác $4$ lớp chỉ đạt $50.95\%$--$51.77\%$ ($\text{Macro-F1} = 0.4821$--$0.4864$) do sự giao thoa lớn giữa \texttt{Fail} và \texttt{Withdrawn} (ở LightGBM có $1{,}600$ ca \texttt{Fail} bị dự báo thành \texttt{Withdrawn} và $1{,}203$ ca \texttt{Withdrawn} thành \texttt{Fail}), cũng như giữa \texttt{Distinction} và \texttt{Pass}. Tuy nhiên, khi gộp xác suất hậu nghiệm thành bài toán nhị phân, ROC-AUC đạt $0.8455$--$0.8473$, gần như trùng khớp với bộ phân loại nhị phân trực tiếp ($0.8471$--$0.8485$). Do mục tiêu can thiệp sớm hướng vào nhận diện toàn bộ nhóm nguy cơ, bài toán nhị phân \texttt{At-Risk} là lựa chọn tối ưu và súc tích hơn. Lưu ý trên Hình~\ref{fig:36_tuning_4class}(A), các cột Recall ($0.749$--$0.777$, trung bình $0.7667 \pm 0.0122$) phản ánh kết quả \textbf{Nested CV thuần} (mỗi outer fold dùng bộ siêu tham số tối ưu riêng tìm trên inner-CV của fold đó), khác nhẹ với kết quả cấu hình đồng thuận cố định ($0.7576$--$0.7960$, trung bình $0.7750 \pm 0.0161$; bảng chi tiết từng phân vùng được lưu trong hồ sơ minh chứng tại \texttt{04\_Tai\_lieu\_minh\_chung}).
+
+\section{\texorpdfstring{Tiến hóa Bộ Đặc trưng ($63 \rightarrow 78/98 \rightarrow 94/114$) và Đột phá Ngưỡng $\tau^*$}{Tiến hóa Bộ Đặc trưng (63 -> 78/98 -> 94/114) và Đột phá Ngưỡng tau*}}
+
+Trên tập kiểm thử Group Split ban đầu, khi mở rộng từ bộ đặc trưng $63$ biến cơ sở lên $78$ biến gốc ($98$ cột mã hóa, tương ứng $76$ dòng trong danh mục phân tích khám phá) với $20$ loại tài nguyên VLE, Shannon Entropy và điểm Coursework có trọng số, hiệu năng tại mốc $25\%$ trên Full Cohort đã đạt $\text{Recall} = 77.66\%$, $\text{AUC} = 0.8947$ (Logistic Regression). Tuy nhiên, trên tập \textbf{Dynamic Active Cohort} thực tế, các mô hình dùng bộ $78$ biến ở ngưỡng $\tau = 0.50$ mới đạt $\text{Recall} = 61.60\%$ (Random Forest) và $63.98\%$ (Logistic Regression), chưa đạt chỉ tiêu $\ge 75\%$.
+
+Khi bổ sung $16$ đặc trưng động học chuỗi thời gian, tính quy luật và quỹ đạo điểm số nâng cấp lên \textbf{$94$ biến gốc ($114$ cột mã hóa; phân biệt với $92$ dòng danh mục khám phá)}, $7$ đặc trưng mới lọt ngay Top 20 tầm quan trọng tại mốc $25\%$ (như \texttt{days\_since\_last\_activity} hạng \#4, \texttt{clicks\_last\_2\_weeks} \#9, \texttt{max\_inactivity\_streak} \#10, \texttt{consistency\_score} \#11), đóng góp $25.58\%$ (mốc $25\%$) đến $36.21\%$ (mốc $75\%$) tổng sức mạnh giải thích Random Forest Gini (Hình~\ref{fig:30_w6_feat_evol}). Kết hợp học nhạy chi phí (Balanced Weights) và tối ưu ngưỡng $\tau^*$ thuần trên Validation ($\tau^* = 0.44$ tại $25\%$), \textbf{LightGBM (Balanced)} đạt bước nhảy vọt: $\text{Test Recall} = 75.64\%$ (tăng $+9.79$ điểm \% so với $\tau = 0.50$), $\text{Test F1} = 0.7256$ và $\text{ROC-AUC} = 0.8508$ ngay tại mốc $25\%$ Dynamic Active (Hình~\ref{fig:29_w6_breakthrough}).
+
+Song song trên \textbf{Pre-Course Active Cohort} ($N = 29{,}915$, tỷ lệ \texttt{At-Risk} nền $48.57\%$ do giữ cả các lượt rút muộn sau ngày khai giảng nhưng loại nhóm rút trước khai giảng), phép đánh giá trên tập kiểm thử Group Split ($\tau=0.50$, bộ $94$ biến / $114$ cột) ghi nhận hiệu năng trung gian giữa Dynamic Active và Full Cohort: tại mốc $25\%$, LightGBM đạt $\text{ROC-AUC} = 0.8760$, $\text{Recall} = 0.7240$, $F_1 = 0.7800$ và Gradient Boosting đạt $\text{ROC-AUC} = 0.8769$, $\text{Recall} = 0.7182$, $F_1 = 0.7806$ (tăng dần qua $50\%$ [$\text{AUC}=0.9350$--$0.9361$], $75\%$ [$\text{AUC}=0.9638$--$0.9670$] lên $100\%$ [$\text{AUC}=0.9807$--$0.9809$, $F_1 = 0.9302$--$0.9315$]).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{29_week6_early_warning_breakthrough_25_50_75_100.png}
+    \caption{Cải thiện ROC-AUC khi bổ sung đặc trưng động học (A) và đột phá vượt ngưỡng $\text{Recall} \ge 0.75, F_1 \ge 0.70$ tại mốc 25\% (B).}
+    \label{fig:29_w6_breakthrough}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{30_week6_feature_importance_evolution.png}
+    \caption{Top 20 đặc trưng tại mốc 25\% (A) và tiến hóa tỷ trọng tầm quan trọng giữa các nhóm đặc trưng từ 25\% đến 100\% (B).}
+    \label{fig:30_w6_feat_evol}
+\end{figure}
+
+\section{Đối chuẩn 10 Mô hình trên 5-Fold CV qua 4 Mốc và Kiểm định Thống kê}
+
+Nhằm loại bỏ biến động ngẫu nhiên của phép chia dữ liệu đơn lẻ (thực nghiệm qua $5$ seed đơn lẻ cho thấy Recall có thể dao động tới $2.77$ điểm \% ở Random Forest và $2.73$ điểm \% ở Logistic Regression), nghiên cứu tiến hành đối chuẩn toàn bộ $10$ mô hình trên giao thức \textbf{5-Fold Stratified Group CV} với bộ chuẩn hóa khép kín In-Fold. Nhằm bảo đảm tính minh bạch về xử lý mất cân bằng lớp giữa các thuật toán, Bảng~\ref{tab:class_weight_config} liệt kê đầy đủ cấu hình trọng số lớp của toàn bộ $10$ mô hình ở cả ba giai đoạn: Cơ sở mặc định, Nâng cao mặc định ($\tau = 0.50$), và Tối ưu siêu tham số (Tuned + $\tau^*_k$). Bảng~\ref{tab:10models_25}, Bảng~\ref{tab:10models_4m} và các Hình~\ref{fig:34_bench_25}, \ref{fig:37_10m_4m} trình bày chi tiết kết quả đối chuẩn ở ngưỡng mặc định $\tau = 0.50$.
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp Cấu hình Trọng số Lớp (\texttt{class\_weight} / \texttt{scale\_pos\_weight}) của 10 Mô hình Đối chuẩn}
+\label{tab:class_weight_config}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{3.6cm} Y@{}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Mô hình} & \textbf{Cấu hình Trọng số Lớp} \\
+\midrule
+Baseline ($\tau=0.50$) & LR, Decision Tree, Random Forest & \texttt{class\_weight='balanced'} \\
+Baseline ($\tau=0.50$) & SVM (\texttt{LinearSVC}) / KNN & \texttt{class\_weight='balanced'} + Platt \texttt{cv=3} / KNN không trọng số (\texttt{weights='distance'}) \\
+\midrule
+Advanced ($\tau=0.50$) & XGBoost / LightGBM / CatBoost & \texttt{scale\_pos\_weight=pos\_w} ($\approx 1.42$ tại $25\%$) / \texttt{balanced} / \texttt{auto\_class\_weights='Balanced'} \\
+Advanced ($\tau=0.50$) & MLP / Stacking & MLP không trọng số / Base có trọng số $\rightarrow$ Meta LR không trọng số \\
+\midrule
+Tuned (+ $\tau^*_k$) & \textbf{XGBoost (Tuned)} & \texttt{scale\_pos\_weight=1.0} (không trọng số, ưu tiên hiệu chuẩn xác suất) \\
+Tuned (+ $\tau^*_k$) & LightGBM / CatBoost (Tuned) & \texttt{class\_weight='balanced'} / \texttt{auto\_class\_weights='Balanced'} \\
+Tuned (+ $\tau^*_k$) & Ensemble / Stacking (Tuned) & Base hỗn hợp (XGB không trọng số, LGBM/Cat/RF cân bằng) $\rightarrow$ Meta LR không trọng số \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng Đối chuẩn 10 Mô hình trên 5-Fold Stratified Group CV tại Mốc 25\% Dynamic Active ($\tau = 0.50$, $N = 26{,}248$)}
+\label{tab:10models_25}
+{\scriptsize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{@{}C{0.72cm} L{2.65cm} C{0.8cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Hạng} & \textbf{Mô hình} & \textbf{Nhóm} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
+\midrule
+1 & \textbf{Ensemble / Stacking} & Adv & \textbf{0.7802$\pm$0.0053} & 0.7671$\pm$0.0081 & 0.6736$\pm$0.0133 & 0.7172$\pm$0.0083 & \textbf{0.8494$\pm$0.0036} & \textbf{0.8291$\pm$0.0047} \\
+2 & \textbf{CatBoost / HistGBM} & Adv & 0.7740$\pm$0.0063 & 0.7327$\pm$0.0104 & \textbf{0.7148$\pm$0.0084} & \textbf{0.7236$\pm$0.0069} & 0.8489$\pm$0.0035 & 0.8283$\pm$0.0044 \\
+3 & \textbf{XGBoost} & Adv & 0.7736$\pm$0.0059 & 0.7363$\pm$0.0094 & 0.7058$\pm$0.0127 & 0.7206$\pm$0.0077 & 0.8477$\pm$0.0031 & 0.8279$\pm$0.0048 \\
+4 & \textbf{LightGBM} & Adv & 0.7730$\pm$0.0044 & 0.7333$\pm$0.0087 & 0.7099$\pm$0.0070 & 0.7214$\pm$0.0044 & 0.8471$\pm$0.0028 & 0.8273$\pm$0.0034 \\
+5 & Logistic Regression & Base & 0.7706$\pm$0.0067 & 0.7271$\pm$0.0100 & 0.7137$\pm$0.0104 & 0.7203$\pm$0.0078 & 0.8445$\pm$0.0026 & 0.8234$\pm$0.0056 \\
+6 & Random Forest & Base & 0.7732$\pm$0.0043 & 0.7520$\pm$0.0078 & 0.6743$\pm$0.0092 & 0.7110$\pm$0.0057 & 0.8416$\pm$0.0046 & 0.8200$\pm$0.0061 \\
+7 & Neural Network (MLP) & Adv & 0.7744$\pm$0.0081 & 0.7671$\pm$0.0160 & 0.6537$\pm$0.0160 & 0.7057$\pm$0.0106 & 0.8412$\pm$0.0040 & 0.8207$\pm$0.0071 \\
+8 & SVM & Base & 0.7519$\pm$0.0083 & \textbf{0.8554$\pm$0.0079} & 0.4821$\pm$0.0220 & 0.6164$\pm$0.0185 & 0.8188$\pm$0.0045 & 0.7973$\pm$0.0058 \\
+9 & Decision Tree & Base & 0.7376$\pm$0.0081 & 0.6923$\pm$0.0153 & 0.6603$\pm$0.0288 & 0.6755$\pm$0.0129 & 0.8108$\pm$0.0061 & 0.7795$\pm$0.0076 \\
+10 & KNN & Base & 0.7553$\pm$0.0045 & 0.8014$\pm$0.0101 & 0.5436$\pm$0.0148 & 0.6477$\pm$0.0096 & 0.8065$\pm$0.0060 & 0.7858$\pm$0.0073 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Brier Score lần lượt đạt $0.1521$ (Stacking), $0.1540$ (XGBoost), $0.1545$ (CatBoost và LightGBM), $0.1551$ (MLP), $0.1568$ (LR), $0.1570$ (RF), $0.1710$ (KNN), $0.1737$ (DT) và $0.1827$ (SVM). Ở ngưỡng $\tau=0.50$, chưa mô hình nào vượt mức $\text{Recall} \ge 0.75$.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Diễn biến 5-Fold CV của 10 Mô hình qua Cả 4 Mốc Thời gian ($\tau = 0.50$, Dynamic Active Cohort)}
+\label{tab:10models_4m}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{2.85cm} C{0.85cm} C{1.2cm} C{1.2cm} C{1.2cm} C{1.2cm} C{1.2cm} C{1.2cm} C{1.2cm} Z@{}}
+\toprule
+\multirow{2}{*}{\textbf{Mô hình}} & \multirow{2}{*}{\textbf{Nhóm}} & \multicolumn{2}{c}{\textbf{Mốc 25\% ($26{,}248$)}} & \multicolumn{2}{c}{\textbf{Mốc 50\% ($24{,}601$)}} & \multicolumn{2}{c}{\textbf{Mốc 75\% ($23{,}159$)}} & \multicolumn{2}{c}{\textbf{Mốc 100\% ($22{,}522$)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & \textbf{AUC} & \textbf{F1} & \textbf{AUC} & \textbf{F1} & \textbf{AUC} & \textbf{F1} & \textbf{AUC} & \textbf{F1} \\
+\midrule
+\textbf{Ensemble / Stacking} & Adv & \textbf{0.8494} & 0.7172 & 0.9073 & \textbf{0.7810} & 0.9456 & \textbf{0.8289} & \textbf{0.9653} & 0.8642 \\
+\textbf{CatBoost / HistGBM} & Adv & 0.8489 & \textbf{0.7236} & \textbf{0.9082} & 0.7806 & \textbf{0.9458} & 0.8258 & 0.9652 & 0.8581 \\
+\textbf{XGBoost} & Adv & 0.8477 & 0.7206 & 0.9057 & 0.7801 & 0.9453 & 0.8272 & 0.9652 & \textbf{0.8644} \\
+\textbf{LightGBM} & Adv & 0.8471 & 0.7214 & 0.9057 & 0.7799 & 0.9452 & 0.8269 & \textbf{0.9653} & 0.8607 \\
+Logistic Regression & Base & 0.8445 & 0.7203 & 0.9049 & 0.7779 & 0.9424 & 0.8185 & 0.9619 & 0.8520 \\
+Random Forest & Base & 0.8416 & 0.7110 & 0.9042 & 0.7758 & 0.9441 & 0.8274 & 0.9635 & 0.8623 \\
+Neural Network (MLP) & Adv & 0.8412 & 0.7057 & 0.8996 & 0.7653 & 0.9401 & 0.8186 & 0.9611 & 0.8554 \\
+SVM & Base & 0.8188 & 0.6164 & 0.8875 & 0.7407 & 0.9357 & 0.8034 & 0.9584 & 0.8337 \\
+Decision Tree & Base & 0.8108 & 0.6755 & 0.8798 & 0.7552 & 0.9262 & 0.8054 & 0.9459 & 0.8304 \\
+KNN & Base & 0.8065 & 0.6477 & 0.8759 & 0.7152 & 0.9206 & 0.7744 & 0.9433 & 0.8199 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{34_week7_baseline_vs_advanced_5fold_benchmark.png}
+    \caption{Xếp hạng 10 mô hình (5 Baseline vs 5 Advanced) theo 5-Fold ROC-AUC (A) và PR-AUC / F1-Score tại mốc 25\% (B).}
+    \label{fig:34_bench_25}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{37_week7_10models_4milestones_benchmark.png}
+    \caption{Tiến hóa 5-Fold ROC-AUC (A) và Heatmap F1-Score ($\tau = 0.50$) của 10 mô hình qua 4 mốc 25\%--100\% (B).}
+    \label{fig:37_10m_4m}
+\end{figure}
+
+Ở cả $4$ mốc tiến độ, bốn mô hình \textit{Stacking, CatBoost, XGBoost, LightGBM} luôn chiếm trọn $4$ vị trí dẫn đầu về ROC-AUC. Để khắc phục hạn chế của Paired $t$-test trên $5$ phân vùng phụ thuộc lẫn nhau và tránh sai số loại I khi kiểm định đa cặp, Bảng~\ref{tab:stat_compare_25} bổ sung kiểm định \textbf{DeLong} cho hai đường ROC tương quan trên toàn tập OOF ($N = 26{,}248$) và khoảng tin cậy \textbf{Student-Clustered Bootstrap 95\%} ($B = 1{,}000$ lần lấy mẫu lại có hoàn lại theo cụm $23{,}904$ sinh viên duy nhất) kèm hiệu chỉnh \textbf{Holm--Bonferroni} trên tổng số $32$ cặp đối sánh qua $4$ mốc ($4$ mô hình nâng cao $\times$ $2$ Baseline mạnh nhất $\times$ $4$ mốc).
+
+Kết quả kiểm định nghiêm ngặt khẳng định: tại mốc $25\%$, cả Stacking ($p_{\text{Holm}(32)} \le 3.0\times 10^{-6}$), CatBoost ($p_{\text{Holm}(32)} \le 1.5\times 10^{-5}$) và XGBoost ($p_{\text{Holm}(32)} \le 0.0222$) đều vượt trội có ý nghĩa thống kê về ROC-AUC so với cả Random Forest lẫn Logistic Regression. Xuyên suốt cả $32$ cặp qua $4$ mốc $25\%$--$100\%$, riêng \textbf{Stacking} ($8/8$ cặp, $p_{\text{Holm}(32)} \le 0.0049$) và \textbf{CatBoost} ($8/8$ cặp, $p_{\text{Holm}(32)} \le 1.96\times 10^{-4}$) giữ vững ý nghĩa thống kê DeLong sau hiệu chỉnh toàn cục (trong khi sự khác biệt $F_1$ tại ngưỡng mặc định $\tau=0.50$ chủ yếu đến từ việc Stacking không cân bằng nên thiên về Precision hơn Recall).
+
+\begin{table}[htbp]
+\centering
+\caption{Kiểm định DeLong OOF, Student-Clustered Bootstrap 95\% CI ($B=1{,}000$) và Holm--Bonferroni (32 cặp) tại Mốc 25\% Dynamic Active ($\tau = 0.50$)}
+\label{tab:stat_compare_25}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{0.96}
+\begin{tabularx}{\textwidth}{@{}L{3.55cm} R{1.1cm} R{1.1cm} R{1.7cm} C{2.35cm} R{1.1cm} R{1.2cm} Z@{}}
+\toprule
+\textbf{Cặp Đối sánh} & \textbf{$\Delta$AUC} & \textbf{DeLong $z$} & \textbf{$p_{\text{Holm}(32)}$ (AUC)} & \textbf{95\% CI Boot ($\Delta$AUC)} & \textbf{$\Delta F_1$} & \textbf{Boot $p_{\text{H}}(F_1)$} & \textbf{$p_{\text{McN.}}$} \\
+\midrule
+Stacking vs. Random Forest & +0.0078 & 13.985 & $< 10^{-15}$ & $[0.0067,\; 0.0089]$ & +0.0062 & 0.0639 & $3.02\times 10^{-8}$ \\
+Stacking vs. Logistic Reg & +0.0048 & 5.215 & $3.00\times 10^{-6}$ & $[0.0030,\; 0.0066]$ & $-0.0031$ & 1.0000 & $4.07\times 10^{-8}$ \\
+CatBoost vs. Random Forest & +0.0074 & 9.893 & $1.29\times 10^{-21}$ & $[0.0058,\; 0.0088]$ & +0.0126 & 0.0639 & 0.5996 \\
+CatBoost vs. Logistic Reg & +0.0044 & 4.904 & $1.50\times 10^{-5}$ & $[0.0026,\; 0.0061]$ & +0.0033 & 1.0000 & 0.0432 \\
+XGBoost vs. Random Forest & +0.0061 & 7.049 & $4.69\times 10^{-11}$ & $[0.0045,\; 0.0077]$ & +0.0097 & 0.0639 & 0.8178 \\
+XGBoost vs. Logistic Reg & +0.0031 & 2.991 & 0.0222 & $[0.0010,\; 0.0052]$ & +0.0004 & 1.0000 & 0.1014 \\
+LightGBM vs. Random Forest & +0.0055 & 6.438 & $2.91\times 10^{-9}$ & $[0.0038,\; 0.0071]$ & +0.0103 & 0.0639 & 0.9451 \\
+LightGBM vs. Logistic Reg & +0.0025 & 2.399 & 0.0823 & $[0.0005,\; 0.0045]$ & +0.0010 & 1.0000 & 0.1833 \\
+\bottomrule
+\end{tabularx}}
+\vspace{0.5mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Kiểm định tính trên dự báo OOF gộp ($N = 26{,}248$, $23{,}904$ cụm sinh viên). Trên Paired $t$-test $5$-Fold truyền thống, giá trị $p$ của Stacking và CatBoost lần lượt là $0.000117$ / $0.009822$ và $0.000289$ / $0.013532$ (cũng đều $\le 0.0365$ trên $16$ cặp tương ứng qua $4$ mốc).}
+\end{table}
+
+\FloatBarrier
+\section{\texorpdfstring{Kết quả Tối ưu Nested Tuning, Hiệu chuẩn và Tuned In-Fold $\tau^*_k$}{Kết quả Tối ưu Nested Tuning, Hiệu chuẩn và Tuned In-Fold tau*-k}}
+
+Vòng lặp tối ưu lồng \textit{Nested 5-Fold $\times$ 3-Fold Tuning} ($12$ cấu hình ngẫu nhiên nội bộ mỗi phân vùng tại mốc $25\%$) đánh giá siêu tham số hoàn toàn theo ROC-AUC kiểm định nội bộ và tinh chỉnh ngưỡng $\tau^*_k$ bên trong từng phân vùng huấn luyện. Bảng~\ref{tab:nested_cv_pure} trình bày ước lượng \textbf{Nested CV thuần} (mỗi outer fold dùng bộ siêu tham số tối ưu riêng tìm độc lập trên inner-CV của fold đó): cả ba thuật toán GBDT đều vượt cả ba tiêu chuẩn nghiệm thu tại mốc $25\%$.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả Nested 5-Fold CV Thuần tại Mốc 25\% Dynamic Active ($N = 26{,}248$, Tham số Riêng từng Fold)}
+\label{tab:nested_cv_pure}
+{\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}L{3.5cm} C{0.8cm} C{1.15cm} Z C{1.85cm} Z C{1.85cm} Z Z@{}}
+\toprule
+\textbf{Mô hình (Nested CV thuần)} & \textbf{$\bar{\tau}^*_k$} & \textbf{Inner AUC} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} \\
+\midrule
+CatBoost / HistGBM (Tuned) & 0.426 & 0.8474 & 0.6824 & 0.7776$\pm$0.0076 & \textbf{0.7269} & \textbf{0.8489$\pm$0.0040} & 0.8281 & 0.1547 \\
+\textbf{XGBoost (Tuned)} & 0.352 & 0.8466 & \textbf{0.6859} & 0.7667$\pm$0.0122 & 0.7240 & 0.8481$\pm$0.0037 & \textbf{0.8285} & \textbf{0.1511} \\
+LightGBM (Tuned) & 0.420 & 0.8460 & 0.6790 & \textbf{0.7794$\pm$0.0192} & 0.7255 & 0.8475$\pm$0.0034 & 0.8275 & 0.1549 \\
+\bottomrule
+\end{tabularx}}
+\vspace{0.5mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Ở chế độ mặc định $\tau=0.50$ trước khi hiệu chỉnh ngưỡng nội bộ, Recall trung bình lần lượt là $0.6440$ (XGBoost), $0.7117$ (LightGBM) và $0.7148$ (CatBoost). Stacking và các mốc $50\%$--$100\%$ sử dụng lại bộ siêu tham số đồng thuận trích xuất từ mốc $25\%$ (chưa chạy vòng lặp Nested tuning tách riêng cho từng mốc sau).}
+\end{table}
+
+Nhằm đánh giá công bằng hiệu chuẩn xác suất và loại bỏ nhiễu do khác biệt thiết lập trọng số lớp giữa XGBoost với CatBoost/LightGBM, Bảng~\ref{tab:calibration_ece} và Hình~\ref{fig:53_calibration} đối sánh toàn bộ $7$ biến thể mô hình trên tập OOF mốc $25\%$: khi cùng bỏ trọng số lớp (\textit{Unweighted}), cả ba họ GBDT đều đạt hiệu chuẩn xuất sắc ($\text{ECE} = 0.0078$--$0.0109$, $\text{Brier} = 0.1510$--$0.1513$, độ lệch xác suất chỉ $\pm 0.0005$ so với tỷ lệ nền $0.4139$), trong khi gán trọng số cân bằng đẩy xác suất dự báo trung bình lên $0.4651$--$0.4666$ ($\text{ECE} = 0.0517$--$0.0541$, $\text{Brier} = 0.1543$--$0.1548$).
+
+\begin{table}[htbp]
+\centering
+\caption{Đối sánh Hiệu chuẩn Xác suất (Brier Score, ECE, MCE 10-bin) giữa Cấu hình Không trọng số và Cân bằng Lớp (OOF Mốc 25\%, $N = 26{,}248$)}
+\label{tab:calibration_ece}
+{\scriptsize\setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}L{3.65cm} L{1.65cm} Z Z Z Z Z Z Y@{}}
+\toprule
+\textbf{Biến thể Mô hình} & \textbf{Trọng số} & \textbf{AUC OOF} & \textbf{PR-AUC} & \textbf{Brier} & \textbf{ECE} & \textbf{MCE} & \textbf{Mean $\hat{P}$} & \textbf{Độ lệch} \\
+\midrule
+\textbf{XGBoost (Tuned, \texttt{spw=1.0})} & Unweighted & 0.8484 & 0.8285 & \textbf{0.1510} & \textbf{0.0078} & 0.0236 & 0.4134 & $-0.0005$ \\
+CatBoost (Tuned, Unweighted) & Unweighted & 0.8485 & 0.8281 & 0.1511 & 0.0090 & 0.0296 & 0.4136 & $-0.0003$ \\
+LightGBM (Tuned, Unweighted) & Unweighted & 0.8477 & 0.8277 & 0.1513 & 0.0109 & \textbf{0.0217} & 0.4138 & \textbf{0.0000} \\
+Stacking (Tuned) & Meta Unw. & \textbf{0.8488} & \textbf{0.8287} & 0.1519 & 0.0273 & 0.0781 & 0.4145 & +0.0007 \\
+XGBoost (Tuned, \texttt{spw=pos\_w}) & Balanced & 0.8485 & 0.8284 & 0.1543 & 0.0524 & 0.0998 & 0.4651 & +0.0513 \\
+LightGBM (Tuned, Balanced) & Balanced & 0.8477 & 0.8275 & 0.1548 & 0.0517 & 0.0935 & 0.4652 & +0.0514 \\
+CatBoost (Tuned, Balanced) & Balanced & 0.8483 & 0.8277 & 0.1548 & 0.0541 & 0.0875 & 0.4666 & +0.0527 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{53_week7_calibration_curves.png}
+    \caption{Đường cong hiệu chuẩn xác suất 10-bin OOF tại mốc 25\% (A) và đối sánh Brier Score cùng ECE giữa cấu hình không trọng số và cân bằng lớp (B).}
+    \label{fig:53_calibration}
+\end{figure}
+
+Do đạt sai số hiệu chuẩn tốt nhất ($\text{ECE} = 0.0078$, $\text{Brier} = 0.1510$, tương đương CatBoost Unweighted $\text{Brier} = 0.1511$ với $p = 0.8032$ cho ROC-AUC khi đối chiếu bản gốc) đồng thời tương thích trực tiếp nhân C++ Exact TreeSHAP, \textbf{XGBoost (Tuned)} với bộ tham số đồng thuận (\texttt{n\_\allowbreak estimators=220}, \texttt{max\_\allowbreak depth=5}, \texttt{learning\_\allowbreak rate=0.03}, \texttt{subsample=0.8}, \texttt{colsample\_\allowbreak bytree=\allowbreak 0.75}, \texttt{reg\_\allowbreak lambda=3.0}, \texttt{min\_\allowbreak child\_\allowbreak weight=1}) được tuyển chọn làm mô hình cây chuẩn cho hệ thống XAI và Web Demo. Bảng~\ref{tab:early_pred_4m} và Hình~\ref{fig:35_early_5fold} tổng hợp hiệu năng triển khai cấu hình tham số đồng thuận cố định kết hợp Tuned In-Fold $\tau^*_k$ qua cả $4$ mốc trên Dynamic Active Cohort (tính theo trung bình cộng $5$ phân vùng, phân biệt với giá trị gộp Pooled OOF tại Mục~5.8; lưu ý cấu hình đồng thuận cố định chỉ nhằm đánh giá triển khai thống nhất trên $4$ mốc chứ không thay thế ước lượng Nested CV thuần tại Bảng~\ref{tab:nested_cv_pure}).
+
+\begin{table}[htbp]
+\centering
+\caption{Hiệu năng 5-Fold CV (Mean 5 Folds) với Tham số Đồng thuận và Ngưỡng In-Fold $\tau^*_k$ qua 4 Mốc (Dynamic Active Cohort)}
+\label{tab:early_pred_4m}
+{\scriptsize\setlength{\tabcolsep}{2.0pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{@{}C{0.75cm} L{3.1cm} C{0.75cm} Z C{1.85cm} Z C{1.85cm} Z Z@{}}
+\toprule
+\textbf{Mốc} & \textbf{Mô hình (Tuned + $\tau^*_k$)} & \textbf{$\bar{\tau}^*_k$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} \\
+\midrule
+\multirow{4}{*}{\textbf{25\%}} & Ensemble / Stacking (Tuned) & 0.324 & 0.6770 & \textbf{0.7833$\pm$0.0394} & \textbf{0.7250} & \textbf{0.8490$\pm$0.0040} & \textbf{0.8291} & 0.1519 \\
+& \textbf{XGBoost (Tuned)} & 0.344 & \textbf{0.6803} & 0.7750$\pm$0.0161 & 0.7244 & 0.8485$\pm$0.0043 & 0.8288 & \textbf{0.1510} \\
+& CatBoost / HistGBM (Tuned) & 0.422 & 0.6766 & 0.7814$\pm$0.0252 & 0.7247 & 0.8484$\pm$0.0036 & 0.8280 & 0.1548 \\
+& LightGBM (Tuned) & 0.418 & 0.6758 & 0.7796$\pm$0.0217 & 0.7237 & 0.8478$\pm$0.0036 & 0.8277 & 0.1549 \\
+\midrule
+\multirow{4}{*}{\textbf{50\%}} & CatBoost / HistGBM (Tuned) & 0.516 & \textbf{0.7911} & 0.7716$\pm$0.0074 & \textbf{0.7811} & \textbf{0.9075$\pm$0.0020} & \textbf{0.8862} & 0.1160 \\
+& Ensemble / Stacking (Tuned) & 0.392 & 0.7881 & 0.7746$\pm$0.0188 & 0.7808 & 0.9072$\pm$0.0025 & 0.8861 & 0.1126 \\
+& \textbf{XGBoost (Tuned)} & 0.354 & 0.7704 & \textbf{0.7894$\pm$0.0094} & 0.7796 & 0.9070$\pm$0.0026 & 0.8861 & \textbf{0.1111} \\
+& LightGBM (Tuned) & 0.500 & 0.7787 & 0.7779$\pm$0.0173 & 0.7778 & 0.9063$\pm$0.0021 & 0.8852 & 0.1164 \\
+\midrule
+\multirow{4}{*}{\textbf{75\%}} & \textbf{XGBoost (Tuned)} & 0.428 & 0.8666 & 0.7914$\pm$0.0304 & 0.8264 & \textbf{0.9460$\pm$0.0018} & \textbf{0.9249} & \textbf{0.0782} \\
+& Ensemble / Stacking (Tuned) & 0.472 & 0.8647 & 0.7973$\pm$0.0275 & \textbf{0.8288} & 0.9456$\pm$0.0017 & 0.9246 & 0.0801 \\
+& CatBoost / HistGBM (Tuned) & 0.566 & 0.8475 & \textbf{0.8066$\pm$0.0114} & 0.8264 & 0.9456$\pm$0.0020 & 0.9241 & 0.0850 \\
+& LightGBM (Tuned) & 0.600 & \textbf{0.8675} & 0.7899$\pm$0.0268 & 0.8263 & 0.9453$\pm$0.0022 & 0.9239 & 0.0845 \\
+\midrule
+\multirow{4}{*}{\textbf{100\%}} & \textbf{XGBoost (Tuned)} & 0.402 & 0.8992 & \textbf{0.8338$\pm$0.0298} & 0.8646 & \textbf{0.9656$\pm$0.0011} & \textbf{0.9487} & \textbf{0.0586} \\
+& LightGBM (Tuned) & 0.644 & \textbf{0.9238} & 0.8131$\pm$0.0151 & 0.8648 & 0.9653$\pm$0.0013 & 0.9482 & 0.0640 \\
+& Ensemble / Stacking (Tuned) & 0.482 & 0.9041 & 0.8311$\pm$0.0231 & \textbf{0.8657} & 0.9653$\pm$0.0012 & 0.9484 & 0.0602 \\
+& CatBoost / HistGBM (Tuned) & 0.600 & 0.9042 & 0.8306$\pm$0.0261 & 0.8653 & 0.9651$\pm$0.0014 & 0.9480 & 0.0647 \\
+\bottomrule
+\end{tabularx}}
+\vspace{0.5mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Trên Full Cohort ($N = 32{,}593$), phép thử nghiệm thực hiện trên $4$ mô hình Tuned (3 GBDT + Stacking; chưa chạy trên toàn bộ $10$ mô hình) đạt $\text{ROC-AUC}$ từ $0.9019$--$0.9022$ ($25\%$) lên $0.9491$--$0.9498$ ($50\%$), $0.9742$--$0.9744$ ($75\%$) và $0.9844$--$0.9846$ ($100\%$), với $\text{Recall} = 0.8149$--$0.8221$ và $\text{F1} = 0.8240$--$0.8253$ tại $25\%$. Do tập Dynamic Active thu hẹp dần từ $26{,}248$ xuống $22{,}522$ (tỷ lệ nền \texttt{At-Risk} giảm từ $41.39\%$ xuống $31.69\%$), giá trị PR-AUC và $F_1$ giữa các mốc không cùng mẫu số; riêng mốc $100\%$ mang ý nghĩa tổng kết cuối khóa chứ không còn là cảnh báo sớm.}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{35_week7_early_prediction_5fold_progression_25_50_75_100.png}
+    \caption{Tiến hóa ROC-AUC dự báo qua 4 mốc 25\%--100\% (A) và bước nhảy Recall/F1 nhờ ngưỡng In-Fold $\tau^*_k$ (B).}
+    \label{fig:35_early_5fold}
+\end{figure}
+
+Nhằm kiểm chứng giả thuyết \textbf{H2b} trên cùng một quần thể cố định (loại bỏ ảnh hưởng dịch chuyển tỷ lệ nền khi sinh viên rút môn dần qua học kỳ), Bảng~\ref{tab:fixed_cohort_22522} đánh giá mô hình \textbf{XGBoost (Tuned)} OOF trên tập cố định $N = 22{,}522$ lượt đăng ký bám lớp tới cuối khóa (tỷ lệ \texttt{At-Risk} giữ nguyên $31.69\%$ ở cả $4$ mốc): ROC-AUC tăng đều từ $0.8629$ lên $0.9655$, PR-AUC tăng từ $0.7929$ lên $0.9484$, $F_1$ tăng từ $0.6781$ lên $0.8647$ và Brier giảm hơn một nửa từ $0.1348$ xuống $0.0586$, xác nhận năng lực dự báo thực sự được cải thiện theo tiến độ học kỳ khi tỷ lệ nền không đổi.
+
+\begin{table}[htbp]
+\centering
+\caption{Tiến hóa Hiệu năng OOF trên Tập Cố định Bám lớp đến Cuối khóa (\textit{Fixed Cohort}, $N = 22{,}522$, Tỷ lệ \texttt{At-Risk} = $31.69\%$)}
+\label{tab:fixed_cohort_22522}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}C{1.5cm} R{1.4cm} C{1.6cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Mốc} & \textbf{$N$ cố định} & \textbf{Tỷ lệ nền} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Recall} & \textbf{Prec.} & \textbf{F1-Score} & \textbf{Brier} \\
+\midrule
+25\% (Sớm) & 22,522 & 31.69\% & 0.8629 & 0.7929 & 0.7977 & 0.5897 & 0.6781 & 0.1348 \\
+50\% (Giữa kỳ) & 22,522 & 31.69\% & 0.9156 & 0.8748 & 0.8015 & 0.7247 & 0.7611 & 0.1002 \\
+75\% (Cận cuối) & 22,522 & 31.69\% & 0.9492 & 0.9238 & 0.7973 & 0.8553 & 0.8252 & 0.0744 \\
+100\% (Cuối khóa) & 22,522 & 31.69\% & \textbf{0.9655} & \textbf{0.9484} & \textbf{0.8338} & \textbf{0.8980} & \textbf{0.8647} & \textbf{0.0586} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\FloatBarrier
+\section{Kết quả Kiểm định Tổng quát hóa Out-of-Time \texttt{2014J} và Cross-Module LOMO}
+
+Bảng~\ref{tab:oot_lomo_full} trình bày kết quả kiểm định ngoại suy sang học kỳ tương lai \texttt{2014J} và loại trừ từng học phần (LOMO) với mô hình \textbf{XGBoost (Tuned)}, trong đó toàn bộ khâu tìm kiếm siêu tham số (tìm kiếm ngẫu nhiên $12$ cấu hình qua $3$-Fold SGKF nội bộ) và hiệu chỉnh ngưỡng $\tau$ được thực thi khép kín bên trong tập huấn luyện tương ứng ($0\%$ rò rỉ dữ liệu hay siêu tham số từ \texttt{2014J} hoặc học phần giữ lại; lưu ý bộ đặc trưng $94$ biến vẫn được thiết kế trên quan sát tổng thể dữ liệu OULAD).
+
+\begin{table}[htbp]
+\centering
+\caption{Kiểm định Tổng quát hóa Temporal Out-of-Time (\texttt{2014J}) và Cross-Module LOMO Sạch Siêu tham số (XGBoost Tuned)}
+\label{tab:oot_lomo_full}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm} R{1.05cm} C{1.05cm} C{0.7cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Kiểm định / Tập Test} & \textbf{$N_{\text{test}}$} & \textbf{At-Risk} & \textbf{$\tau$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{A. Temporal Out-of-Time (\texttt{2013B + 2013J + 2014B} $\rightarrow$ \texttt{2014J}, loại SV học lại \& tách Tuning)}} \\
+\midrule
+Mốc 25\% (\texttt{2014J}) & 8,753 & 37.66\% & 0.33 & 0.6056 & 0.7679 & 0.6772 & 0.8190 & 0.7702 & 0.1616 \\
+Mốc 50\% (\texttt{2014J}) & 8,160 & 33.12\% & 0.32 & \textbf{0.6389} & \textbf{0.8039} & \textbf{0.7120} & \textbf{0.8816} & \textbf{0.8366} & \textbf{0.1225} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{B. Cross-Module Leave-One-Module-Out (LOMO trên 7 học phần \texttt{AAA}--\texttt{GGG}, Mốc 25\%, tách Tuning)}} \\
+\midrule
+Học phần \texttt{AAA} & 698 & 23.93\% & 0.34 & 0.3261 & 0.9042 & 0.4794 & 0.7970 & 0.6096 & 0.2045 \\
+Học phần \texttt{BBB} & 6,207 & 39.52\% & 0.40 & 0.5811 & 0.7827 & 0.6670 & 0.8028 & 0.7756 & 0.1786 \\
+Học phần \texttt{CCC} & 3,191 & 47.41\% & 0.30 & 0.5027 & 0.9828 & 0.6652 & 0.8224 & 0.8362 & 0.2013 \\
+Học phần \texttt{DDD} & 4,993 & 47.73\% & 0.32 & 0.7842 & 0.7046 & \textbf{0.7423} & 0.8516 & \textbf{0.8563} & 0.1711 \\
+Học phần \texttt{EEE} & 2,471 & 33.23\% & 0.31 & \textbf{0.8747} & 0.5104 & 0.6446 & \textbf{0.8590} & 0.8070 & \textbf{0.1551} \\
+Học phần \texttt{FFF} & 6,290 & 42.00\% & 0.35 & 0.8253 & 0.5901 & 0.6881 & 0.8479 & 0.8298 & 0.1715 \\
+Học phần \texttt{GGG} & 2,398 & 36.86\% & 0.36 & 0.3725 & \textbf{0.9977} & 0.5424 & 0.7597 & 0.6910 & 0.4033 \\
+\midrule
+\textbf{Trung bình 7 học phần} & --- & --- & --- & 0.6095 & \textbf{0.7818} & 0.6327 & \textbf{0.8201} & 0.7722 & 0.2122 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Tại OOT \texttt{2014J}, tổng cộng $1{,}181$ SV học lại (mốc $25\%$) và $934$ SV học lại (mốc $50\%$) đã được loại khỏi tập huấn luyện để bảo đảm $0$ chồng lấn sinh viên; ROC-AUC kiểm định nội bộ trên tập train lịch sử đạt $0.8497$ ($25\%$) và $0.9115$ ($50\%$). Tại LOMO, cơ chế lọc loại trừ sinh viên trùng (\texttt{\textasciitilde isin}) loại bỏ lần lượt $2$ (\texttt{AAA}), $52$ (\texttt{BBB}), $1{,}569$ (\texttt{CCC}), $568$ (\texttt{DDD}), $748$ (\texttt{EEE}), $387$ (\texttt{FFF}) và $43$ (\texttt{GGG}) lượt khỏi $6$ học phần huấn luyện. Nếu dùng ngưỡng mặc định $\tau=0.50$, Recall trên \texttt{2014J} chỉ đạt $0.6092$ ($25\%$) và $0.6763$ ($50\%$).}
+\end{table}
+
+Hai kết luận thực tiễn nổi bật từ Bảng~\ref{tab:oot_lomo_full}:
+\begin{enumerate}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Tính ổn định theo thời gian (\textit{Temporal Robustness}):} Khi chuyển dịch sang kỳ học tương lai \texttt{2014J} (với tỷ lệ \texttt{At-Risk} thực tế giảm từ $43.15\%$ xuống $37.66\%$), năng lực xếp hạng rủi ro giữ vững mức tốt ($\text{ROC-AUC} = 0.8190$ tại $25\%$ và $0.8816$ tại $50\%$) và ngưỡng lịch sử bảo thủ giữ được $\text{Recall} = 0.7679 \ge 0.75$ ngay từ mốc $25\%$ (tuy nhiên $F_1 = 0.6772 < 0.70$ tại $25\%$ trước khi vượt $0.7120$ ở $50\%$).
+    \item \textbf{Tính tổng quát chéo học phần (\textit{Cross-Module LOMO}):} Khi dự đoán hoàn toàn một môn học chưa từng xuất hiện khi huấn luyện, mô hình đạt trung bình $\text{ROC-AUC} = 0.8201$ (cao nhất ở \texttt{EEE} $0.8590$ và \texttt{DDD} $0.8516$; thấp hơn ở \texttt{GGG} $0.7597$). Đặc biệt, ở \texttt{GGG}, điểm Brier sụp đổ lên $0.4033$ (kém hơn mô hình hằng số dự đoán theo tỷ lệ nền $0.3686 \times 0.6314 = 0.2327$) với $\text{Precision} = 0.3725 \approx \text{base rate}$ và $\text{Recall} = 0.9977$: nguyên nhân gốc từ cấu trúc dữ liệu đánh giá của \texttt{GGG}, nơi toàn bộ $3$ bài TMA (bài đầu đến hạn ngày $61$, sát mốc cắt $25\%$) và $6$ bài CMA đều mang trọng số \texttt{weight = 0.0} (chỉ bài \texttt{Exam} mang trọng số $100.0$), khiến biến \texttt{earned\_weight\_score} luôn bằng $0.0$ suốt khóa học và đẩy mô hình học từ $6$ môn khác gắn cờ gần như toàn bộ sinh viên \texttt{GGG}. Điều này khẳng định xác suất thô chưa thể chuyển giao trực tiếp sang học phần có cơ cấu trọng số coursework bằng $0$, đồng thời sự phân cực giữa nhóm thiên về Precision (\texttt{DDD, EEE, FFF}) và nhóm thiên về Recall (\texttt{AAA, CCC, GGG}) đòi hỏi hiệu chuẩn ngưỡng $\tau$ và chuẩn hóa trọng số riêng theo đặc thù học phần mới.
+\end{enumerate}
+
+\FloatBarrier
+\section{Kết quả Giải thích XAI Đa mốc (Exact TreeSHAP, Consensus, Adapted 3D-SEDL + Context và Case Studies)}
+
+\subsection{Bảo chứng Exact TreeSHAP và Khử Thổi phồng One-Hot Encoding}
+
+Toàn bộ $20$ mô hình phân vùng ($5$ folds $\times$ $4$ mốc, tổng cộng $96{,}530$ lượt dự đoán OOF) của \textbf{XGBoost (Tuned)} được giải thích bằng nhân C++ Exact TreeSHAP. Bảng~\ref{tab:xai_oof_spearman} tổng hợp độ chính xác cộng tính ($\max |f(x) - (\phi_0 + \sum \phi_i)| \le 3.91\times 10^{-7}$, khớp giới hạn sai số dấu phẩy động đơn) và sự cải thiện tương quan thứ hạng Spearman khi gom nhóm biến gốc khử thổi phồng One-Hot Encoding ($114$ cột $\rightarrow$ $94$ biến gốc).
+
+\begin{table}[H]
+\centering
+\caption{Bảo chứng Exact TreeSHAP 5-Fold OOF và Tương quan Thứ hạng Spearman trước/sau Khử OHE qua 4 Mốc}
+\label{tab:xai_oof_spearman}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}C{0.9cm} R{1.15cm} C{0.9cm} C{1.75cm} Z Z Z C{3.4cm}@{}}
+\toprule
+\textbf{Mốc} & \textbf{$N$ (OOF)} & \textbf{$\bar{\tau}^*_k$} & \textbf{Max SHAP Err} & \textbf{Grouped $\rho(\text{S,P})$} & \textbf{Grouped $\rho(\text{S,G})$} & \textbf{Grouped $\rho(\text{P,G})$} & \textbf{Raw 114 $\rho(\text{S,P / S,G / P,G})$} \\
+\midrule
+\textbf{25\%} & 26,248 & 0.344 & $3.68\times 10^{-7}$ & 0.8108 & \textbf{0.8344} & 0.6631 & 0.7601 / 0.7897 / 0.6420 \\
+\textbf{50\%} & 24,601 & 0.354 & $3.16\times 10^{-7}$ & 0.8065 & 0.8191 & 0.7320 & 0.7359 / 0.8249 / 0.6821 \\
+\textbf{75\%} & 23,159 & 0.428 & $3.08\times 10^{-7}$ & 0.7653 & 0.7301 & 0.7023 & 0.6865 / 0.7082 / 0.6641 \\
+\textbf{100\%} & 22,522 & 0.402 & $3.91\times 10^{-7}$ & \textbf{0.8634} & 0.8014 & \textbf{0.7955} & 0.8448 / 0.8095 / 0.7985 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Khử thổi phồng One-Hot Encoding loại bỏ sai lệch $1.57\times$--$1.66\times$ của \texttt{region} ($13$ cột) và $1.39\times$--$1.59\times$ của \texttt{code\_module} ($7$ cột) so với cách cộng ngây thơ $\sum |\phi_k|$, giúp tăng tương quan $\rho(\text{SHAP, Perm})$ từ $0.7601$ lên $0.8108$ (mốc $25\%$) và từ $0.6865$ lên $0.7653$ (mốc $75\%$).}
+\end{table}
+
+\subsection{Tiến hóa Top Đặc trưng Đồng thuận và Chuyển dịch Adapted 3D-SEDL + Context}
+
+Bảng~\ref{tab:top10_grouped_4m} cùng Hình~\ref{fig:38_global_3m} và Hình~\ref{fig:39_top10_sedl} minh họa sự tiến hóa của Top 10 biến gốc đồng thuận qua $4$ mốc. Tổng điểm đồng thuận của Top 10 biến tăng liên tục từ $62.81\%$ ($25\%$) lên $69.19\%$ ($50\%$), $76.05\%$ ($75\%$) và $77.57\%$ ($100\%$). Trục dẫn dắt dịch chuyển rõ nét: tại mốc $25\%$, bộ đôi điểm số (\texttt{weighted\_avg\_score} $13.88\%$, \texttt{avg\_score} $13.00\%$) cùng $2$ biến bối cảnh (\texttt{highest\_education} \#5, \texttt{code\_module} \#6) giữ vai trò nổi bật; sang $50\%$, tỷ lệ hoàn thành bài tập \texttt{submission\_rate} vươn lên hạng \#1 ($20.20\%$); đến mốc $75\%$, biến vắng mặt gần nhất \texttt{days\_since\_last\_activity} vươn lên hạng \#1 ($18.62\%$), theo sát bởi \texttt{weighted\_avg\_score} (\#2, $17.41\%$) và \texttt{submission\_rate} (\#3, $12.44\%$, trong khi \texttt{max\_inactivity\_streak} đứng hạng \#7 với $3.10\%$); tới mốc tổng kết $100\%$, \texttt{max\_inactivity\_streak} vươn lên hạng \#1 ($16.58\%$), \texttt{submission\_rate} giữ hạng \#2 ($13.00\%$) và \texttt{days\_since\_last\_activity} đứng hạng \#3 ($12.61\%$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{38_week8_global_xai_3methods_4milestones.png}
+    \caption{Đối sánh 3 phương pháp XAI toàn cục (Grouped Exact TreeSHAP, Joint OHE Permutation và XGBoost Gain) qua 4 mốc 25\%--100\%.}
+    \label{fig:38_global_3m}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Tiến hóa Đặc trưng Đồng thuận (Top 10 tại 25\% và Top 5 dẫn đầu tại 50\%--100\%, Parent-Grouped OHE)}
+\label{tab:top10_grouped_4m}
+{\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}C{0.70cm} C{0.72cm} Y C{1.75cm} R{1.25cm} R{1.75cm} R{1.85cm} R{1.7cm}@{}}
+\toprule
+\textbf{Mốc} & \textbf{Hạng} & \textbf{Biến gốc (Parent Feature)} & \textbf{Adapted SEDL} & \textbf{Đồng thuận} & \textbf{Grouped $|\phi_g|$ (\#)} & \textbf{Joint Perm $\Delta$AUC (\#)} & \textbf{XGB Gain (\#)} \\
+\midrule
+\multirow{10}{*}{\textbf{25\%}}
+ & 1 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{13.88\%} & 0.3415 (\#1) & 0.0162 (\#2) & 192.02 (\#1) \\
+ & 2 & \texttt{avg\_score} & Cognitive & \textbf{13.00\%} & 0.3090 (\#2) & 0.0179 (\#1) & 114.67 (\#3) \\
+ & 3 & \texttt{course\_progress\_submission\_rate} & Behavioural & \textbf{6.09\%} & 0.1461 (\#5) & 0.0087 (\#3) & 42.36 (\#7) \\
+ & 4 & \texttt{submission\_rate} & Behavioural & \textbf{5.44\%} & 0.1607 (\#4) & 0.0053 (\#6) & 74.98 (\#4) \\
+ & 5 & \texttt{highest\_education} & Demog. \& Ctx & \textbf{4.87\%} & 0.1635 (\#3) & 0.0057 (\#5) & 18.96 (\#17) \\
+ & 6 & \texttt{code\_module} (7 OHE) & Demog. \& Ctx & \textbf{4.82\%} & 0.1244 (\#9) & 0.0070 (\#4) & 20.35 (\#15) \\
+ & 7 & \texttt{avg\_days\_before\_deadline} & Behavioural & \textbf{3.92\%} & 0.1314 (\#8) & 0.0042 (\#7) & 25.46 (\#12) \\
+ & 8 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{3.92\%} & 0.1434 (\#6) & 0.0034 (\#9) & 34.58 (\#8) \\
+ & 9 & \texttt{consistency\_score} & Behavioural & \textbf{3.64\%} & 0.1329 (\#7) & 0.0035 (\#8) & 24.64 (\#13) \\
+ & 10 & \texttt{active\_weeks} & Behavioural & \textbf{3.23\%} & 0.0921 (\#11) & 0.0004 (\#23) & 127.26 (\#2) \\
+\midrule
+\multirow{5}{*}{\textbf{50\%}}
+ & 1 & \texttt{submission\_rate} & Behavioural & \textbf{20.20\%} & 0.6075 (\#1) & 0.0188 (\#2) & 382.56 (\#1) \\
+ & 2 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{14.99\%} & 0.3777 (\#2) & 0.0227 (\#1) & 76.97 (\#4) \\
+ & 3 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{8.62\%} & 0.3426 (\#3) & 0.0074 (\#4) & 107.16 (\#2) \\
+ & 4 & \texttt{earned\_weight\_score} & Cognitive & \textbf{7.05\%} & 0.2565 (\#4) & 0.0088 (\#3) & 22.10 (\#9) \\
+ & 5 & \texttt{clicks\_last\_2\_weeks} & Behavioural & \textbf{5.08\%} & 0.2115 (\#5) & 0.0027 (\#6) & 104.56 (\#3) \\
+\midrule
+\multirow{5}{*}{\textbf{75\%}}
+ & 1 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{18.62\%} & 0.7085 (\#1) & 0.0145 (\#2) & 319.59 (\#1) \\
+ & 2 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{17.41\%} & 0.4644 (\#3) & 0.0238 (\#1) & 78.61 (\#3) \\
+ & 3 & \texttt{submission\_rate} & Behavioural & \textbf{12.44\%} & 0.5272 (\#2) & 0.0075 (\#4) & 252.88 (\#2) \\
+ & 4 & \texttt{earned\_weight\_score} & Cognitive & \textbf{9.35\%} & 0.4123 (\#4) & 0.0096 (\#3) & 29.77 (\#9) \\
+ & 5 & \texttt{course\_progress\_submission\_rate} & Behavioural & \textbf{4.60\%} & 0.2259 (\#5) & 0.0029 (\#5) & 62.75 (\#4) \\
+\midrule
+\multirow{5}{*}{\textbf{100\%}}
+ & 1 & \texttt{max\_inactivity\_streak} & Behavioural & \textbf{16.58\%} & 0.7476 (\#1) & 0.0088 (\#3) & 371.77 (\#1) \\
+ & 2 & \texttt{submission\_rate} & Behavioural & \textbf{13.00\%} & 0.5614 (\#3) & 0.0120 (\#1) & 83.58 (\#4) \\
+ & 3 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{12.61\%} & 0.6249 (\#2) & 0.0093 (\#2) & 125.77 (\#3) \\
+ & 4 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{9.10\%} & 0.3703 (\#5) & 0.0086 (\#4) & 65.36 (\#5) \\
+ & 5 & \texttt{avg\_score} & Cognitive & \textbf{7.46\%} & 0.3486 (\#6) & 0.0064 (\#5) & 48.83 (\#6) \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Mốc $25\%$ liệt kê đầy đủ hạng $1$--$10$; các mốc $50\%, 75\%, 100\%$ hiển thị Top 5 dẫn đầu (bảng đối chiếu đầy đủ Top 10 cho cả $4$ mốc được lưu chi tiết trong bộ bảng biểu minh chứng tại \texttt{04\_Tai\_lieu\_minh\_chung}).}
+\end{table}
+
+Kiểm định độ nhạy trọng số đồng thuận qua $4$ kịch bản --- phương án chính $(0.45; 0.35; 0.20)$, trọng số đều $(1/3; 1/3; 1/3)$, ưu tiên SHAP $(0.50; 0.30; 0.20)$ và ưu tiên Permutation $(0.33; 0.47; 0.20)$ --- trên toàn bộ $94$ biến gốc qua cả $4$ mốc xác nhận xếp hạng cực kỳ bền vững: tương quan thứ hạng Spearman với cấu hình chính đạt $\rho \in [0.9884, 0.9998]$, độ trùng lặp Top 10 đạt $9$--$10/10$ biến và Top 5 đạt $4$--$5/5$ biến (tại các mốc $50\%, 75\%, 100\%$, bộ $5$ biến dẫn đầu trùng khớp $5/5$ giữa mọi kịch bản trọng số).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{39_week8_top10_sedl_consensus_4milestones.png}
+    \caption{Xếp hạng Top 10 biến gốc đồng thuận phân nhóm theo khung Adapted 3D-SEDL + Context qua 4 mốc.}
+    \label{fig:39_top10_sedl}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Tiến hóa Tỷ trọng OHE-Grouped và Cường độ Mỗi Biến theo Khung Adapted 3D-SEDL + Context qua 4 Mốc}
+\label{tab:sedl_4d_evolution}
+{\footnotesize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}C{0.9cm} R{1.15cm} C{1.2cm} R{1.35cm} C{2.05cm} C{2.05cm} C{1.75cm} Y@{}}
+\toprule
+\textbf{Mốc} & \textbf{$N$} & \textbf{ROC-AUC} & \textbf{$\sum |\phi_g|$} & \textbf{Behavioural (\%/biến)} & \textbf{Cognitive (\%/biến)} & \textbf{Social (\%/biến)} & \textbf{Demog.\&Ctx (\%/biến)} \\
+\midrule
+\textbf{25\%} & 26,248 & 0.8485 & 3.0248 & 42.06\% (0.0303) & \textbf{38.75\% (0.0404)} & 1.09\% (0.0041) & \textbf{18.10\%} (0.0365) \\
+\textbf{50\%} & 24,601 & 0.9071 & 3.7257 & 54.54\% (0.0484) & 33.85\% (0.0435) & 1.37\% (0.0064) & 10.25\% (0.0255) \\
+\textbf{75\%} & 23,159 & 0.9460 & 4.3286 & 58.26\% (0.0600) & 32.80\% (0.0490) & \textbf{1.70\%} (0.0092) & 7.24\% (0.0209) \\
+\textbf{100\%} & 22,522 & \textbf{0.9656} & \textbf{4.9359} & \textbf{62.79\% (0.0738)} & 30.65\% (0.0522) & 1.11\% (0.0069) & 5.45\% (0.0179) \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Tỷ trọng tính trên $94$ biến gốc sau gom nhóm OHE ($42$ Behavioural, $29$ Cognitive, $8$ Social, $15$ Demographic \& Context). Nếu tính trên $114$ cột chưa gộp OHE, tỷ trọng \textit{Demographic \& Context} bị thổi phồng thành $19.81\%$ ($25\%$), $11.13\%$ ($50\%$), $7.68\%$ ($75\%$) và $5.80\%$ ($100\%$).}
+\end{table}
+
+Bảng~\ref{tab:sedl_4d_evolution} và Hình~\ref{fig:40_beeswarm}, \ref{fig:41_sedl_evol} lượng hóa quy luật sư phạm nổi bật: từ mốc $25\%$ đến $100\%$, tổng cường độ giải thích $\sum |\phi_g|$ tăng $1.63\times$ ($3.0248 \rightarrow 4.9359$). Tỷ trọng đóng góp của chiều \textbf{Demographic \& Context} giảm hơn $3$ lần từ $18.10\%$ xuống $5.45\%$, trong khi \textbf{Behavioural} tăng mạnh từ $42.06\%$ lên $62.79\%$ (cường độ mỗi biến tăng $2.44\times$: $0.0303 \rightarrow 0.0738$). Ở mốc $25\%$, \textbf{Cognitive} đạt cường độ bình quân trên mỗi biến cao nhất ($0.0404$/biến), nhấn mạnh tầm quan trọng của chất lượng điểm số bài đầu kỳ.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{40_week8_shap_beeswarm_4milestones.png}
+    \caption{Phân phối Exact TreeSHAP Beeswarm của Top 12 đặc trưng qua 4 mốc 25\% (A), 50\% (B), 75\% (C) và 100\% (D).}
+    \label{fig:40_beeswarm}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{41_week8_sedl_4d_evolution_4milestones.png}
+    \caption{Tiến hóa tỷ trọng Adapted 3D-SEDL + Context (A) và cường độ trung bình trên mỗi biến gốc cùng ROC-AUC qua 4 mốc (B).}
+    \label{fig:41_sedl_evol}
+\end{figure}
+
+\FloatBarrier
+\subsection{\texorpdfstring{Ngưỡng Đảo dấu Exact TreeSHAP ($\phi=0$), Case Studies và Quỹ đạo SV \texttt{\#604918}}{Ngưỡng Đảo dấu Exact TreeSHAP (phi=0), Case Studies và Quỹ đạo SV \#604918}}
+
+Bảng~\ref{tab:phi0_thresholds} trình bày bộ ngưỡng đảo dấu Exact TreeSHAP ($\phi=0$) nội suy trên tập OOF cho $5$ biến chủ chốt. Hai biến chất lượng và tính đều đặn giữ ngưỡng gần như bất biến: \texttt{weighted\_avg\_score} quanh $62.90$--$69.11$ điểm, \texttt{submission\_rate} $\ge 0.80$--$0.90$ và \texttt{consistency\_score} quanh $0.78$--$0.82$. Ngược lại, các biến vắng mặt dịch chuyển tuyến tính theo độ dài cửa sổ quan sát: \texttt{days\_since\_last\_activity} từ $7.28$ ngày ($25\%$) $\rightarrow 15.23$ ($50\%$) $\rightarrow 28.22$ ($75\%$) $\rightarrow 38.99$ ($100\%$), đòi hỏi ngưỡng cảnh báo động theo tiến độ học kỳ. Kết hợp với ngưỡng quyết định $\bar{\tau}^*_k$ ($0.344; 0.354; 0.428; 0.402$), hệ thống chia $4$ phân tầng vận hành: \textit{Rủi ro thấp} ($P < 0.65\,\tau$), \textit{Theo dõi} ($0.65\,\tau \le P < \tau$), \textit{Nguy cơ Cao} ($\tau \le P < \tau + 0.5(1-\tau)$) và \textit{Nguy cơ Rất cao} ($P \ge \tau + 0.5(1-\tau)$).
+
+\begin{table}[htbp]
+\centering
+\caption{Ngưỡng Đảo dấu Exact TreeSHAP ($\phi=0$) và Khoảng Tin cậy Bootstrap 95\% Cụm Sinh viên ($B=400$) qua 4 Mốc}
+\label{tab:phi0_thresholds}
+{\scriptsize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{3.35cm} C{2.05cm} C{2.05cm} C{2.05cm} C{2.05cm} Y@{}}
+\toprule
+\textbf{Đặc trưng (Đơn vị)} & \textbf{25\% [95\% CI]} & \textbf{50\% [95\% CI]} & \textbf{75\% [95\% CI]} & \textbf{100\% [95\% CI]} & \textbf{Ý nghĩa Mô tả ($\phi=0$)} \\
+\midrule
+\texttt{weighted\_avg\_score} (0--100) & 62.90 [62.69--63.09] & 69.11 [69.06--69.15] & 68.58 [68.52--68.64] & 69.02 [68.95--69.08] & Dưới $63$--$69$ đẩy $\phi > 0$ \\
+\texttt{submission\_rate} (0--1) & 0.90 [0.90--0.91] & 0.85 [0.85--0.85] & 0.89 [0.89--0.89] & 0.80 [0.80--0.80] & Dưới $0.80$--$0.90$ đẩy $\phi > 0$ \\
+\texttt{days\_since\_\allowbreak last\_activity} (ng.) & 7.28 [7.22--7.33] & 15.23 [15.15--15.31] & 28.22 [28.10--28.34] & 38.99 [38.77--39.22] & Vắng mặt dịch chuyển động \\
+\texttt{consistency\_score} ($[0,1]$) & 0.82 [0.81--0.82] & 0.82 [0.82--0.82] & 0.81 [0.81--0.81] & 0.78 [0.78--0.78] & Độ đều đặn quanh $0.78$--$0.82$ \\
+\texttt{max\_inactivity\_streak} (ng.) & 16.18 [16.10--16.26] & 30.99 [30.83--31.17] & 33.78 [33.56--34.00] & 57.04 [56.93--57.16] & Ngưng kéo dài đẩy $\phi > 0$ \\
+\bottomrule
+\end{tabularx}}
+\vspace{0.5mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Kiểm định tính đơn điệu trên $12$ khoảng chia cho thấy cả $20/20$ cặp biến--mốc chỉ tồn tại duy nhất $1$ điểm cắt $\phi=0$ ($|\rho_{\text{bin}}| \in [0.7173, 1.0000]$) với khoảng tin cậy Bootstrap hẹp ($\le 0.40$ điểm hoặc $\le 0.24$ ngày).}
+\end{table}
+
+Ở cấp độ cá nhân (\textbf{H3b}), Hình~\ref{fig:45_waterfall} minh họa $4$ hồ sơ đại diện tại mốc $25\%$ (lựa chọn theo quy tắc xác suất OOF $\ge 0.16$ nhỏ nhất cho ca âm tính giả: \texttt{TP \#399203} $P=0.9000$ do \texttt{weighted\_avg\_score} $\phi=+1.1758$; \texttt{FP \#508068} $P=0.7199$; \texttt{TN \#604378} $P=0.0600$; \texttt{FN \#294112} $P=0.1601$ có điểm đầu kỳ tốt $\texttt{avg\_score}=88.50$, $\phi=-0.4972$ và $\texttt{weighted\_avg\_score}=88.18$, $\phi=-0.3523$, trước khi gián đoạn hoàn toàn trong đoạn $50\%$--$75\%$ với tổng click giữ nguyên ở $1{,}017$, $\texttt{days\_since\_last\_activity} = 67.0$ ngày, và tỷ lệ nộp bài giảm từ $1.00$ xuống $0.67$ ở $75\%$ rồi $0.50$ ở $100\%$). Đặc biệt, phân tích hồ sơ \texttt{FN \#559551} ở mốc $75\%$ ($P=0.1601$, kết quả \texttt{Fail}) phát hiện cơ chế triệt tiêu log-odds giữa vắng mặt kéo dài (\texttt{days\_since\_last\_activity} $\phi=+0.9272$) và điểm tích lũy quá khứ ($\phi=-0.9035$), nhấn mạnh yêu cầu hiển thị chi tiết thành phần SHAP cho cố vấn học tập. Song song đó, Bảng~\ref{tab:longitudinal_604918} theo dõi quỹ đạo dọc thời gian của sinh viên \texttt{\#604918} (\texttt{FFF-2013J}, kết quả \texttt{Fail}): từ vùng an toàn ở mốc $25\%$ ($P = 0.3017 < \tau^*_5 = 0.35$) với điểm đầu kỳ tốt ($81.0$), sinh viên đột ngột ngưng tương tác và bỏ bài ở mốc $50\%$, đẩy rủi ro OOF nhảy vọt lên $0.9701$ và duy trì trên $0.996$ ở mốc $75\%$--$100\%$, chứng minh giá trị cốt lõi của giám sát lặp lại đa mốc.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{45_week8_local_waterfall_25pct.png}
+    \caption{Giải thích cục bộ Exact TreeSHAP Waterfall tại mốc 25\%: TP \texttt{\#399203} (A), FP \texttt{\#508068} (B), TN \texttt{\#604378} (C) và FN \texttt{\#294112} (D).}
+    \label{fig:45_waterfall}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Quỹ đạo Giải thích Exact TreeSHAP Dọc Thời gian của Sinh viên \texttt{\#604918} (\texttt{FFF-2013J}, Kết quả: \texttt{Fail})}
+\label{tab:longitudinal_604918}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}C{0.8cm} C{0.75cm} C{0.85cm} C{2.15cm} C{1.05cm} Y@{}}
+\toprule
+\textbf{Mốc} & \textbf{Fold} & \textbf{$\tau^*_k$} & \textbf{$P_{\text{OOF}}$} & \textbf{$f(x)$} & \textbf{Top 3 Tác nhân SHAP Dẫn dắt Quỹ đạo ($\phi_i$)} \\
+\midrule
+\textbf{25\%} & 5 & 0.35 & 0.3017 (An toàn) & $-0.8392$ & \texttt{weighted\_avg\_score}=81.0 ($-0.2314$); \texttt{earned\_weight\_score}=20.25 ($-0.1527$); \texttt{highest\_education}=\texttt{"A Level or Equivalent"} (mã $2$, $-0.1447$) \\
+\textbf{50\%} & 3 & 0.35 & \textbf{0.9701} (Cảnh báo) & $+3.4809$ & \texttt{days\_since\_last\_act}=60.0 ($+1.1808$); \texttt{submission\_rate}=0.50 ($+1.1493$); \texttt{clicks\_last\_2\_weeks}=0 ($+0.3999$) \\
+\textbf{75\%} & 4 & 0.42 & \textbf{0.9963} (Cảnh báo) & $+5.5830$ & \texttt{days\_since\_last\_act}=127.0 ($+2.5129$); \texttt{submission\_rate}=0.40 ($+1.4571$); \texttt{max\_inactivity}=127.0 ($+0.4861$) \\
+\textbf{100\%} & 3 & 0.36 & \textbf{0.9976} (Cảnh báo) & $+6.0487$ & \texttt{max\_inactivity}=194.0 ($+1.7680$); \texttt{days\_since\_last\_act}=194.0 ($+1.7654$); \texttt{submission\_rate}=0.17 ($+1.7648$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Kiểm toán Công bằng Thuật toán theo Phân nhóm Nhân khẩu học (Fairness Audit)}
+
+Do mô hình sử dụng các biến bối cảnh nhân khẩu học (\texttt{gender}, \texttt{disability}, \texttt{age\_band}, \texttt{imd\_band}, \texttt{region}), nghiên cứu thực hiện kiểm toán công bằng trên toàn bộ dự báo OOF tại mốc cảnh báo sớm $25\%$ ($N = 26{,}248$; Bảng~\ref{tab:fairness_audit_25} và Hình~\ref{fig:51_fairness}). Kết quả cho thấy sự khác biệt về độ nhạy và tỷ lệ báo động giả giữa các phân nhóm: nhóm khuyết tật (\texttt{Y}, $n=2{,}443$) có tỷ lệ \texttt{At-Risk} thực tế cao ($50.59\%$) và đạt $\text{Recall} = 0.8236$ nhưng tỷ lệ báo động giả $\text{FPR} = 0.3438$ (cao hơn $+9.37$ điểm \% so với nhóm \texttt{N}); nhóm vùng kinh tế khó khăn nhất (\texttt{0-10\%}) có $\text{Recall} = 0.8566$ và $\text{FPR} = 0.3875$ so với $\text{FPR} = 0.1803$ ở nhóm \texttt{90-100\%}; ngược lại, nhóm nữ (\texttt{F}) có $\text{Recall} = 0.7427$ (thấp hơn nam $0.7998$) và nhóm tuổi $\ge 55$ ($n=184$) có $\text{Recall} = 0.6471$ (kèm FPR thấp $0.1278$). Qua $13$ vùng địa lý, Recall dao động từ $0.7352$ (\textit{East Anglian}) đến $0.8309$ (\textit{London}). Các chênh lệch này đòi hỏi cân nhắc loại bỏ hoặc điều chỉnh ngưỡng theo phân nhóm khi triển khai thực tế nhằm tránh thiên lệch can thiệp.
+
+\begin{table}[htbp]
+\centering
+\caption{Kiểm toán Công bằng Phân nhóm Nhân khẩu học trên OOF Mốc 25\% Dynamic Active ($N = 26{,}248$)}
+\label{tab:fairness_audit_25}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}L{2.35cm} Y R{0.95cm} R{1.00cm} C{0.95cm} C{0.90cm} C{0.90cm} C{0.90cm} C{1.15cm}@{}}
+\toprule
+\textbf{Thuộc tính} & \textbf{Phân nhóm} & \textbf{$n$} & \textbf{At-Risk} & \textbf{Recall} & \textbf{FPR} & \textbf{Prec.} & \textbf{F1} & \textbf{Tỷ lệ chọn} \\
+\midrule
+\multirow{2}{2.35cm}{Giới tính (\texttt{gender})} & Nam (\texttt{M}) & 14,396 & 42.65\% & 0.7998 & 0.2594 & 0.6963 & 0.7445 & 0.4899 \\
+ & Nữ (\texttt{F}) & 11,852 & 39.85\% & 0.7427 & 0.2552 & 0.6585 & 0.6981 & 0.4495 \\
+\midrule
+\multirow{2}{2.35cm}{Khuyết tật (\texttt{disability})} & Không (\texttt{N}) & 23,805 & 40.44\% & 0.7688 & 0.2501 & 0.6761 & 0.7195 & 0.4599 \\
+ & Có (\texttt{Y}) & 2,443 & 50.59\% & 0.8236 & 0.3438 & 0.7104 & 0.7628 & 0.5866 \\
+\midrule
+\multirow{3}{2.35cm}{Nhóm tuổi (\texttt{age\_band})} & \texttt{0-35} & 18,243 & 43.36\% & 0.7909 & 0.2782 & 0.6852 & 0.7343 & 0.5005 \\
+ & \texttt{35-55} & 7,821 & 37.09\% & 0.7339 & 0.2175 & 0.6655 & 0.6980 & 0.4090 \\
+ & \texttt{55<=} & 184 & 27.72\% & 0.6471 & 0.1278 & 0.6600 & 0.6535 & 0.2717 \\
+\midrule
+\multirow{3}{2.35cm}{Vùng IMD (\texttt{imd\_band})} & \texttt{0-10\%} (Khó khăn nhất) & 2,510 & 53.63\% & 0.8566 & 0.3875 & 0.7188 & 0.7817 & 0.6390 \\
+ & \texttt{90-100\%} (Thuận lợi nhất) & 2,149 & 32.11\% & 0.7290 & 0.1803 & 0.6567 & 0.6909 & 0.3564 \\
+ & \texttt{Missing} (Khuyết thiếu) & 995 & 26.63\% & 0.6377 & 0.1808 & 0.5615 & 0.5972 & 0.3025 \\
+\midrule
+\multirow{2}{2.35cm}{Địa lý ($13$ \texttt{region})} & Cao nhất (\textit{London}) & 2,474 & 44.95\% & 0.8309 & 0.3201 & 0.6794 & 0.7476 & 0.5497 \\
+ & Thấp nhất (\textit{East Anglian}) & 2,682 & 39.00\% & 0.7352 & 0.2592 & 0.6446 & 0.6869 & 0.4448 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{51_week8_demographic_fairness_audit.png}
+    \caption{Kiểm toán công bằng thuật toán (Recall, Precision, FPR) theo $5$ thuộc tính nhân khẩu học tại mốc 25\% Dynamic Active ($N = 26{,}248$).}
+    \label{fig:51_fairness}
+\end{figure}
+
+\section{Minh họa Web Demo Thực tế và Thảo luận Toàn diện}
+
+\begin{tcolorbox}[colback=blue!4!white, colframe=blue!55!black, title={\textbf{Liên kết Truy cập Trực tiếp Web Demo (Đã triển khai)}}]
+Hệ thống Web Demo đã được triển khai trực tuyến trên Streamlit Community Cloud tại địa chỉ: \href{https://lms-early-warning-xai.streamlit.app/}{\texttt{https://lms-early-warning-xai.streamlit.app/}} (hỗ trợ trải nghiệm trực tiếp cả $3$ phân hệ mà không cần cài đặt môi trường cục bộ).
+\end{tcolorbox}
+
+Hình~\ref{fig:52_web_demo_1} và Hình~\ref{fig:52_web_demo_2} ghi nhận các giao diện vận hành thực tế của phiên bản ứng dụng Streamlit $3$ tab ở chế độ 5-Fold Out-of-Fold: tại mốc $25\%$ Dynamic Active ($N = 26{,}248$, $23{,}904$ SV duy nhất), \textbf{Tab~1 (Tổng quan \& XAI)} hiển thị $12{,}380$ cảnh báo ($47.2\%$) với $\text{Recall} = 77.5\%$, $\text{Precision} = 68.0\%$, $F_1 = 0.724$, $\text{ROC-AUC} = 0.8484$ (Pooled OOF), $\text{PR-AUC} = 0.8285$ và $\text{SHAP Err} = 3.68\times 10^{-7}$; \textbf{Tab~2 (Ưu tiên Can thiệp)} sắp xếp danh sách giảm dần theo xác suất rủi ro cùng phân hệ tải CSV lô sinh viên mới (\textit{Cold-Start}); và \textbf{Tab~3 (Hồ sơ SV theo ID)} tích hợp trọn vẹn tra cứu $360^\circ$ toàn cục trên $32{,}593$ lượt đăng ký, chẩn đoán Exact TreeSHAP Top~15 \& Radar 4 chiều Adapted SEDL+SRL, lịch sử bài kiểm tra và nhật ký VLE (minh họa trên SV đa khóa \texttt{584077} với $5$ lượt đăng ký).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{tab1_overview.png}\\[0.3cm]
+    \includegraphics[width=0.92\textwidth]{tab2_triage.png}
+    \caption{Giao diện thực tế Web Demo Streamlit 3 Tab (phần 1): (A) Tab 1 --- Tổng quan KPI, Phân tầng Rủi ro (\textit{Rủi ro thấp}, \textit{Theo dõi}, \textit{Nguy cơ Cao}, \textit{Nguy cơ Rất cao}) và XAI đa mốc; (B) Tab 2 --- Danh sách Ưu tiên Can thiệp và Cold-Start CSV.}
+    \label{fig:52_web_demo_1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{tab3_profile.png}\\[0.3cm]
+    \includegraphics[width=0.92\textwidth]{tab3_shap_radar.png}
+    \caption{Giao diện thực tế Web Demo Streamlit 3 Tab (phần 2 --- Tab 3 Hồ sơ SV theo ID, minh họa SV \texttt{584077}): (C) Hồ sơ Nhân khẩu học \& Lịch sử Đăng ký 5 lượt kèm Risk OOF 4 mốc; (D) Chẩn đoán Exact TreeSHAP Top 15 \& Radar 4 Chiều Adapted SEDL+SRL.}
+    \label{fig:52_web_demo_2}
+\end{figure}
+
+\noindent\textbf{Thảo luận tổng hợp và đối chiếu y văn:} So với các nghiên cứu tiền nhiệm trên OULAD và các hệ thống cảnh báo sớm như OAAI~\cite{jayaprakash2014} hay Ouroboros~\cite{hlosta2017}, điểm khác biệt căn bản của hệ thống nằm ở tính chặt chẽ khi đánh giá trên \textit{Dynamic Active Cohort} không rò rỉ. Thay vì đánh giá trên toàn bộ cohort tích lũy (vốn bao gồm cả các sinh viên đã hủy môn trước mốc cắt gây lạm phát chỉ số), mô hình của đề tài tách bỏ nhóm rút môn sớm và vẫn đạt $\text{Recall} = 77.50\%$ ($\text{ROC-AUC} = 0.8485, F_1 = 0.7244$ trên Mean 5-Fold) tại $25\%$ Dynamic Active --- đồng thời đạt $\text{Recall} = 81.49\%, \text{ROC-AUC} = 0.9019$ khi chiếu lại trên Full Cohort. Đáng chú ý, việc lượng hóa sự suy giảm tỷ trọng của \textit{Demographic \& Context} ($18.10\% \rightarrow 5.45\%$) nhường chỗ cho \textit{Behavioural} ($42.06\% \rightarrow 62.79\%$) cung cấp bằng chứng thực nghiệm rõ ràng cho Bergdahl et al. (2024)~\cite{bergdahl2024}: hành vi học tập chủ động quan trọng hơn nhiều so với xuất phát điểm nhân khẩu học, đồng thời việc giải thích từng thành phần Exact TreeSHAP giúp biến dự báo thành gợi ý hành động cụ thể cho cố vấn học tập.
+
+%======================================================================
+% CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+%======================================================================
+\chapter{Kết luận và hướng phát triển}
+{\linespread{1.05}\selectfont
+\titlespacing*{\section}{0pt}{4.5pt}{2pt}
+\setlength{\intextsep}{5pt}
+\setlength{\textfloatsep}{5pt}
+
+\section{Tổng kết Đối chiếu Câu hỏi Nghiên cứu và Tiêu chuẩn Nghiệm thu}
+
+Đồ án Môn học (Project I) đã hoàn thành toàn bộ chuỗi nghiên cứu và triển khai từ khai phá dữ liệu, trích xuất đặc trưng đa chiều theo khung lý thuyết giáo dục số, mô hình hóa học máy chống rò rỉ dữ liệu đến giải thích XAI đa mốc và đóng gói ứng dụng Web Demo. Bảng~\ref{tab:rq_summary} đối chiếu kết quả thực nghiệm đạt được với $3$ câu hỏi nghiên cứu (\textbf{RQ1--RQ3}) và $3$ tiêu chuẩn nghiệm thu định lượng.
+
+\begin{table}[H]
+\centering
+\caption{Bảng Tổng kết Đối chiếu Kết quả Nghiên cứu với RQ1--RQ3 và Tiêu chuẩn Nghiệm thu}
+\label{tab:rq_summary}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{0.98}\setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1pt}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm} L{4.2cm} Y C{2.1cm}@{}}
+\toprule
+\textbf{Mục tiêu / RQ} & \textbf{Chỉ tiêu / Giả thuyết} & \textbf{Kết quả Thực nghiệm Đạt được} & \textbf{Đánh giá} \\
+\midrule
+\textbf{RQ1 (H1a--H1c)} & Phân tách các chiều SEDL tại $25\%$ Dynamic Active & $24/24$ biến đạt ý nghĩa sau Holm--Bonferroni ($\max p_{\text{Holm}} = 2.97\times 10^{-4}$ trên $23{,}904$ SV duy nhất); \texttt{weighted\_avg\_score} $d=1.021$, \texttt{active\_days} $d=0.721$, không nộp \texttt{TMA1} có $80.52\%$ At-Risk, cô lập diễn đàn ($0$ clicks) có $63.82\%$ At-Risk & \textbf{ĐẠT ($100\%$)} \\
+\midrule
+\textbf{RQ2 (Tiêu chuẩn 1)} & $\text{ROC-AUC} \ge 0.80$ tại mốc $25\%$ Dynamic Active~\cite{hosmer2013} & \textbf{XGBoost (Tuned)}: $\mathbf{0.8485 \pm 0.0043}$ ($25\%$; Nested thuần $0.8481$) $\rightarrow$ $0.9656$ ($100\%$); Stacking: $0.8490$ ($25\%$); OOT \texttt{2014J}: $0.8190$; LOMO TB: $0.8201$ & \textbf{VƯỢT CHUẨN} \\
+\midrule
+\textbf{RQ2 (Tiêu chuẩn 2)} & $\text{Recall} \ge 0.75$ tại mốc $25\%$ Dynamic Active~\cite{jayaprakash2014} & \textbf{XGBoost (Tuned + $\tau^*_k$)}: $\mathbf{0.7750 \pm 0.0161}$ ($25\%$; Nested thuần $0.7667$) $\rightarrow$ $0.8338$ ($100\%$); OOT \texttt{2014J}: $0.7679$; LOMO TB: $0.7818$ & \textbf{VƯỢT CHUẨN} \\
+\midrule
+\textbf{RQ2 (Tiêu chuẩn 3)} & $F_1\text{-Score} \ge 0.70$ tại mốc $25\%$ Dynamic Active & \textbf{XGBoost (Tuned + $\tau^*_k$)}: $\mathbf{0.7244 \pm 0.0069}$ ($25\%$; Nested thuần $0.7240$) $\rightarrow$ $0.8646$ ($100\%$); $\text{PR-AUC} = 0.8288 \rightarrow 0.9487$; $\text{Brier} = 0.1510$ ($\text{ECE} = 0.0078$); OOT \texttt{2014J}: $0.6772$ ($25\%$) $\rightarrow$ $0.7120$ ($50\%$); LOMO TB: $0.6327$ ($6/7$ học phần $< 0.70$) & \textbf{Đạt trên CV nội bộ} (chưa đạt $25\%$ OOT/LOMO) \\
+\midrule
+\textbf{RQ3 (H3a--H3b)} & Khử OHE, dịch chuyển Adapted 3D-SEDL + Context \& Giải thích cá nhân & Exact TreeSHAP $96{,}530$ lượt OOF (sai số $\le 3.91\times 10^{-7}$); $\rho(\text{S,P}) = 0.7653$--$0.8634$; Behavioural $42.06\% \rightarrow 62.79\%$, Context $18.10\% \rightarrow 5.45\%$; Web Demo vận hành ổn định & \textbf{ĐẠT ($100\%$)} \\
+\bottomrule
+\end{tabularx}}
+\vspace{-4pt}
+\end{table}
+
+\section{Hạn chế Khách quan}
+
+Bên cạnh các kết quả đạt chuẩn trên CV nội bộ, nghiên cứu ghi nhận năm hạn chế khách quan cần minh bạch:
+\begin{enumerate}[leftmargin=6mm, itemsep=0pt, topsep=1pt, parsep=0pt]
+    \item \textbf{Thiếu dữ liệu cảm xúc tự báo cáo trong OULAD:} Do chỉ quan sát được dấu vết clickstream và điểm số, chiều \textit{Emotional} trong khung SEDL gốc của Bergdahl et al. (2024)~\cite{bergdahl2024} chưa thể đo lường trực tiếp.
+    \item \textbf{Biến động ngưỡng và sụp đổ hiệu chuẩn trên học phần không có trọng số coursework (LOMO):} Khi áp dụng mô hình và ngưỡng chung trên môn chưa từng thấy như \texttt{GGG} (toàn bộ $9$ bài TMA/CMA có \texttt{weight = 0.0}, làm \texttt{earned\_weight\_score} $\equiv 0$) hoặc \texttt{EEE}, tỷ lệ Recall/Precision phân cực mạnh và xác suất dự báo thô không chuyển giao được ($\text{Brier} = 0.4033$ tại \texttt{GGG}), khiến $F_1$ ngoại suy $25\%$ trên OOT/LOMO chưa vượt ngưỡng $0.70$.
+    \item \textbf{Giả định sẵn có điểm số tại thời điểm cắt:} OULAD không lưu trường thời gian chấm trả bài (\texttt{date\_graded}); quy tắc lọc $\texttt{date\_submitted} \le T_{\text{cutoff}}$ mặc định điểm các bài tự luận TMA nộp sát mốc cắt đã sẵn có ngay tại thời điểm cảnh báo.
+    \item \textbf{Phân tầng $4$ mức rủi ro mang tính quy ước vận hành:} Hai ngưỡng phụ $0.65\,\tau$ và $\tau + 0.5(1-\tau)$ giúp phân bổ nguồn lực cố vấn học tập nhưng là quy ước heuristic; nhóm rủi ro thấp vẫn tồn tại tỷ lệ bỏ sót nhất định ($1 - \text{Recall}$).
+    \item \textbf{Giới hạn đánh giá trên một cơ sở đào tạo và thiết kế đặc trưng toàn cục:} Dữ liệu OULAD xuất phát từ một trường đại học đào tạo từ xa tại Vương quốc Anh (Moodle), bộ đặc trưng $94$ biến được thiết kế dựa trên tri thức miền của OULAD, và chưa kiểm chứng trực tiếp trên môi trường đại học chính quy kết hợp tại Việt Nam.
+\end{enumerate}
+
+\section{Hướng Phát triển Tiếp theo}
+
+Để nâng cao giá trị khoa học và khả năng triển khai thực tiễn, đề tài đề xuất bốn hướng mở rộng:
+\begin{enumerate}[leftmargin=6mm, itemsep=0pt, topsep=1pt, parsep=0pt]
+    \item \textbf{Hiệu chuẩn ngưỡng thích ứng theo cụm học phần (\textit{Adaptive Module-Cluster Calibration}):} Xây dựng cơ chế tự động điều chỉnh ngưỡng $\tau$ theo lịch hạn nộp bài đầu tiên và đặc thù khối ngành (STEM vs Khoa học Xã hội) nhằm triệt tiêu hiện tượng phân cực Precision/Recall trong kiểm định LOMO.
+    \item \textbf{Khai phá chiều Cảm xúc (\textit{Emotional Engagement}) qua xử lý ngôn ngữ tự nhiên:} Tích hợp phân tích sắc thái văn bản trên nội dung bài viết diễn đàn hoặc khảo sát phản hồi ngắn cuối tuần bằng các mô hình ngôn ngữ nhẹ để hoàn thiện đủ $4$ chiều SEDL.
+    \item \textbf{Mô hình hóa chuỗi thời gian sâu và phân tích sống còn (\textit{Survival Analysis}):} Mở rộng từ $4$ lát cắt rời rạc ($25\%, 50\%, 75\%, 100\%$) sang dự báo liên tục theo từng tuần học bằng kiến trúc học sâu chuỗi thời gian hoặc mô hình rủi ro theo thời gian thực.
+    \item \textbf{Thử nghiệm can thiệp đối chứng thực tế (A/B Testing):} Tích hợp ứng dụng Web Demo qua API với hệ thống LMS Moodle/Canvas thực tế để đánh giá hiệu quả giảm tỷ lệ bỏ học khi cố vấn học tập sử dụng cảnh báo và giải thích Exact TreeSHAP để can thiệp.
+\end{enumerate}
+}
+
+%======================================================================
+% TÀI LIỆU THAM KHẢO
+%======================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{bond2019}
+M.~Bond and S.~Bedenlier (2019). Facilitating student engagement through educational technology: Towards a conceptual framework. \textit{Journal of Interactive Media in Education}, 2019(1), 1--14. DOI: \url{https://doi.org/10.5334/jime.528}
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H.~Friedman, R.~A.~Olshen, and C.~J.~Stone (1984). \textit{Classification and Regression Trees}. Belmont, CA: Wadsworth International Group.
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{brier1950}
+G.~W.~Brier (1950). Verification of forecasts expressed in terms of probability. \textit{Monthly Weather Review}, 78(1), 1--3. DOI: \url{https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}
+
+\bibitem{chandola2009}
+V.~Chandola, A.~Banerjee, and V.~Kumar (2009). Anomaly detection: A survey. \textit{ACM Computing Surveys}, 41(3), Article~15, pp.~15:1--15:58. DOI: \url{https://doi.org/10.1145/1541880.1541882}
+
+\bibitem{chawla2002}
+N.~V.~Chawla, K.~W.~Bowyer, L.~O.~Hall, and W.~P.~Kegelmeyer (2002). SMOTE: Synthetic Minority Over-sampling Technique. \textit{Journal of Artificial Intelligence Research}, 16, 321--357. DOI: \url{https://doi.org/10.1613/jair.953}
+
+\bibitem{chen2016}
+T.~Chen and C.~Guestrin (2016). XGBoost: A scalable tree boosting system. In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)}, pp.~785--794. ACM. DOI: \url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem{cohen1988}
+J.~Cohen (1988). \textit{Statistical Power Analysis for the Behavioral Sciences} (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.
+
+\bibitem{cortes1995}
+C.~Cortes and V.~Vapnik (1995). Support-vector networks. \textit{Machine Learning}, 20(3), 273--297. DOI: \url{https://doi.org/10.1007/BF00994018}
+
+\bibitem{cover1967}
+T.~M.~Cover and P.~E.~Hart (1967). Nearest neighbor pattern classification. \textit{IEEE Transactions on Information Theory}, 13(1), 21--27. DOI: \url{https://doi.org/10.1109/TIT.1967.1053964}
+
+\bibitem{cox1958}
+D.~R.~Cox (1958). The regression analysis of binary sequences. \textit{Journal of the Royal Statistical Society: Series B (Methodological)}, 20(2), 215--242.
+
+\bibitem{cramer1946}
+H.~Cram\'er (1946). \textit{Mathematical Methods of Statistics}. Princeton, NJ: Princeton University Press.
+
+\bibitem{davis2006}
+J.~Davis and M.~Goadrich (2006). The relationship between Precision-Recall and ROC curves. In \textit{Proceedings of the 23rd International Conference on Machine Learning (ICML '06)}, pp.~233--240. ACM. DOI: \url{https://doi.org/10.1145/1143844.1143874}
+
+\bibitem{dclg2015}
+Department for Communities and Local Government (2015). \textit{The English Indices of Deprivation 2015: Statistical Release}. London, UK: UK Government.
+
+\bibitem{dietterich1998}
+T.~G.~Dietterich (1998). Approximate statistical tests for comparing supervised classification learning algorithms. \textit{Neural Computation}, 10(7), 1895--1923. DOI: \url{https://doi.org/10.1162/089976698300017197}
+
+\bibitem{dixon1960}
+W.~J.~Dixon (1960). Simplified estimation from censored normal samples. \textit{The Annals of Mathematical Statistics}, 31(4), 385--391.
+
+\bibitem{dunn1961}
+O.~J.~Dunn (1961). Multiple comparisons among means. \textit{Journal of the American Statistical Association}, 56, 52--64.
+
+\bibitem{elkan2001}
+C.~Elkan (2001). The foundations of cost-sensitive learning. In \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI '01)}, pp.~973--978.
+
+\bibitem{fawcett2006}
+T.~Fawcett (2006). An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8), 861--874. DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+
+\bibitem{fincham2019}
+E.~Fincham, A.~Whitelock-Wainwright, V.~Kovanovi\'c, S.~Joksimovi\'c, J.-P.~van~Staalduinen, and D.~Ga\v{s}evi\'c (2019). Counting clicks is not enough. In \textit{Proceedings of the 9th International Conference on Learning Analytics \& Knowledge (LAK '19)}, pp.~501--510. ACM. DOI: \url{https://doi.org/10.1145/3303772.3303775}
+
+\bibitem{fisher1925}
+R.~A.~Fisher (1925). \textit{Statistical Methods for Research Workers}. Edinburgh and London: Oliver and Boyd.
+
+\bibitem{fredricks2004}
+J.~A.~Fredricks, P.~C.~Blumenfeld, and A.~H.~Paris (2004). School engagement: Potential of the concept, state of the evidence. \textit{Review of Educational Research}, 74(1), 59--109. DOI: \url{https://doi.org/10.3102/00346543074001059}
+
+\bibitem{friedman2001}
+J.~H.~Friedman (2001). Greedy function approximation: A gradient boosting machine. \textit{The Annals of Statistics}, 29(5), 1189--1232. DOI: \url{https://doi.org/10.1214/aos/1013203451}
+
+\bibitem{hlosta2017}
+M.~Hlosta, Z.~Zdrahal, and J.~Zendulka (2017). Ouroboros: Early identification of at-risk students without models based on legacy data. In \textit{Proceedings of the 7th International Learning Analytics \& Knowledge Conference (LAK '17)}, pp.~6--15. ACM. DOI: \url{https://doi.org/10.1145/3027385.3027449}
+
+\bibitem{holm1979}
+S.~Holm (1979). A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, 6(2), 65--70.
+
+\bibitem{hosmer2013}
+D.~W.~Hosmer~Jr., S.~Lemeshow, and R.~X.~Sturdivant (2013). \textit{Applied Logistic Regression} (3rd ed.). Hoboken, NJ: John Wiley \& Sons. DOI: \url{https://doi.org/10.1002/9781118548387}
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{ke2017}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y.~Liu (2017). LightGBM: A highly efficient gradient boosting decision tree. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~3146--3154.
+
+\bibitem{krishna2022}
+S.~Krishna, T.~Han, A.~Gu, S.~Wu, S.~Jabbari, and H.~Lakkaraju (2022). The disagreement problem in explainable machine learning: A practitioner's perspective. \textit{arXiv preprint arXiv:2202.01602} (published in \textit{Transactions on Machine Learning Research}, 2024). URL: \url{https://arxiv.org/abs/2202.01602}
+
+\bibitem{kruskal1952}
+W.~H.~Kruskal and W.~A.~Wallis (1952). Use of ranks in one-criterion variance analysis. \textit{Journal of the American Statistical Association}, 47(260), 583--621.
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{lemaitre2017}
+G.~Lema\^{i}tre, F.~Nogueira, and C.~K.~Aridas (2017). Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning. \textit{Journal of Machine Learning Research}, 18(17), 1--5. URL: \url{https://jmlr.org/papers/v18/16-365.html}
+
+\bibitem{lin2013}
+M.~Lin, H.~C.~Lucas~Jr., and G.~Shmueli (2013). Too big to fail: Large samples and the $p$-value problem. \textit{Information Systems Research}, 24(4), 906--917. DOI: \url{https://doi.org/10.1287/isre.2013.0480}
+
+\bibitem{lundberg2017}
+S.~M.~Lundberg and S.-I.~Lee (2017). A unified approach to interpreting model predictions. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~4765--4774.
+
+\bibitem{lundberg2020}
+S.~M.~Lundberg, G.~Erion, H.~Chen, A.~DeGrave, J.~M.~Prutkin, B.~Nair, R.~Katz, J.~Himmelfarb, N.~Bansal, and S.-I.~Lee (2020). From local explanations to global understanding with explainable AI for trees. \textit{Nature Machine Intelligence}, 2(1), 56--67. DOI: \url{https://doi.org/10.1038/s42256-019-0138-9}
+
+\bibitem{mann1947}
+H.~B.~Mann and D.~R.~Whitney (1947). On a test of whether one of two random variables is stochastically larger than the other. \textit{The Annals of Mathematical Statistics}, 18(1), 50--60.
+
+\bibitem{mcnemar1947}
+Q.~McNemar (1947). Note on the sampling error of the difference between correlated proportions or percentages. \textit{Psychometrika}, 12(2), 153--157. DOI: \url{https://doi.org/10.1007/BF02295996}
+
+\bibitem{pearson1900}
+K.~Pearson (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. \textit{Philosophical Magazine}, Series~5, 50(302), 157--175.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{prokhorenkova2018}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V.~Dorogush, and A.~Gulin (2018). CatBoost: Unbiased boosting with categorical features. In \textit{Advances in Neural Information Processing Systems 31 (NeurIPS 2018)}, pp.~6638--6648.
+
+\bibitem{rengasamy2021}
+D.~Rengasamy, B.~C.~Rothwell, and G.~P.~Figueredo (2021). Towards a more reliable interpretation of machine learning outputs for safety-critical systems using feature importance fusion. \textit{Applied Sciences}, 11(24), 11854. DOI: \url{https://doi.org/10.3390/app112411854}
+
+\bibitem{rubin1976}
+D.~B.~Rubin (1976). Inference and missing data. \textit{Biometrika}, 63(3), 581--592. DOI: \url{https://doi.org/10.1093/biomet/63.3.581}
+
+\bibitem{rumelhart1986}
+D.~E.~Rumelhart, G.~E.~Hinton, and R.~J.~Williams (1986). Learning representations by back-propagating errors. \textit{Nature}, 323(6088), 533--536. DOI: \url{https://doi.org/10.1038/323533a0}
+
+\bibitem{saarela2021}
+M.~Saarela and S.~Jauhiainen (2021). Comparison of feature importance measures as explanations for classification models. \textit{SN Applied Sciences}, 3(2), 272. DOI: \url{https://doi.org/10.1007/s42452-021-04148-9}
+
+\bibitem{shannon1948}
+C.~E.~Shannon (1948). A mathematical theory of communication. \textit{The Bell System Technical Journal}, 27(3), 379--423. DOI: \url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+
+\bibitem{shiffler1988}
+R.~E.~Shiffler (1988). Maximum $Z$ scores and outliers. \textit{The American Statistician}, 42(1), 79--80. DOI: \url{https://doi.org/10.1080/00031305.1988.10475530}
+
+\bibitem{spearman1904}
+C.~Spearman (1904). The proof and measurement of association between two things. \textit{The American Journal of Psychology}, 15(1), 72--101. DOI: \url{https://doi.org/10.2307/1412159}
+
+\bibitem{streamlit2024}
+Snowflake Inc. (2024). \textit{Streamlit: Interactive Web Application Framework for Data Science and Machine Learning} (Software documentation, version $\ge 1.50$). URL: \url{https://streamlit.io}
+
+\bibitem{tukey1977}
+J.~W.~Tukey (1977). \textit{Exploratory Data Analysis}. Reading, MA: Addison-Wesley.
+
+\bibitem{umer2017}
+R.~Umer, T.~Susnjak, A.~Mathrani, and S.~Suriadi (2017). On predicting academic performance with process mining in learning analytics. \textit{Journal of Research in Innovative Teaching \& Learning}, 10(2), 160--176. DOI: \url{https://doi.org/10.1108/JRIT-09-2017-0022}
+
+\bibitem{varma2006}
+S.~Varma and R.~Simon (2006). Bias in error estimation when using cross-validation for model selection. \textit{BMC Bioinformatics}, 7, 91. DOI: \url{https://doi.org/10.1186/1471-2105-7-91}
+
+\bibitem{welch1947}
+B.~L.~Welch (1947). The generalization of `Student's' problem when several different population variances are involved. \textit{Biometrika}, 34(1--2), 28--35. DOI: \url{https://doi.org/10.1093/biomet/34.1-2.28}
+
+\bibitem{wolpert1992}
+D.~H.~Wolpert (1992). Stacked generalization. \textit{Neural Networks}, 5(2), 241--259. DOI: \url{https://doi.org/10.1016/S0893-6080(05)80023-1}
+
+\bibitem{zimmerman2000}
+B.~J.~Zimmerman (2000). Attaining self-regulation: A social cognitive perspective. In M.~Boekaerts, P.~R.~Pintrich, and M.~Zeidner (Eds.), \textit{Handbook of Self-Regulation}, pp.~13--39. San Diego, CA: Academic Press.
+
+\end{thebibliography}
+
+\end{document}

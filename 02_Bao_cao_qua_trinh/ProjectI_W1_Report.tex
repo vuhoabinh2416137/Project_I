@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+% Hyperref hoàn toàn đen trắng, không viền, không màu
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+% Cấu hình Header và Footer đen trắng
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 1}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% Định dạng tiêu đề hoàn toàn chữ đen chuẩn mực
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+
+% Hộp ghi chú / đóng khung thuần đen trắng
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+% Trang bìa / Tiêu đề học thuật đen trắng
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 1}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Khởi động nghiên cứu, Cơ sở lý thuyết SEDL, Kiến trúc OULAD \& Thiết lập hạ tầng phân tích}\\[1cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 16 / 10 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.5cm}
+
+\tableofcontents
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+\newpage
+
+\section{Tổng quan tiến độ tuần 1}
+
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.2cm} X >{\centering\arraybackslash}p{3cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu} & \textbf{Trạng thái} \\
+\midrule
+\textbf{1.1} & Nghiên cứu bài báo Bergdahl et al. (2024) và Khung lý thuyết SEDL 4 chiều & HOÀN THÀNH \\
+\textbf{1.2} & Tổng hợp 4 công trình nghiên cứu kinh điển về OULAD \& Early Prediction & HOÀN THÀNH \\
+\textbf{1.3} & Khảo sát cấu trúc OULAD và xây dựng sơ đồ thực thể liên kết chuẩn & HOÀN THÀNH \\
+\textbf{1.4} & Xác định câu hỏi nghiên cứu (RQ1--RQ3), giả thuyết và đặc trưng SEDL & HOÀN THÀNH \\
+\textbf{1.5} & Chuẩn bị hạ tầng tính toán khoa học phục vụ phân tích thống kê, học máy và diễn giải mô hình & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ hoàn thành các nhiệm vụ trong Tuần 1}
+\end{table}
+
+\section{Cơ sở lý thuyết \& tổng quan tài liệu}
+
+\subsection{Bài báo nền tảng: Bergdahl et al. (2024)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Trích dẫn}: Bergdahl, N., Bond, M., Sj\"oberg, J., Dougherty, M., \& Oxley, E. (2024). \textit{Unpacking student engagement in higher education learning analytics: a systematic review}. International Journal of Educational Technology in Higher Education, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}~\cite{bergdahl2024}.
+    \item \textbf{Mục tiêu}: Phân tích tổng quan hệ thống (Systematic Review) trên 159 công trình nghiên cứu (124 bài báo tạp chí và 35 bài hội nghị công bố giai đoạn 2011--2023) về cách cộng đồng Learning Analytics (LA) định nghĩa, đo lường và vận hành hóa khái niệm \textit{Student Engagement} trong giáo dục đại học~\cite{bergdahl2024}.
+\end{itemize}
+
+\subsubsection{Khung Lý thuyết SEDL (Student Engagement in Digital Learning)}
+Kế thừa định nghĩa đa chiều của Fredricks et al. (2004)~\cite{fredricks2004} và mô hình sinh thái tương tác số của Bond \& Bedenlier (2019)~\cite{bond2019}, bài báo của Bergdahl et al. (2024)~\cite{bergdahl2024} hệ thống hóa mức độ tham gia (\textit{Engagement}) và sự suy giảm tương tác (\textit{Disengagement}) thành \textbf{4 chiều cốt lõi}:
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{1.9cm} Y Y Y@{}}
+\toprule
+\textbf{Chiều tương tác} & \textbf{Khái niệm \& Ý nghĩa} & \textbf{Chỉ số đo lường LA (Indicators)} & \textbf{Dấu hiệu Disengagement} \\
+\midrule
+\textbf{Behavioural} \newline (Hành vi) & Mức độ nỗ lực, tham gia thực tế, chuyên cần và tuân thủ các hoạt động học tập. &
+- Số lượt click (\textit{clicks count}) \newline
+- Thời gian trên hệ thống (\textit{time-on-task}) \newline
+- Tần suất đăng nhập (\textit{login frequency}) \newline
+- Tỷ lệ hoàn thành bài tập &
+- Bỏ bài tập (\textit{Task incompletion}) \newline
+- Vắng mặt kéo dài (\textit{Absence}) \newline
+- Đăng nhập thụ động (\textit{Lurking}) \newline
+- Bỏ học (\textit{Withdrawn}) \\
+\midrule
+\textbf{Cognitive} \newline (Nhận thức) & Mức độ đầu tư trí tuệ, tự điều chỉnh việc học (\textit{self-regulation}), tư duy phản biện. &
+- Tỷ lệ xem bài giảng vs. làm quiz \newline
+- Khoảng thời gian nộp bài trước hạn chót (\textit{timeliness}) \newline
+- Tính đều đặn trong chu kỳ học tuần &
+- Hoang mang, bối rối (\textit{Confusion}) \newline
+- Mất tập trung (\textit{Distracted}) \newline
+- Học dồn phút chót (\textit{Cramming}) \\
+\midrule
+\textbf{Emotional} \newline (Cảm xúc) & Thái độ, sự hứng thú, trạng thái tâm lý tích cực đối với khóa học và giảng viên. &
+- Tương tác tự nguyện (ngoài bắt buộc) \newline
+- Khảo sát phản hồi (\textit{surveys}) \newline
+- Phân tích cảm xúc bài viết diễn đàn &
+- Chán nản (\textit{Boredom}) \newline
+- Thất vọng, bức xúc (\textit{Frustration}) \newline
+- Lãnh đạm, thờ ơ (\textit{Apathy}) \\
+\midrule
+\textbf{Social} \newline (Xã hội) & Tương tác giữa người học với bạn học và giảng viên, tinh thần hợp tác cộng đồng. &
+- Số bài đăng/phản hồi trên diễn đàn \newline
+- Phân tích mạng lưới xã hội (\textit{SNA}) \newline
+- Tương tác nhóm trên Wiki cộng tác &
+- Cô lập xã hội (\textit{Social isolation}) \newline
+- Bỏ qua ý kiến bạn bè \newline
+- Không tìm kiếm sự trợ giúp \\
+\bottomrule
+\end{tabularx}
+\caption{Bốn chiều tương tác và dấu hiệu suy giảm tương tác theo Khung SEDL}
+
+\vspace{0.15cm}
+\noindent\footnotesize\textit{Ghi chú:} Tổng hợp theo Khung SEDL của Bergdahl et al. (2024)~\cite{bergdahl2024}, phát triển từ Bond \& Bedenlier (2019)~\cite{bond2019} và Fredricks et al. (2004)~\cite{fredricks2004}. Trong phạm vi bộ dữ liệu OULAD~\cite{kuzilek2017}, trạng thái cảm xúc chủ quan (\textit{Emotional}) không quan sát trực tiếp qua nhật ký clickstream thuần túy~\cite{bergdahl2024}; do đó, nghiên cứu vận hành hóa 3 chiều quan sát được (\textit{Behavioural, Cognitive, Social}) kết hợp nhóm biến nền tảng \textit{Demographic \& Context} (Adapted SEDL + Context).
+\end{table}
+
+\subsubsection{Các phát hiện quan trọng từ bài báo}
+\begin{enumerate}
+    \item \textbf{Sự mất cân đối nghiêm trọng}: Có tới \textbf{95.0\% nghiên cứu LA} ($n = 151/159$) tập trung đo lường chiều \textit{Behavioural Engagement} thông qua log thô (clicks, logins), trong khi các chiều Cognitive ($25.8\%$), Emotional ($16.4\%$) và Social ($16.4\%$) ít được khai thác hoặc chỉ đo gián tiếp~\cite{bergdahl2024}.
+    \item \textbf{Sai số của mô hình đơn chiều}: Như Fincham et al. (2019)~\cite{fincham2019} và Bergdahl et al. (2024)~\cite{bergdahl2024} chỉ ra, việc quy đổi máy móc ``nhiều click = học tốt'' dễ dẫn đến sai số khi sinh viên đăng nhập thụ động (\textit{passive lurking}) hoặc click dồn vào giờ chót.
+    \item \textbf{Cơ hội nghiên cứu cho đề tài}: Bộ dữ liệu OULAD~\cite{kuzilek2017} cho phép trích xuất đặc trưng đa chiều: Clicks \& Active Days (\textit{Behavioural}); Tỷ lệ xem tài liệu/Quiz \& Nộp bài sớm (\textit{Cognitive}); Diễn đàn \texttt{forumng} \& Wiki (\textit{Social}).
+\end{enumerate}
+
+\subsection{Bốn công trình nghiên cứu liên quan}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Paper 1: Công bố Dataset OULAD} \\
+    \textit{Kuzilek, J., Hlosta, M., \& Zdrahal, Z. (2017)}~\cite{kuzilek2017}. Scientific Data (Nature), 4:170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}. \\
+    Công bố bộ dữ liệu chuẩn 32,593 lượt đăng ký học phần (của 28,785 sinh viên duy nhất), 22 khóa học qua 4 kỳ với 10.6 triệu bản ghi VLE log. Đặt nền móng cấu trúc 7 bảng dữ liệu và nhãn kết quả học tập.
+    
+    \item \textbf{Paper 2: Dự đoán sớm sinh viên có nguy cơ (Hệ thống Ouroboros)} \\
+    \textit{Hlosta, M., Zdrahal, Z., \& Zendulka, J. (2017)}~\cite{hlosta2017}. Proceedings of LAK '17, pp. 6--15. DOI: \url{https://doi.org/10.1145/3027385.3027449}. \\
+    Giải quyết bài toán nhận diện sinh viên nguy cơ ngay từ tuần thứ 2--4 mà không cần dữ liệu lịch sử (\textit{cold-start problem}). Chứng minh giai đoạn đầu khóa (25\%--30\% thời lượng) có thể đạt hiệu quả phát hiện sớm vượt trội hơn 75\% theo bối cảnh bài toán.
+    
+    \item \textbf{Paper 3: Khai phá quy trình học tập (Process Mining)} \\
+    \textit{Umer, R., Susnjak, T., Mathrani, A., \& Suriadi, S. (2017)}~\cite{umer2017}. Journal of Research in Innovative Teaching \& Learning, 10(2), 160--176. DOI: 10.1108/JRIT-09-2017-0022. \\
+    Khẳng định chuỗi hành vi tuần tự (đọc lý thuyết $\rightarrow$ làm quiz $\rightarrow$ thảo luận $\rightarrow$ nộp bài) phản ánh năng lực tự điều chỉnh học tập tốt hơn là việc đếm tổng số click đơn thuần.
+    
+    \item \textbf{Paper 4: Hệ thống cảnh báo sớm mã nguồn mở (OAAI)} \\
+    \textit{Jayaprakash, S. M., Moody, E. W., Lauría, E. J., Regan, J. R., \& Baron, J. D. (2014)}~\cite{jayaprakash2014}. Journal of Learning Analytics, 1(1), 6--47. DOI: 10.18608/jla.2014.11.3. \\
+    Nhấn mạnh trong bài toán giáo dục, chỉ số \textbf{Recall (độ nhạy)} quan trọng hơn Precision vì chi phí bỏ sót một sinh viên có nguy cơ cao hơn nhiều chi phí can thiệp nhầm một sinh viên bình thường.
+\end{enumerate}
+\subsection{Bảng so sánh tổng hợp các nghiên cứu}
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}L{1.85cm} *{6}{Y}@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Bergdahl~\cite{bergdahl2024}} & \textbf{Kuzilek~\cite{kuzilek2017}} & \textbf{Hlosta~\cite{hlosta2017}} & \textbf{Umer~\cite{umer2017}} & \textbf{Jayaprakash~\cite{jayaprakash2014}} & \textbf{Dự án hiện tại} \\
+\midrule
+\textbf{Dataset} & 159 nghiên cứu LA & OULAD ($\sim$32.6k SV) & OULAD (các module) & Dữ liệu Moodle & Sakai LMS (Marist) & \textbf{OULAD (Toàn bộ 7 bảng)} \\
+\textbf{Mục tiêu} & Tổng hợp định nghĩa & Công bố dữ liệu mở & Dự đoán sớm At-Risk & Phân tích quy trình học & Hệ thống Early Alert & \textbf{Dự đoán sớm + Giải thích XAI} \\
+\textbf{Đặc trưng} & 4 chiều SEDL & Clicks, nhân khẩu học & Clicks, điểm tích lũy & Chuỗi sự kiện & Logins, điểm số & \textbf{17+ đặc trưng đa chiều SEDL} \\
+\textbf{Mô hình} & Tổng quan định tính & Thống kê mô tả & Moving average & Process Mining & Logistic, Decision Tree & \textbf{Baseline + XGBoost + LightGBM} \\
+\textbf{Mốc dự đoán} & Không áp dụng & Cuối khóa học & Tuần 2 đến tuần 10 & Toàn khóa học & Sau 2--4 tuần học & \textbf{3 mốc: 25\%, 50\%, 75\%} \\
+\textbf{Metric ưu tiên} & Lượt trích dẫn & Missing data, phân bố & Recall, Precision, AUC & F-measure, Accuracy & Recall, Sensitivity & \textbf{Recall, PR-AUC, F1-Score} \\
+\textbf{Giải thích (XAI)} & Không & Không & Feature importance cơ bản & Đồ thị quy trình & Cây quyết định trực quan & \textbf{SHAP Values (Global \& Local)} \\
+\bottomrule
+\end{tabularx}
+\caption{Ma trận so sánh các nghiên cứu nền tảng và cách tiếp cận của đề tài}
+\end{table}
+
+
+
+\section{Kiến trúc \& sơ đồ quan hệ dữ liệu OULAD}
+
+\subsection{Sơ đồ quan hệ thực thể ERD}
+
+Dưới đây là sơ đồ kiến trúc quan hệ chuẩn giữa 7 bảng dữ liệu của OULAD~\cite{kuzilek2017}:
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.5cm, auto,
+    entity/.style={rectangle, draw=black, fill=white, rounded corners=0mm, inner sep=4pt, text width=2.8cm, font=\footnotesize, align=center},
+    edge/.style={draw=black, thick, -latex}]
+
+    \node[entity] (courses) {\textbf{courses}\\\scriptsize 22 dòng\\Mã module \& kỳ học};
+    \node[entity, right=1.5cm of courses] (assessments) {\textbf{assessments}\\\scriptsize 206 dòng\\TMA, CMA, Exam};
+    \node[entity, below=1.2cm of courses] (reg) {\textbf{studentRegistration}\\\scriptsize 32,593 dòng\\Ngày vào/ra khóa};
+    \node[entity, right=1.5cm of reg] (info) {\textbf{studentInfo}\\\scriptsize 32,593 dòng\\Nhân khẩu học \& Kết quả};
+    \node[entity, right=1.5cm of info] (assess_sub) {\textbf{studentAssessment}\\\scriptsize 173,912 dòng\\Điểm thi \& ngày nộp};
+    \node[entity, below=1.2cm of info] (vle) {\textbf{vle}\\\scriptsize 6,364 dòng\\Tài nguyên LMS};
+    \node[entity, right=1.5cm of vle] (svle) {\textbf{studentVle}\\\scriptsize 10,655,280 dòng\\Log click theo ngày};
+
+    \path[edge] (courses) -- node[above, font=\tiny]{1:N} (assessments);
+    \path[edge] (courses) -- node[left, font=\tiny]{1:N} (reg);
+    \path[edge] (courses) -- node[right, font=\tiny]{1:N} (info);
+    \path[edge] (info) -- node[above, font=\tiny]{1:1} (reg);
+    \path[edge] (info) -- node[above, font=\tiny]{1:N} (assess_sub);
+    \path[edge] (assessments) -- node[right, font=\tiny]{1:N} (assess_sub);
+    \path[edge] (info) -- node[left, font=\tiny]{1:N} (svle);
+    \path[edge] (vle) -- node[above, font=\tiny]{1:N} (svle);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Từ điển dữ liệu 7 bảng quan hệ OULAD}
+
+\begin{enumerate}
+    \item \textbf{\texttt{courses}} (22 dòng): Gồm 7 môn học (AAA--GGG) qua 4 kỳ học (2013B, 2013J, 2014B, 2014J), trong đó B là kỳ khai giảng tháng 2 và J là kỳ khai giảng tháng 10. Cột \texttt{module\_presentation\_length} quy định độ dài khóa học ($L \approx 234$--$269$ ngày).
+    \item \textbf{\texttt{studentInfo}} (32,593 dòng): Bảng trung tâm chứa thông tin nhân khẩu học (\texttt{gender}, \texttt{region}, \texttt{highest\_\hspace{0pt}education}, \texttt{imd\_band}, \texttt{age\_\hspace{0pt}band}, \texttt{studied\_\hspace{0pt}credits}) và biến kết quả cuối kỳ (\texttt{final\_\hspace{0pt}result}).
+    \item \textbf{\texttt{studentRegistration}} (32,593 dòng): Ghi nhận \texttt{date\_registration} (ngày đăng ký, số âm là trước ngày mở môn) và \texttt{date\_unregistration} (ngày hủy môn).
+    \item \textbf{\texttt{assessments}} (206 dòng): Danh mục các bài kiểm tra gồm \texttt{TMA} (giảng viên chấm), \texttt{CMA} (máy chấm) và \texttt{Exam} (thi kết thúc môn) kèm trọng số \texttt{weight}.
+    \item \textbf{\texttt{studentAssessment}} (173,912 dòng): Ghi nhận điểm số (\texttt{score} thang 0--100), ngày nộp thực tế (\texttt{date\_submitted}) và cờ bảo lưu điểm (\texttt{is\_banked}).
+    \item \textbf{\texttt{vle}} (6,364 dòng): Danh mục tài nguyên trực tuyến trên Moodle gồm \texttt{oucontent}, \texttt{forumng}, \texttt{quiz}, \texttt{homepage}, \texttt{subpage}, \texttt{resource}, \texttt{url}, \texttt{ouwiki}.
+    \item \textbf{\texttt{studentVle}} (10,655,280 dòng): Bảng log tương tác lớn nhất ghi nhận hành vi click chuột hàng ngày (\texttt{sum\_click}) theo từng tài nguyên (\texttt{id\_site}) và ngày học (\texttt{date}).
+\end{enumerate}
+
+\subsection{Định nghĩa bài toán phân loại \& Ánh xạ biến mục tiêu}
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Kết quả gốc (\texttt{final\_result})} & \textbf{Số lượt đăng ký} & \textbf{Tỷ lệ (\%)} & \textbf{Bài toán Nhị phân (Trọng tâm)} \\
+\midrule
+\textbf{Distinction} (Đỗ xuất sắc) & 3,024 & 9.28\% & \multirow{2}{*}{\parbox{4.8cm}{\centering \textbf{Label 0: Not At-Risk} \\ (15,385 lượt --- 47.20\%)}} \\
+\textbf{Pass} (Đỗ môn học) & 12,361 & 37.93\% & \\
+\midrule
+\textbf{Fail} (Trượt môn) & 7,052 & 21.64\% & \multirow{2}{*}{\parbox{4.8cm}{\centering \textbf{Label 1: At-Risk} \\ (17,208 lượt --- 52.80\%)}} \\
+\textbf{Withdrawn} (Bỏ học giữa chừng) & 10,156 & 31.16\% & \\
+\bottomrule
+\end{tabular}
+\caption{Ánh xạ từ 4 lớp kết quả gốc sang bài toán phân loại nhị phân trên 32,593 lượt đăng ký}
+\end{table}
+
+\subsection{Hệ thống câu hỏi nghiên cứu (RQ) và giả thuyết}
+
+\noindent\textbf{RQ1}: \textit{Các chỉ số tương tác nào trên LMS (số lượt click, tính chuyên cần, hành vi nộp bài) có mối tương quan và khả năng phân biệt mạnh nhất đối với kết quả học tập cuối kỳ của sinh viên?}
+\begin{itemize}
+    \item \textbf{Giả thuyết H1a}: Sinh viên thuộc nhóm Not At-Risk có tổng số click (\texttt{total\_clicks}) và số ngày hoạt động (\texttt{active\_days}) cao hơn có ý nghĩa thống kê ($p < 0.001$).
+    \item \textbf{Giả thuyết H1b}: Sinh viên có tương tác trước khai giảng (\texttt{pre\_course\_clicks} $> 0$) và nộp bài trước hạn có tỷ lệ đỗ cao hơn đáng kể.
+    \item \textbf{Giả thuyết H1c}: Mức độ tương tác trên diễn đàn (\texttt{forum\_clicks}) tỷ lệ nghịch với tỷ lệ bỏ học (\texttt{Withdrawn}).
+\end{itemize}
+
+\medskip
+\noindent\textbf{RQ2}: \textit{Mô hình học máy có thể phát hiện sinh viên có nguy cơ gặp khó khăn sớm tới mức độ nào (theo các lát cắt 25\%, 50\%, 75\% thời lượng khóa học~\cite{adnan2021,hlosta2017}) mà vẫn đảm bảo độ tin cậy thực tiễn (Recall $\ge 75\%$, ROC-AUC $\ge 0.80$, F1-Score $\ge 0.70$)?}
+
+\smallskip
+\noindent\textit{Cơ sở thiết lập bộ tiêu chuẩn nghiệm thu RQ2}:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt, topsep=1.5pt]
+    \item \textbf{$\text{ROC-AUC} \ge 0.80$}: Kế thừa trực tiếp ngưỡng phân tách mức \textit{tốt/xuất sắc} (\textit{excellent discrimination}: $0.80 \le \text{AUC} < 0.90$) theo thang đánh giá chuẩn của Hosmer, Lemeshow \& Sturdivant (2013, tr.~177)~\cite{hosmer2013}.
+    \item \textbf{$\text{Recall} \ge 75\%$}: Chỉ tiêu thực tiễn do đề tài xác lập (không phải hằng số cố định duy nhất của toàn ngành), neo theo vùng hiệu năng độ nhạy cảnh báo sớm $74\%$--$80\%$ tại mốc $25\%$ học kỳ của hệ thống OAAI (Jayaprakash et al., 2014~\cite{jayaprakash2014}, ưu tiên tối thiểu hóa bỏ sót sinh viên nguy cơ) và đặt cao hơn rõ rệt mức đối chuẩn sớm trên OULAD của Adnan et al. (2021)~\cite{adnan2021} ($\text{Recall} \approx 59\%$ ở lát cắt $20\%$).
+    \item \textbf{$\text{F1-Score} \ge 0.70$}: Ràng buộc cân bằng của đề tài nhằm ngăn mô hình hạ ngưỡng dự báo quá mức để đẩy Recall nhưng gây quá tải cảnh báo giả (\textit{alert fatigue}); về mặt toán học, khi $\text{Recall} = 0.75$, điều kiện $F_1 \ge 0.70$ đòi hỏi $\text{Precision} \ge 0.656$ (gần $2/3$ số cảnh báo trúng đích), đồng thời vượt mức đối chuẩn sớm $F_1 \approx 0.59$ của Adnan et al. (2021)~\cite{adnan2021}.
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Giả thuyết H2a}: Tại mốc 25\% thời lượng khóa học ($\sim$ngày thứ 60), mô hình gradient boosting (XGBoost~\cite{chen2016}/LightGBM~\cite{ke2017}) có thể nhận diện sớm ít nhất 70\% sinh viên có nguy cơ bỏ cuộc.
+    \item \textbf{Giả thuyết H2b}: Khi bổ sung điểm số bài tập đầu tiên tại mốc 50\%, chỉ số F1-Score và PR-AUC~\cite{davis2006} cải thiện rõ rệt so với mô hình chỉ sử dụng nhật ký tương tác (click log).
+\end{itemize}
+
+\medskip
+\noindent\textbf{RQ3}: \textit{Những đặc trưng nào đóng vai trò then chốt nhất trong việc dẫn dắt dự đoán của mô hình, và SHAP~\cite{lundberg2017} có thể cung cấp gợi ý can thiệp sư phạm khả thi cho từng sinh viên cụ thể như thế nào?}
+\begin{itemize}
+    \item \textbf{Giả thuyết H3a}: Đặc trưng động về thời gian kể từ lần tương tác gần nhất (độ trễ tương tác, phản ánh gián tiếp qua \texttt{inactivity\_gap}) và khoảng trống gián đoạn có giá trị SHAP vượt trội hơn các đặc trưng nhân khẩu học tĩnh.
+    \item \textbf{Giả thuyết H3b}: Biểu đồ SHAP Waterfall~\cite{lundberg2017} cho từng cá nhân chỉ ra chính xác nguyên nhân dẫn đến nguy cơ (ví dụ: điểm bài 1 thấp kết hợp ngừng vào diễn đàn).
+\end{itemize}
+
+\subsection{Vận hành hóa 17 đặc trưng theo Khung Adapted SEDL + Context}
+
+Nhằm khắc phục hạn chế của các nghiên cứu trước đây vốn chỉ tập trung vào log click thô~\cite{bergdahl2024,fincham2019}, đồng thời tôn trọng giới hạn quan sát của nhật ký hệ thống (không đo lường trực tiếp trạng thái cảm xúc chủ quan thuộc chiều \textit{Emotional} của Bergdahl et al., 2024~\cite{bergdahl2024}), đề tài vận hành hóa dữ liệu OULAD~\cite{kuzilek2017} thành cấu trúc \textbf{Adapted SEDL + Context} gồm 17 đặc trưng ban đầu trên 3 chiều tương tác quan sát được (\textit{Behavioural, Cognitive, Social}) gắn với lý thuyết tự điều chỉnh học tập (Self-Regulated Learning -- SRL)~\cite{zimmerman2000} và nhóm biến bối cảnh nhân khẩu học tĩnh (\textit{Demographic \& Context}, gồm chỉ số kinh tế--xã hội Anh Quốc \texttt{imd\_band}~\cite{dclg2015}):
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l l L{6.2cm} X@{}}
+\toprule
+\textbf{Nhóm SEDL} & \textbf{Tên đặc trưng} & \textbf{Công thức trích xuất từ OULAD} & \textbf{Ý nghĩa sư phạm} \\
+\midrule
+\multirow{5}{*}{\textbf{Behavioural}} 
+& \texttt{total\_clicks} & $\sum \text{sum\_click}$ trong cửa sổ quan sát & Khối lượng nỗ lực học tập \\
+& \texttt{active\_days} & Số ngày duy nhất có tương tác click & Tính kiên trì, chuyên cần \\
+& \texttt{clicks\_per\_day} & $\text{total\_clicks} / \text{active\_days}$ & Cường độ phiên học \\
+& \texttt{pre\_course\_clicks} & Clicks với $\text{date} < 0$ & Sự chuẩn bị trước khóa học \\
+& \texttt{inactivity\_gap} & Mốc thời gian cắt trừ đi ngày tương tác cuối cùng & Nguy cơ rơi rụng, bỏ cuộc \\
+\midrule
+\multirow{5}{*}{\textbf{Cognitive}} 
+& \texttt{avg\_submit\_delay}& Trung bình độ lệch (ngày nộp bài $-$ hạn nộp quy định) & Thói quen trì hoãn / nộp sớm \\
+& \texttt{oucontent\_ratio} & $\text{clicks}_{\text{oucontent}} / \text{total\_clicks}$ & Mức độ chú trọng đọc tài liệu \\
+& \texttt{quiz\_ratio} & $\text{clicks}_{\text{quiz}} / \text{total\_clicks}$ & Nỗ lực tự kiểm tra kiến thức \\
+& \texttt{regularity\_std} & Độ lệch chuẩn clicks giữa các tuần & Tính ổn định vs học dồn \\
+& \texttt{avg\_score} & Điểm trung bình trọng số bài đã nộp & Năng lực học tập thực tế \\
+\midrule
+\multirow{3}{*}{\textbf{Social}} 
+& \texttt{forum\_clicks} & Clicks vào tài nguyên \texttt{forumng} & Tương tác thảo luận cộng đồng \\
+& \texttt{forum\_ratio} & $\text{clicks}_{\text{forumng}} / \text{total\_clicks}$ & Tỷ trọng giao tiếp xã hội \\
+& \texttt{wiki\_clicks} & Clicks vào tài nguyên \texttt{ouwiki} & Học tập hợp tác, làm việc nhóm \\
+\midrule
+\multirow{4}{*}{\textbf{Demographic}} 
+& \texttt{studied\_credits} & Số tín chỉ đang học đồng thời & Áp lực tải học tập \\
+& \texttt{num\_prev\_attempts}& Số lần học lại môn học này & Tiền sử khó khăn học thuật \\
+& \texttt{highest\_education}& Trình độ học vấn trước khi vào học & Nền tảng học thuật đầu vào \\
+& \texttt{imd\_band} & Chỉ số thiếu thốn điều kiện vùng & Yếu tố kinh tế xã hội tác động \\
+\bottomrule
+\end{tabularx}
+\caption{Danh mục 17 đặc trưng được vận hành hóa theo Khung SEDL}
+\end{table}
+
+\subsection{Thiết kế thực nghiệm \& Chống rò rỉ dữ liệu}
+
+\medskip
+\noindent\textbf{Chống rò rỉ dữ liệu.}
+Tuân thủ nguyên tắc phòng tránh rò rỉ dữ liệu thời gian của Kaufman et al. (2012)~\cite{kaufman2012} khi xây dựng mô hình dự đoán sớm tại mốc thời gian $T \in \{T_{25\%}, T_{50\%}, T_{75\%}\}$~\cite{adnan2021}:
+\begin{enumerate}
+    \item Toàn bộ log tương tác trong \texttt{studentVle} có $\text{date} > T$ \textbf{phải bị loại bỏ}.
+    \item Toàn bộ điểm số bài kiểm tra có $\text{date\_submitted} > T$ \textbf{không được đưa vào tính toán}.
+    \item Cột \texttt{date\_unregistration} \textbf{không được dùng làm đặc trưng} vì sẽ làm lộ nhãn \texttt{Withdrawn}.
+\end{enumerate}
+\medskip
+
+\subsubsection{Chiến lược chia dữ liệu (Group \& Out-of-Time Split)}
+Không áp dụng chia ngẫu nhiên (Random Split) vì một sinh viên có thể đăng ký nhiều khóa học qua các kỳ dẫn đến rò rỉ thông tin chéo (\textit{identity/group leakage})~\cite{kaufman2012}. Chiến lược thẩm định kết hợp hai trục: (1) phân chia phân tầng theo nhóm sinh viên (\textit{Stratified Group K-Fold} theo \texttt{id\_student}) làm trục đánh giá nội bộ chính, và (2) kiểm thử ngoại suy theo thời gian (\textit{Out-of-Time Validation}) sử dụng các kỳ học trước làm tập huấn luyện và kỳ cuối cùng làm tập kiểm thử độc lập:
+\begin{itemize}
+    \item \textbf{Tập huấn luyện (Training Set)}: Các kỳ học \texttt{2013B}, \texttt{2013J}, \texttt{2014B} (loại bỏ sinh viên trùng lặp với tập kiểm thử).
+    \item \textbf{Tập kiểm thử ngoại suy (Out-of-Time Test Set)}: Kỳ học \texttt{2014J} (kỳ học cuối cùng trong bộ dữ liệu).
+\end{itemize}
+
+\subsection{Bộ chỉ số đánh giá (Evaluation Metrics)}
+
+Trong bài toán giáo dục cảnh báo nguy cơ, Jayaprakash et al. (2014)~\cite{jayaprakash2014} chỉ rõ chi phí bỏ sót một sinh viên có nguy cơ (FN) vượt xa chi phí can thiệp nhầm (FP):
+\begin{itemize}
+    \item $\text{TP}$ (\textit{True Positive}): Sinh viên thuộc nhóm At-Risk và được mô hình dự đoán đúng là At-Risk.
+    \item $\text{FN}$ (\textit{False Negative}): Sinh viên thuộc nhóm At-Risk nhưng mô hình bỏ sót (nguy cơ bị trượt hoặc bỏ học mà không được trợ giúp kịp thời).
+    \item $\text{FP}$ (\textit{False Positive}): Sinh viên bình thường nhưng bị cảnh báo nhầm (giảng viên tốn công liên hệ nhưng không gây hại lớn).
+    \item $\text{TN}$ (\textit{True Negative}): Sinh viên bình thường và mô hình dự đoán đúng là bình thường.
+\end{itemize}
+    
+Do tính chất can thiệp giáo dục sớm, mục tiêu tối thượng là không bỏ sót sinh viên gặp khó khăn:
+\begin{equation}
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}} \quad (\text{Ưu tiên hàng đầu cho lớp At-Risk})
+\end{equation}
+\begin{equation}
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}, \qquad F_1\text{-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\section{Hạ tầng phân tích \& Kế hoạch tuần 2}
+
+\subsection{Hạ tầng phân tích khoa học}
+Hệ thống nghiên cứu sử dụng ngôn ngữ tính toán khoa học Python kết hợp các bộ công cụ chuyên dụng gồm Scikit-learn~\cite{pedregosa2011} cho xử lý dữ liệu và mô hình cơ sở, Gradient Boosting (XGBoost~\cite{chen2016}, LightGBM~\cite{ke2017}) và thư viện diễn giải mô hình SHAP~\cite{lundberg2017}.
+
+\subsection{Kế hoạch triển khai tuần 2}
+\begin{itemize}
+    \item Thu thập, nạp và tiền kiểm tra chất lượng 7 bảng dữ liệu gốc của bộ dữ liệu OULAD~\cite{kuzilek2017}.
+    \item Thiết lập quy trình khảo sát tự động giá trị khuyết thiếu, kiểu dữ liệu và tính toàn vẹn quan hệ giữa các bảng.
+    \item Đánh giá chất lượng dữ liệu.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{bond2019}
+M.~Bond and S.~Bedenlier (2019). Facilitating student engagement through educational technology: Towards a conceptual framework. \textit{Journal of Interactive Media in Education}, 2019(1), 1--14. DOI: \url{https://doi.org/10.5334/jime.528}
+
+\bibitem{chen2016}
+T.~Chen and C.~Guestrin (2016). XGBoost: A scalable tree boosting system. In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)}, pp.~785--794. ACM. DOI: \url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem{davis2006}
+J.~Davis and M.~Goadrich (2006). The relationship between Precision-Recall and ROC curves. In \textit{Proceedings of the 23rd International Conference on Machine Learning (ICML '06)}, pp.~233--240. ACM. DOI: \url{https://doi.org/10.1145/1143844.1143874}
+
+\bibitem{dclg2015}
+Department for Communities and Local Government (2015). \textit{The English Indices of Deprivation 2015: Statistical Release}. London, UK: UK Government.
+
+\bibitem{fincham2019}
+E.~Fincham, A.~Whitelock-Wainwright, V.~Kovanovi\'c, S.~Joksimovi\'c, J.-P.~van~Staalduinen, and D.~Ga\v{s}evi\'c (2019). Counting clicks is not enough. In \textit{Proceedings of the 9th International Conference on Learning Analytics \& Knowledge (LAK '19)}, pp.~501--510. ACM. DOI: \url{https://doi.org/10.1145/3303772.3303775}
+
+\bibitem{fredricks2004}
+J.~A.~Fredricks, P.~C.~Blumenfeld, and A.~H.~Paris (2004). School engagement: Potential of the concept, state of the evidence. \textit{Review of Educational Research}, 74(1), 59--109. DOI: \url{https://doi.org/10.3102/00346543074001059}
+
+\bibitem{hlosta2017}
+M.~Hlosta, Z.~Zdrahal, and J.~Zendulka (2017). Ouroboros: Early identification of at-risk students without models based on legacy data. In \textit{Proceedings of the 7th International Learning Analytics \& Knowledge Conference (LAK '17)}, pp.~6--15. ACM. DOI: \url{https://doi.org/10.1145/3027385.3027449}
+
+\bibitem{hosmer2013}
+D.~W.~Hosmer~Jr., S.~Lemeshow, and R.~X.~Sturdivant (2013). \textit{Applied Logistic Regression} (3rd ed.). Hoboken, NJ: John Wiley \& Sons. DOI: \url{https://doi.org/10.1002/9781118548387}
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{ke2017}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y.~Liu (2017). LightGBM: A highly efficient gradient boosting decision tree. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~3146--3154.
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{lundberg2017}
+S.~M.~Lundberg and S.-I.~Lee (2017). A unified approach to interpreting model predictions. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~4765--4774.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{umer2017}
+R.~Umer, T.~Susnjak, A.~Mathrani, and S.~Suriadi (2017). On predicting academic performance with process mining in learning analytics. \textit{Journal of Research in Innovative Teaching \& Learning}, 10(2), 160--176. DOI: \url{https://doi.org/10.1108/JRIT-09-2017-0022}
+
+\bibitem{zimmerman2000}
+B.~J.~Zimmerman (2000). Attaining self-regulation: A social cognitive perspective. In M.~Boekaerts, P.~R.~Pintrich, and M.~Zeidner (Eds.), \textit{Handbook of Self-Regulation}, pp.~13--39. San Diego, CA: Academic Press.
+
+\end{thebibliography}
+
+\vspace{0.8cm}
+\begin{center}
+    \textbf{--- HẾT ---}
+\end{center}
+
+\end{document}

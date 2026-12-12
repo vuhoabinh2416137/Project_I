@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\graphicspath{{../03_Code/Source_Code/reports/figures/}{../03_Code/Source_Code/}{../reports/figures/}{reports/figures/}{../}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 8}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.2mm, bottom=2.2mm
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 8}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] GIẢI THÍCH MÔ HÌNH ĐA MỐC (EXPLAINABLE AI)\\[0.15cm] VÀ ỨNG DỤNG CẢNH BÁO SỚM}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Giải thích minh bạch mô hình \textbf{XGBoost (Tuned)} trên 5-Fold Out-of-Fold xuyên suốt cả 4 mốc tiến độ \textbf{25\%--50\%--75\%--100\% Dynamic Active} ($N = 26{,}248$; $24{,}601$; $23{,}159$; $22{,}522$ lượt đăng ký, 114 đặc trưng) bằng 3 kỹ thuật XAI bổ trợ (XGBoost Gain, Joint OHE 5-Fold Permutation Importance, Exact TreeSHAP) kết hợp trích xuất ngưỡng rủi ro định lượng ($\phi = 0$ và $\tau^*_k$); lượng hóa sự dịch chuyển 4 chiều khung lý thuyết SEDL qua toàn khóa học; và xây dựng ứng dụng Demo tương tác 3 phân hệ vận hành Out-of-Fold trên cả 4 mốc}\\[1cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 25 / 11 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.5cm}
+
+\tableofcontents
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+\newpage
+
+%======================================================================
+\section{Tổng quan tiến độ tuần 8}
+%======================================================================
+
+Bảng~\ref{tab:w8_progress} tổng hợp 6 nhiệm vụ nghiên cứu và triển khai đã hoàn thành trong Tuần 8 trên toàn bộ 4 lát cắt tiến độ học tập ($25\%, 50\%, 75\%, 100\%$ Dynamic Active Cohort):
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.3cm} Y >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai trong Tuần 8} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T8.1} & Tái lập chính xác 5-Fold Out-of-Fold của \textbf{XGBoost (Tuned)} đã hiệu chuẩn (\texttt{scale\_pos\_weight=1.0}) qua cả 4 mốc $25\% \rightarrow 50\% \rightarrow 75\% \rightarrow 100\%$ Dynamic Active ($N = 26{,}248 \rightarrow 22{,}522$) với \textbf{Exact TreeSHAP}, đạt sai số cộng tính $\le 3.91 \times 10^{-7}$ và Zero Data Leakage & HOÀN THÀNH \\
+\textbf{T8.2} & Khử thổi phồng One-Hot Encoding bằng \textbf{Parent-Grouped Exact TreeSHAP} và \textbf{Joint OHE Permutation} cùng XGBoost Gain qua cả 4 mốc ($94$ biến gốc, loại bỏ thổi phồng $1.57\times$--$1.66\times$ của \texttt{region} và $1.39\times$--$1.59\times$ của \texttt{code\_module}, $\rho(\text{S,P}) = 0.7653$--$0.8634$) & HOÀN THÀNH \\
+\textbf{T8.3} & Lượng hóa \textbf{Exact TreeSHAP Beeswarm} cho cả 4 lát cắt cùng sự tiến hóa theo khung \textbf{Adapted 3D-SEDL + Context} (OHE-grouped: \textit{Behavioural} $42.06\% \rightarrow 62.79\%$, \textit{Demographic \& Context} $18.10\% \rightarrow 5.45\%$) và cường độ trung bình trên mỗi biến & HOÀN THÀNH \\
+\textbf{T8.4} & Trích xuất \textbf{Ngưỡng Rủi ro Định lượng} (điểm đảo dấu Exact TreeSHAP $\phi=0$ cho 5 đặc trưng chủ chốt kết hợp ngưỡng quyết định phân loại rủi ro $\bar{\tau}^*_k$ và 4 phân tầng rủi ro) qua cả 4 mốc & HOÀN THÀNH \\
+\textbf{T8.5} & Giải thích cục bộ \textbf{16 Case Studies OOF} (\texttt{TP, FP, TN, FN} qua 4 mốc) kèm quỹ đạo dọc thời gian của sinh viên \texttt{\#604918} (\texttt{FFF-2013J}) & HOÀN THÀNH \\
+\textbf{T8.6} & Xây dựng và kiểm thử thực tế ứng dụng \textbf{Demo Cảnh báo Sớm \& XAI Đa mốc} (\texttt{Full Cohort} OOF không rò rỉ, \texttt{Cold-Start CSV Upload}, \textbf{Tab 3 Hồ sơ SV theo ID}, kiểm thử \texttt{AppTest} qua 3 tab) và hoàn tất \textbf{11/11 kiểm thử notebook PASSED} & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ thực hiện các nhiệm vụ nghiên cứu trong Tuần 8 trên cả 4 mốc thời gian.}
+\label{tab:w8_progress}
+\end{table}
+
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Kiến trúc Giải thích Out-of-Fold \& Bảo chứng Exact TreeSHAP trên 4 Mốc}
+%======================================================================
+
+Để giải thích cơ chế ra quyết định của mô hình tối ưu hiệu chuẩn \textbf{XGBoost (Tuned)} (\texttt{scale\_\allowbreak pos\_\allowbreak weight=1.0})~\cite{chen2016} mà không làm rò rỉ thông tin kiểm thử~\cite{kaufman2012}, toàn bộ quy trình Explainable AI (XAI) được thực thi đồng bộ trên cả 4 lát cắt tiến độ thời lượng khóa học theo khuyến nghị dự báo sớm đa mốc~\cite{adnan2021}: \textbf{25\%} ($N = 26{,}248$, tỷ lệ \texttt{At-Risk} $= 41.39\%$), \textbf{50\%} ($N = 24{,}601$, \texttt{At-Risk} $= 37.46\%$), \textbf{75\%} ($N = 23{,}159$, \texttt{At-Risk} $= 33.57\%$) và \textbf{100\%} ($N = 22{,}522$, \texttt{At-Risk} $= 31.69\%$) thuộc Dynamic Active Cohort với $114$ cột đặc trưng mã hóa từ $94$ biến gốc. Tại mỗi mốc, mô hình sử dụng giao thức \textbf{5-Fold Stratified Group Cross-Validation}~\cite{pedregosa2011} gom nhóm nghiêm ngặt theo mã sinh viên \texttt{id\_student}, thực hiện tiền xử lý khép kín bằng lớp chuẩn hóa \texttt{OULAD5FoldCVEngine} và áp dụng đúng ngưỡng tối ưu học nhạy chi phí $\tau^*_k$ nội bộ~\cite{elkan2001,jayaprakash2014}.
+
+Dựa trên lý thuyết trò chơi hợp tác của Shapley, giá trị \textbf{Exact TreeSHAP} $\phi_i(x)$ được tính trong không gian log-odds bằng thuật toán chính xác trên cấu trúc cây~\cite{lundberg2017,lundberg2020} tích hợp trực tiếp trong nhân tính toán của XGBoost. Với mỗi sinh viên $x$ thuộc tập kiểm thử của phân vùng $k$, mô hình bảo toàn chính xác tính cộng tính địa phương (\textit{local accuracy}):
+\begin{equation}
+f(x) = \phi_0 + \sum_{i=1}^{114} \phi_i(x), \qquad \widehat{P}(\text{At-Risk} \mid x) = \sigma(f(x)) = \frac{1}{1 + e^{-f(x)}}
+\end{equation}
+trong đó $\phi_0$ là kỳ vọng nền log-odds tại phân vùng $k$. Bảng~\ref{tab:w8_oof_4milestones} tổng hợp hiệu năng Out-of-Fold và độ chính xác cộng tính qua cả 4 mốc, trong khi Bảng~\ref{tab:w8_oof_verify} trình bày chi tiết từng phân vùng (Fold 1--5) cho cả 4 lát cắt thời gian.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tổng hợp Hiệu năng 5-Fold Out-of-Fold và Bảo chứng Exact TreeSHAP qua 4 Mốc Thời gian}
+\label{tab:w8_oof_4milestones}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{C{0.9cm} R{1.1cm} C{0.9cm} C{0.95cm} Z Z Z Z Z Z C{1.85cm}}
+\toprule
+\textbf{Mốc} & \textbf{$N$} & \textbf{AR (\%)} & \textbf{$\bar{\tau}^*_k$} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Recall} & \textbf{Prec.} & \textbf{F1} & \textbf{Brier} & \textbf{Max SHAP Err} \\
+\midrule
+\textbf{25\%} & 26,248 & 41.39 & 0.344 & 0.8485 & 0.8288 & 0.7750 & 0.6803 & 0.7244 & 0.1510 & $3.68\times 10^{-7}$ \\
+\textbf{50\%} & 24,601 & 37.46 & 0.354 & 0.9071 & 0.8861 & 0.7894 & 0.7704 & 0.7796 & 0.1111 & $3.16\times 10^{-7}$ \\
+\textbf{75\%} & 23,159 & 33.57 & 0.428 & 0.9460 & 0.9249 & 0.7914 & 0.8666 & 0.8263 & 0.0782 & $3.08\times 10^{-7}$ \\
+\textbf{100\%} & 22,522 & 31.69 & 0.402 & \textbf{0.9656} & \textbf{0.9487} & \textbf{0.8338} & \textbf{0.8992} & \textbf{0.8646} & \textbf{0.0586} & $3.91\times 10^{-7}$ \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Tổng hợp ma trận nhầm lẫn OOF theo từng mốc: \textbf{25\%} ($\text{TN}=11{,}424, \text{FP}=3{,}961, \text{FN}=2{,}444, \text{TP}=8{,}419$, $\text{Acc}=0.7560$); \textbf{50\%} ($\text{TN}=13{,}212, \text{FP}=2{,}173, \text{FN}=1{,}941, \text{TP}=7{,}275$, $\text{Acc}=0.8328$); \textbf{75\%} ($\text{TN}=14{,}422, \text{FP}=963, \text{FN}=1{,}622, \text{TP}=6{,}152$, $\text{Acc}=0.8884$); \textbf{100\%} ($\text{TN}=14{,}709, \text{FP}=676, \text{FN}=1{,}186, \text{TP}=5{,}951$, $\text{Acc}=0.9173$). Brier Score được định nghĩa theo~\cite{brier1950}.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Kiểm chứng Chi tiết Từng Phân vùng (5-Fold OOF) và Sai số Cộng tính Exact TreeSHAP qua 4 Mốc}
+\label{tab:w8_oof_verify}
+{\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{C{0.85cm} C{1.15cm} R{1.05cm} C{0.9cm} Z Z Z Z Z Z C{1.8cm}}
+\toprule
+\textbf{Mốc} & \textbf{Fold ($k$)} & \textbf{$n_k$} & \textbf{$\tau^*_k$} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Recall} & \textbf{Prec.} & \textbf{F1} & \textbf{Brier} & \textbf{Max SHAP Err} \\
+\midrule
+\multirow{5}{*}{\textbf{25\%}}
+ & Fold 1 & 5,251 & 0.35 & 0.8494 & 0.8265 & 0.7576 & 0.6906 & 0.7225 & 0.1517 & $2.72\times 10^{-7}$ \\
+ & Fold 2 & 5,249 & 0.33 & 0.8422 & 0.8244 & 0.7822 & 0.6619 & 0.7170 & 0.1529 & $3.00\times 10^{-7}$ \\
+ & Fold 3 & 5,249 & 0.36 & 0.8481 & 0.8273 & 0.7601 & 0.6822 & 0.7191 & 0.1516 & $2.17\times 10^{-7}$ \\
+ & Fold 4 & 5,249 & 0.33 & 0.8543 & 0.8381 & 0.7960 & 0.6767 & 0.7315 & 0.1475 & $2.75\times 10^{-7}$ \\
+ & Fold 5 & 5,250 & 0.35 & 0.8486 & 0.8276 & 0.7791 & 0.6902 & 0.7319 & 0.1512 & $3.68\times 10^{-7}$ \\
+\midrule
+\multirow{5}{*}{\textbf{50\%}}
+ & Fold 1 & 4,920 & 0.36 & 0.9026 & 0.8809 & 0.7851 & 0.7644 & 0.7746 & 0.1142 & $2.44\times 10^{-7}$ \\
+ & Fold 2 & 4,921 & 0.33 & 0.9089 & 0.8890 & 0.8010 & 0.7598 & 0.7798 & 0.1101 & $2.78\times 10^{-7}$ \\
+ & Fold 3 & 4,920 & 0.35 & 0.9066 & 0.8854 & 0.7922 & 0.7577 & 0.7745 & 0.1116 & $3.16\times 10^{-7}$ \\
+ & Fold 4 & 4,920 & 0.38 & 0.9084 & 0.8878 & 0.7759 & 0.7993 & 0.7874 & 0.1102 & $2.95\times 10^{-7}$ \\
+ & Fold 5 & 4,920 & 0.35 & 0.9087 & 0.8874 & 0.7927 & 0.7710 & 0.7817 & 0.1095 & $2.99\times 10^{-7}$ \\
+\midrule
+\multirow{5}{*}{\textbf{75\%}}
+ & Fold 1 & 4,633 & 0.49 & 0.9441 & 0.9225 & 0.7659 & 0.9065 & 0.8303 & 0.0801 & $3.08\times 10^{-7}$ \\
+ & Fold 2 & 4,631 & 0.38 & 0.9462 & 0.9248 & 0.8024 & 0.8336 & 0.8177 & 0.0777 & $2.46\times 10^{-7}$ \\
+ & Fold 3 & 4,632 & 0.51 & 0.9453 & 0.9235 & 0.7621 & 0.8950 & 0.8232 & 0.0793 & $2.84\times 10^{-7}$ \\
+ & Fold 4 & 4,631 & 0.42 & 0.9454 & 0.9227 & 0.7897 & 0.8636 & 0.8250 & 0.0792 & $3.06\times 10^{-7}$ \\
+ & Fold 5 & 4,632 & 0.34 & 0.9490 & 0.9308 & 0.8367 & 0.8345 & 0.8356 & 0.0748 & $2.87\times 10^{-7}$ \\
+\midrule
+\multirow{5}{*}{\textbf{100\%}}
+ & Fold 1 & 4,504 & 0.38 & 0.9669 & 0.9502 & 0.8451 & 0.8901 & 0.8670 & 0.0581 & $3.10\times 10^{-7}$ \\
+ & Fold 2 & 4,505 & 0.42 & 0.9655 & 0.9477 & 0.8074 & 0.9173 & 0.8588 & 0.0596 & $2.47\times 10^{-7}$ \\
+ & Fold 3 & 4,505 & 0.36 & 0.9666 & 0.9510 & 0.8620 & 0.8788 & 0.8703 & 0.0573 & $3.00\times 10^{-7}$ \\
+ & Fold 4 & 4,503 & 0.49 & 0.9649 & 0.9465 & 0.7968 & 0.9313 & 0.8588 & 0.0604 & $2.86\times 10^{-7}$ \\
+ & Fold 5 & 4,505 & 0.36 & 0.9643 & 0.9481 & 0.8577 & 0.8786 & 0.8681 & 0.0579 & $3.91\times 10^{-7}$ \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Sai số cộng tính tối đa trên toàn bộ 20 phân vùng kiểm thử độc lập ($96{,}530$ lượt dự đoán OOF qua 4 mốc) đều đạt $\le 3.91\times 10^{-7}$, bảo đảm độ chính xác dấu phẩy động đơn của thuật toán Exact TreeSHAP~\cite{lundberg2020}.}
+\end{table}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Giải thích Toàn cục (Global XAI) Khử Thổi phồng OHE \& Tiến hóa Top 10 qua 4 Mốc}
+%======================================================================
+
+Để tránh thiên kiến của một thước đo đơn lẻ và khử thổi phồng do mã hóa One-Hot Encoding (OHE), nghiên cứu đối chiếu đồng thời ba kỹ thuật XAI toàn cục trên \textbf{94 biến gốc} (gộp cộng tính các cột OHE về biến gốc theo cá nhân $\phi_g(x) = \sum_{k \in \text{OHE}(g)} \phi_k(x)$ trước khi lấy trị tuyệt đối) tại \textbf{cả 4 lát cắt} $25\%, 50\%, 75\%, 100\%$:
+\begin{enumerate}[label=(\roman*), leftmargin=8mm, itemsep=1.5pt]
+    \item \textbf{Grouped Exact TreeSHAP} ($\mathbb{E}[|\phi_g|]$ trên toàn bộ tập dự đoán OOF)~\cite{lundberg2020};
+    \item \textbf{Joint OHE 5-Fold Permutation Importance} (hoán vị đồng thời khối cột OHE trên từng Test Fold $k$, đo độ tụt \texttt{ROC-AUC})~\cite{breiman2001};
+    \item \textbf{XGBoost Built-in Gain}~\cite{chen2016}.
+\end{enumerate}
+Sau khi chuẩn hóa mỗi phương pháp về tỷ trọng phần trăm ($\%$), chỉ số đồng thuận trọng số được xác lập theo công thức:
+\begin{equation}
+\text{Consensus Score (\%)} = 0.45 \times \text{Grouped SHAP}_{\text{share}} + 0.35 \times \text{Joint Perm}_{\text{share}} + 0.20 \times \text{Gain}_{\text{share}}
+\end{equation}
+
+Cơ sở khoa học của việc hợp nhất ba thước đo và thiết lập thứ bậc trọng số ($\text{SHAP} = 0.45$, $\text{Permutation} = 0.35$, $\text{Gain} = 0.20$) dựa trên hai trụ cột lý thuyết sau:
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Tính cần thiết của hợp nhất đa phương pháp (\textit{Multi-Method Consensus}):} Nghiên cứu thực nghiệm về \textit{Disagreement Problem} chỉ ra rằng các kỹ thuật XAI hậu nghiệm thường cho thứ hạng Top-$k$ mâu thuẫn nhau trên cùng một mô hình, khiến việc dựa vào một thước đo đơn lẻ dễ dẫn tới nhận định phiến diện~\cite{krishna2022}. Do mỗi thước đo phản ánh một khía cạnh khác nhau của tầm quan trọng biến, các nghiên cứu chuẩn mực khuyến nghị kết hợp đồng thời nhiều kỹ thuật~\cite{saarela2021} và chuẩn hóa về cùng thang tỷ trọng để tổng hợp có trọng số (\textit{Feature Importance Fusion}) nhằm nâng cao độ vững của kết luận~\cite{rengasamy2021}.
+    \item \textbf{Thứ bậc độ tin cậy ($\text{SHAP} > \text{Permutation} > \text{Gain}$):} Trong họ mô hình cây quyết định, Gain đo mức giảm hàm mất mát trên các nút chia lúc huấn luyện và đã được chứng minh toán học là vi phạm tính nhất quán (\textit{inconsistency}) --- một biến có tác động thực tế tăng lên vẫn có thể nhận điểm Gain thấp hơn~\cite{lundberg2020}, nên chỉ giữ trọng số $0.20$. Ngược lại, \textbf{Exact TreeSHAP} là phương pháp phân bổ duy nhất thỏa mãn đồng thời tính cộng tính địa phương và tính nhất quán theo lý thuyết trò chơi Shapley~\cite{lundberg2020}, do đó nhận trọng số cao nhất ($0.45$). \textbf{Permutation Importance}~\cite{breiman2001} đo trực tiếp độ sụt giảm \texttt{ROC-AUC} trên tập kiểm thử ngoài mẫu (OOF) nên phản ánh trung thực năng lực tổng quát hóa hơn Gain, song vẫn nhạy với hiện tượng cộng tuyến khi hoán vị, nên được gán trọng số trung gian ($0.35$).
+\end{itemize}
+
+Để đo mức độ đồng thuận thứ hạng giữa ba kỹ thuật XAI có đơn vị đo khác nhau (log-odds của SHAP, độ tụt \texttt{ROC-AUC} của Permutation và mức giảm hàm mất mát của Gain), nghiên cứu sử dụng \textbf{hệ số tương quan thứ hạng Spearman} ($\rho \in [-1, +1]$)~\cite{spearman1904}. Thay vì so sánh trực tiếp giá trị thô như tương quan tuyến tính Pearson, Spearman quy đổi toàn bộ điểm số của $n$ đặc trưng về thứ hạng ($1, 2, \dots, n$) và đo mức khớp đơn điệu giữa hai bảng xếp hạng qua công thức $\rho = 1 - \frac{6 \sum_{i=1}^{n} d_i^2}{n(n^2 - 1)}$ (với $d_i$ là độ lệch thứ hạng của biến $i$, xử lý đồng hạng bằng hạng trung bình); giá trị $\rho$ càng tiến gần $+1$ chứng tỏ hai phương pháp càng đồng thuận về thứ tự ưu tiên của các biến.
+
+Bảng~\ref{tab:spearman_4milestones} cho thấy hệ số tương quan thứ hạng Spearman khi gom nhóm biến gốc ($94$ biến) cải thiện rõ so với $114$ cột thô ($\rho(\text{SHAP}, \text{Perm})$ đạt $0.8108$ ở 25\% và đỉnh $0.8634$ ở 100\%). Bảng~\ref{tab:top10_consensus_4milestones}, Hình~\ref{fig:38_global_3methods} và Hình~\ref{fig:39_top10_consensus} tổng hợp đầy đủ đối sánh 3 phương pháp khử thổi phồng OHE cùng Top 10 biến gốc đồng thuận cho cả 4 mốc.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tương quan Thứ hạng Spearman giữa 3 Phương pháp XAI Toàn cục qua 4 Mốc Thời gian}
+\label{tab:spearman_4milestones}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{C{1.1cm} R{1.3cm} Z Z Z C{3.6cm}}
+\toprule
+\textbf{Mốc} & \textbf{$N$ (OOF)} & \textbf{Grouped $\rho(\text{S,P})$} & \textbf{Grouped $\rho(\text{S,G})$} & \textbf{Grouped $\rho(\text{P,G})$} & \textbf{Raw 114 $\rho(\text{S,P / S,G / P,G})$} \\
+\midrule
+\textbf{25\%} & 26,248 & 0.8108 & \textbf{0.8344} & 0.6631 & 0.7601 / 0.7897 / 0.6420 \\
+\textbf{50\%} & 24,601 & 0.8065 & 0.8191 & 0.7320 & 0.7359 / 0.8249 / 0.6821 \\
+\textbf{75\%} & 23,159 & 0.7653 & 0.7301 & 0.7023 & 0.6865 / 0.7082 / 0.6641 \\
+\textbf{100\%} & 22,522 & \textbf{0.8634} & 0.8014 & \textbf{0.7955} & 0.8448 / 0.8095 / 0.7985 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Sự dịch chuyển của Top 10 đặc trưng đồng thuận (Parent-Grouped) qua 4 mốc làm nổi bật ba quy luật sư phạm và phương pháp luận cốt lõi:
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Chuyển trục từ Đánh giá Sớm sang Kỷ luật Nộp bài và Gián đoạn Học tập:} Tại mốc 25\%, hai biến điểm số (\texttt{weighted\_\allowbreak avg\_score} $13.88\%$, \texttt{avg\_score} $13.00\%$) chiếm hơn $1/4$ tổng trọng số đồng thuận cùng 2 biến bối cảnh (\texttt{highest\_\allowbreak education} \#5, \texttt{code\_module} 7 OHE \#6). Sang mốc 50\%, tỷ lệ nộp bài \texttt{submission\_\allowbreak rate} vươn lên hạng \#1 ($20.20\%$) và \texttt{days\_since\_\allowbreak last\_activity} lên hạng \#3 ($8.62\%$). Tại mốc 75\%, \texttt{days\_since\_\allowbreak last\_activity} ($18.62\%$) cùng \texttt{weighted\_\allowbreak avg\_score} ($17.41\%$) và \texttt{submission\_\allowbreak rate} ($12.44\%$) chi phối $48.47\%$ tổng điểm đồng thuận. Đến cuối khóa (100\%), chuỗi ngưng tương tác dài nhất \texttt{max\_inactivity\_streak} vươn lên dẫn đầu ($16.58\%$), xếp trên \texttt{submission\_\allowbreak rate} ($13.00\%$) và \texttt{days\_since\_last\_activity} ($12.61\%$).
+    \item \textbf{Sự tập trung quyền lực dự báo:} Tổng điểm đồng thuận của 10 biến gốc hàng đầu tăng liên tục từ $62.81\%$ (25\%) lên $69.19\%$ (50\%), $76.05\%$ (75\%) và $77.57\%$ (100\%), phản ánh việc thông tin học tập tích lũy ngày càng hội tụ vào nhóm chỉ số hành vi -- nhận thức cốt lõi.
+    \item \textbf{Hiệu ứng cộng tuyến giữa Gain và Permutation Importance:} Tại mốc 25\%, \texttt{active\_weeks} đứng hạng \#2 theo Gain ($8.53\%$) nhưng tụt xuống hạng \#23 theo Joint Permutation ($0.43\%$) vì thông tin tương đương đã được \texttt{consistency\_score} và \texttt{days\_since\_last\_activity} gánh thay khi hoán vị. Tương tự ở mốc 100\%, \texttt{course\_progress\_submission\_rate} đứng hạng \#2 theo Gain ($14.75\%$) nhưng chỉ hạng \#10 theo Permutation ($1.32\%$) do chia sẻ thông tin với \texttt{submission\_rate}. Việc kết hợp 3 góc nhìn khử OHE đảm bảo phân bổ đóng góp công bằng giữa các biến tương quan~\cite{lundberg2020}.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Tiến hóa Top 10 Đặc trưng Đồng thuận (Parent-Grouped OHE) qua Cả 4 Mốc Thời gian ($25\%$--$100\%$)}
+\label{tab:top10_consensus_4milestones}
+{\tiny\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{C{0.52cm} C{0.55cm} Y C{1.6cm} R{1.05cm} R{1.75cm} R{1.85cm} R{1.7cm}}
+\toprule
+\textbf{Mốc} & \textbf{Hạng} & \textbf{Biến gốc (Parent Feature)} & \textbf{Adapted SEDL} & \textbf{Đồng thuận} & \textbf{Grouped $|\phi_g|$ (\#)} & \textbf{Joint Perm $\Delta$AUC (\#)} & \textbf{XGB Gain (\#)} \\
+\midrule
+\multirow{10}{*}{\textbf{25\%}}
+ & 1 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{13.88\%} & 0.3415 (\#1) & 0.0162 (\#2) & 192.02 (\#1) \\
+ & 2 & \texttt{avg\_score} & Cognitive & \textbf{13.00\%} & 0.3090 (\#2) & 0.0179 (\#1) & 114.67 (\#3) \\
+ & 3 & \texttt{course\_progress\_submission\_rate} & Behavioural & \textbf{6.09\%} & 0.1461 (\#5) & 0.0087 (\#3) & 42.36 (\#7) \\
+ & 4 & \texttt{submission\_rate} & Behavioural & \textbf{5.44\%} & 0.1607 (\#4) & 0.0053 (\#6) & 74.98 (\#4) \\
+ & 5 & \texttt{highest\_education} & Demog. \& Ctx & \textbf{4.87\%} & 0.1635 (\#3) & 0.0057 (\#5) & 18.96 (\#17) \\
+ & 6 & \texttt{code\_module} (7 OHE) & Demog. \& Ctx & \textbf{4.82\%} & 0.1244 (\#9) & 0.0070 (\#4) & 20.35 (\#15) \\
+ & 7 & \texttt{avg\_days\_before\_deadline} & Behavioural & \textbf{3.92\%} & 0.1314 (\#8) & 0.0042 (\#7) & 25.46 (\#12) \\
+ & 8 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{3.92\%} & 0.1434 (\#6) & 0.0034 (\#9) & 34.58 (\#8) \\
+ & 9 & \texttt{consistency\_score} & Behavioural & \textbf{3.64\%} & 0.1329 (\#7) & 0.0035 (\#8) & 24.64 (\#13) \\
+ & 10 & \texttt{active\_weeks} & Behavioural & \textbf{3.23\%} & 0.0921 (\#11) & 0.0004 (\#23) & 127.26 (\#2) \\
+\midrule
+\multirow{10}{*}{\textbf{50\%}}
+ & 1 & \texttt{submission\_rate} & Behavioural & \textbf{20.20\%} & 0.6075 (\#1) & 0.0188 (\#2) & 382.56 (\#1) \\
+ & 2 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{14.99\%} & 0.3777 (\#2) & 0.0227 (\#1) & 76.97 (\#4) \\
+ & 3 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{8.62\%} & 0.3426 (\#3) & 0.0074 (\#4) & 107.16 (\#2) \\
+ & 4 & \texttt{earned\_weight\_score} & Cognitive & \textbf{7.05\%} & 0.2565 (\#4) & 0.0088 (\#3) & 22.10 (\#9) \\
+ & 5 & \texttt{clicks\_last\_2\_weeks} & Behavioural & \textbf{5.08\%} & 0.2115 (\#5) & 0.0027 (\#6) & 104.56 (\#3) \\
+ & 6 & \texttt{avg\_score} & Cognitive & \textbf{4.24\%} & 0.1799 (\#6) & 0.0034 (\#5) & 50.80 (\#6) \\
+ & 7 & \texttt{clicks\_trend} & Behavioural & \textbf{2.53\%} & 0.1146 (\#7) & 0.0024 (\#7) & 10.42 (\#29) \\
+ & 8 & \texttt{course\_progress\_submission\_rate} & Behavioural & \textbf{2.23\%} & 0.0854 (\#12) & 0.0010 (\#16) & 60.24 (\#5) \\
+ & 9 & \texttt{highest\_education} & Demog. \& Ctx & \textbf{2.18\%} & 0.1128 (\#8) & 0.0015 (\#10) & 14.74 (\#16) \\
+ & 10 & \texttt{code\_module} (7 OHE) & Demog. \& Ctx & \textbf{2.09\%} & 0.0750 (\#14) & 0.0023 (\#8) & 17.93 (\#12) \\
+\midrule
+\multirow{10}{*}{\textbf{75\%}}
+ & 1 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{18.62\%} & 0.7085 (\#1) & 0.0145 (\#2) & 319.59 (\#1) \\
+ & 2 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{17.41\%} & 0.4644 (\#3) & 0.0238 (\#1) & 78.61 (\#3) \\
+ & 3 & \texttt{submission\_rate} & Behavioural & \textbf{12.44\%} & 0.5272 (\#2) & 0.0075 (\#4) & 252.88 (\#2) \\
+ & 4 & \texttt{earned\_weight\_score} & Cognitive & \textbf{9.35\%} & 0.4123 (\#4) & 0.0096 (\#3) & 29.77 (\#9) \\
+ & 5 & \texttt{course\_progress\_submission\_rate} & Behavioural & \textbf{4.60\%} & 0.2259 (\#5) & 0.0029 (\#5) & 62.75 (\#4) \\
+ & 6 & \texttt{avg\_score} & Cognitive & \textbf{3.17\%} & 0.1655 (\#7) & 0.0019 (\#6) & 40.07 (\#8) \\
+ & 7 & \texttt{max\_inactivity\_streak} & Behavioural & \textbf{3.10\%} & 0.1882 (\#6) & 0.0013 (\#9) & 40.13 (\#7) \\
+ & 8 & \texttt{clicks\_last\_2\_weeks} & Behavioural & \textbf{2.98\%} & 0.1585 (\#8) & 0.0014 (\#8) & 48.91 (\#6) \\
+ & 9 & \texttt{clicks\_trend} & Behavioural & \textbf{2.38\%} & 0.1391 (\#9) & 0.0016 (\#7) & 10.04 (\#18) \\
+ & 10 & \texttt{active\_span\_days} & Behavioural & \textbf{1.99\%} & 0.1055 (\#11) & 0.0002 (\#23) & 62.55 (\#5) \\
+\midrule
+\multirow{10}{*}{\textbf{100\%}}
+ & 1 & \texttt{max\_inactivity\_streak} & Behavioural & \textbf{16.58\%} & 0.7476 (\#1) & 0.0088 (\#3) & 371.77 (\#1) \\
+ & 2 & \texttt{submission\_rate} & Behavioural & \textbf{13.00\%} & 0.5614 (\#3) & 0.0120 (\#1) & 83.58 (\#4) \\
+ & 3 & \texttt{days\_since\_last\_activity} & Behavioural & \textbf{12.61\%} & 0.6249 (\#2) & 0.0093 (\#2) & 125.77 (\#3) \\
+ & 4 & \texttt{weighted\_avg\_score} & Cognitive & \textbf{9.10\%} & 0.3703 (\#5) & 0.0086 (\#4) & 65.36 (\#5) \\
+ & 5 & \texttt{avg\_score} & Cognitive & \textbf{7.46\%} & 0.3486 (\#6) & 0.0064 (\#5) & 48.83 (\#6) \\
+ & 6 & \texttt{earned\_weight\_score} & Cognitive & \textbf{7.26\%} & 0.4096 (\#4) & 0.0054 (\#6) & 34.41 (\#7) \\
+ & 7 & \texttt{course\_progress\_submission\_rate} & Behavioural & \textbf{5.15\%} & 0.1902 (\#7) & 0.0008 (\#10) & 229.92 (\#2) \\
+ & 8 & \texttt{clicks\_trend} & Behavioural & \textbf{3.09\%} & 0.1842 (\#8) & 0.0022 (\#7) & 10.92 (\#18) \\
+ & 9 & \texttt{active\_span\_days} & Behavioural & \textbf{1.86\%} & 0.1203 (\#9) & 0.0007 (\#11) & 29.99 (\#8) \\
+ & 10 & \texttt{total\_course\_assessments} & Demog. \& Ctx & \textbf{1.47\%} & 0.0668 (\#13) & 0.0011 (\#8) & 18.56 (\#12) \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Tổng điểm đồng thuận Top 10 (Parent-Grouped) tăng dần theo tiến độ khóa học: $62.81\%$ (25\%) $\rightarrow$ $69.19\%$ (50\%) $\rightarrow$ $76.05\%$ (75\%) $\rightarrow$ $77.57\%$ (100\%).}
+\end{table}
+
+\FloatBarrier
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{38_week8_global_xai_3methods_4milestones.png}
+    \caption{Đối sánh 3 phương pháp XAI toàn cục (Grouped Exact TreeSHAP $|\phi_g|$, Joint OHE 5-Fold Permutation và XGBoost Gain) qua 4 mốc: 25\% (A), 50\% (B), 75\% (C) và 100\% (D) kèm tương quan Grouped Spearman $\rho$.}
+    \label{fig:38_global_3methods}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{39_week8_top10_sedl_consensus_4milestones.png}
+    \caption{Xếp hạng Top 10 biến gốc đồng thuận phân nhóm theo 4 chiều Adapted SEDL kèm thứ hạng từng phương pháp \texttt{[S:\#, P:\#, G:\#]} tại mốc 25\% (A), 50\% (B), 75\% (C) và 100\% (D).}
+    \label{fig:39_top10_consensus}
+\end{figure}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Phân phối SHAP Beeswarm \& Dịch chuyển Khung Adapted 3D-SEDL + Context}
+%======================================================================
+
+Theo khung lý thuyết \textbf{Adapted 3D-SEDL + Demographic \& Context}~\cite{bergdahl2024}, toàn bộ $94$ biến gốc ($114$ cột OHE) được quy về 4 nhóm tường minh: \textbf{Behavioural} ($42$ biến), \textbf{Cognitive} ($29$ biến), \textbf{Social} ($8$ biến) và \textbf{Demographic \& Context} ($15$ biến gốc / $35$ cột OHE; không gán nhãn giả cho chiều \textit{Emotional} do OULAD thiếu khảo sát cảm xúc tự khai báo). Hình~\ref{fig:40_beeswarm_4m}, Hình~\ref{fig:41_sedl_evolution} và Bảng~\ref{tab:sedl_evolution} trình bày phân phối Exact TreeSHAP Beeswarm cùng tỷ trọng OHE-Grouped và cường độ trung bình trên mỗi biến gốc qua 4 mốc~\cite{adnan2021}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tiến hóa Tỷ trọng OHE-Grouped và Cường độ Mỗi Biến theo Khung Adapted SEDL qua 4 Mốc}
+\label{tab:sedl_evolution}
+{\footnotesize\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{C{0.95cm} R{1.1cm} C{1.15cm} R{1.3cm} C{1.95cm} C{1.95cm} C{1.65cm} Y}
+\toprule
+\textbf{Mốc} & \textbf{$N$} & \textbf{ROC-AUC} & \textbf{$\sum |\phi_g|$} & \textbf{Behavioural (\%/v)} & \textbf{Cognitive (\%/v)} & \textbf{Social (\%/v)} & \textbf{Demog.\&Ctx (\%/v)} \\
+\midrule
+\textbf{25\%} & 26,248 & 0.8485 & 3.0248 & 42.06\% (0.0303) & \textbf{38.75\% (0.0404)} & 1.09\% (0.0041) & \textbf{18.10\%} (0.0365) \\
+\textbf{50\%} & 24,601 & 0.9071 & 3.7257 & 54.54\% (0.0484) & 33.85\% (0.0435) & 1.37\% (0.0064) & 10.25\% (0.0255) \\
+\textbf{75\%} & 23,159 & 0.9460 & 4.3286 & 58.26\% (0.0600) & 32.80\% (0.0490) & \textbf{1.70\%} (0.0092) & 7.24\% (0.0209) \\
+\textbf{100\%} & 22,522 & \textbf{0.9656} & \textbf{4.9359} & \textbf{62.79\% (0.0738)} & 30.65\% (0.0522) & 1.11\% (0.0069) & 5.45\% (0.0179) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{40_week8_shap_beeswarm_4milestones.png}
+    \caption{Phân phối Exact TreeSHAP Beeswarm của Top 12 đặc trưng qua cả 4 mốc: 25\% (A), 50\% (B), 75\% (C) và 100\% (D) trên Dynamic Active Cohort.}
+    \label{fig:40_beeswarm_4m}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{41_week8_sedl_4d_evolution_4milestones.png}
+    \caption{Tiến hóa Adapted 3D-SEDL + Context (khử thổi phồng OHE) qua 4 mốc 25\%--100\%: Tỷ trọng phần trăm chuẩn hóa (A) và cường độ trung bình trên mỗi biến gốc $\mathbb{E}[|\phi_g|]$ cùng 5-Fold ROC-AUC (B).}
+    \label{fig:41_sedl_evolution}
+\end{figure}
+
+\FloatBarrier
+So sánh trực tiếp 4 biểu đồ Beeswarm trên Hình~\ref{fig:40_beeswarm_4m} (A--D) và diễn biến Adapted SEDL trên Hình~\ref{fig:41_sedl_evolution} (A--B) trên dữ liệu OULAD~\cite{kuzilek2017} làm rõ cơ chế phân tách rủi ro theo tiến trình thời gian:
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Chiều tác động nhất quán và chuẩn hóa theo số lượng biến:} Khi tiến dần từ 25\% lên 100\%, tổng cường độ giải thích OHE-grouped $\sum |\phi_g|$ tăng $1.63\times$ từ $3.0248$ lên $4.9359$, kéo $\text{ROC-AUC}$ tăng từ $0.8485$ lên $0.9656$. Tính trên từng biến gốc tại mốc 25\%, \textbf{Cognitive} đạt cường độ bình quân cao nhất ($0.0404$/biến), tiếp theo là \textit{Demographic \& Context} ($0.0365$/biến) và \textit{Behavioural} ($0.0303$/biến).
+    \item \textbf{Bước chuyển giao giữa 4 mốc thời gian:} Ở mốc \textbf{25\% (Hình~\ref{fig:40_beeswarm_4m}A)}, \textit{Demographic \& Context} chiếm $18.10\%$ ($0.5475$) và \textit{Cognitive} chiếm $38.75\%$. Sang mốc \textbf{50\% (Hình~\ref{fig:40_beeswarm_4m}B)}, \texttt{submission\_\allowbreak rate} bứt phá lên \#1 ($0.6075$) đưa \textit{Behavioural} vượt mốc một nửa ($54.54\%$, $0.0484$/biến). Đến mốc \textbf{75\% (Hình~\ref{fig:40_beeswarm_4m}C)}, \texttt{days\_since\_\allowbreak last\_activity} chiếm vị trí \#1 ($0.7085$), \textit{Social} đạt đỉnh tương đối ($1.70\%$, $0.0092$/biến), còn \textit{Demographic \& Context} giảm xuống $7.24\%$. Tại mốc \textbf{100\% (Hình~\ref{fig:40_beeswarm_4m}D)}, cặp biến ngưng hoạt động (\texttt{max\_inactivity\_\allowbreak streak} $0.7476$ và \texttt{days\_since\_\allowbreak last\_activity} $0.6249$) cùng \texttt{submission\_\allowbreak rate} ($0.5614$) đưa \textit{Behavioural} lên $62.79\%$ ($0.0738$/biến, tăng $2.44\times$) trong khi \textit{Demographic \& Context} thu hẹp hơn 3 lần còn $5.45\%$.
+\end{itemize}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Ngưỡng Rủi ro Sư phạm qua 4 Mốc}
+%======================================================================
+
+Nhằm chuyển hóa đầu ra Exact TreeSHAP~\cite{lundberg2020} và ngưỡng quyết định nhạy chi phí của mô hình \textbf{XGBoost (Tuned)}~\cite{chen2016,elkan2001} thành các quy tắc cảnh báo hành động trực tiếp trên đơn vị gốc, nghiên cứu trích xuất đồng thời \textbf{ngưỡng đảo dấu Exact TreeSHAP ($\phi=0$)} trên toàn bộ không gian dự đoán Out-of-Fold cho \textbf{5 đặc trưng hành vi -- nhận thức chủ chốt} kết hợp \textbf{ngưỡng phân loại rủi ro $\bar{\tau}^*_k$} và \textbf{4 phân tầng rủi ro} qua cả 4 mốc $25\%, 50\%, 75\%, 100\%$ (Bảng~\ref{tab:risk_thresholds_4milestones} và Bảng~\ref{tab:risk_tiers_tau}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Ngưỡng Đảo dấu Exact TreeSHAP ($\phi=0$) trên Toàn bộ Không gian OOF cho 5 Đặc trưng Chủ chốt qua 4 Mốc}
+\label{tab:risk_thresholds_4milestones}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{3.6cm} C{1.15cm} C{1.15cm} C{1.15cm} C{1.15cm} Y}
+\toprule
+\textbf{Đặc trưng (Đơn vị)} & \textbf{25\%} & \textbf{50\%} & \textbf{75\%} & \textbf{100\%} & \textbf{Quy luật Ngưỡng Rủi ro Sư phạm} \\
+\midrule
+\texttt{weighted\_avg\_score} (0--100 điểm) & 62.90 & 69.11 & 68.58 & 69.02 & Ranh giới bảo vệ ổn định quanh $62.9$--$69.1$ điểm; dưới ngưỡng này $\phi > 0$ đẩy tăng rủi ro \\
+\texttt{submission\_rate} (0--1 tỷ lệ nộp) & 0.90 & 0.85 & 0.89 & 0.80 & Cần duy trì $\ge 80\%$--$90\%$ bài nộp đúng tiến độ để giữ tác động bảo vệ ($\phi < 0$) \\
+\texttt{days\_since\_\allowbreak last\_activity} (ngày) & 7.28 & 15.23 & 28.22 & 38.99 & Ngưỡng cảnh báo vắng mặt dịch chuyển động theo tiến độ ($7.3 \rightarrow 39.0$ ngày) \\
+\texttt{consistency\_score} ($[0, 1]$ Shannon) & 0.82 & 0.82 & 0.81 & 0.78 & Ngưỡng đều đặn bất biến quanh $0.78$--$0.82$ xuyên suốt cả 4 mốc \\
+\texttt{max\_inactivity\_streak} (ngày) & 16.18 & 30.99 & 33.78 & 57.04 & Chuỗi ngưng tương tác vượt $16.2 \rightarrow 57.0$ ngày kích hoạt tín hiệu rủi ro dương \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} \textbf{Ngưỡng đảo dấu $\phi=0$} được nội suy tuyến tính tại điểm trung bình Exact TreeSHAP trên toàn bộ tập OOF ($N = 26{,}248; 24{,}601; 23{,}159; 22{,}522$) chuyển từ tác động bảo vệ ($\phi < 0$) sang tác động đẩy rủi ro ($\phi > 0$).}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ngưỡng Quyết định Phân loại Rủi ro ($\bar{\tau}^*_k$) qua 4 Mốc và Quy tắc 4 Phân tầng Rủi ro Vận hành}
+\label{tab:risk_tiers_tau}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{C{1.1cm} C{1.15cm} C{2.35cm} Y}
+\toprule
+\textbf{Mốc} & \textbf{$\bar{\tau}^*_k$} & \textbf{Biên độ 5 Fold $\tau^*_k$} & \textbf{Quy tắc 4 Phân tầng Rủi ro theo Xác suất $P = \widehat{P}(\text{At-Risk}\mid x)$ và $\tau$} \\
+\midrule
+\textbf{25\%} & 0.344 & $0.33$--$0.36$ & \textbf{An toàn:} $P < 0.65\,\tau$ \quad|\quad \textbf{Theo dõi:} $0.65\,\tau \le P < \tau$ \\
+\textbf{50\%} & 0.354 & $0.33$--$0.38$ & \textbf{Nguy cơ Cao:} $\tau \le P < \tau + 0.50\,(1 - \tau)$ \\
+\textbf{75\%} & 0.428 & $0.34$--$0.51$ & \textbf{Nguy cơ Rất cao:} $P \ge \tau + 0.50\,(1 - \tau)$ \\
+\textbf{100\%} & 0.402 & $0.36$--$0.49$ & (Ví dụ tại mốc 25\% với $\bar{\tau}^*_k = 0.344$: $0.65\,\tau = 0.224$ và $\tau + 0.50\,(1 - \tau) = 0.672$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\FloatBarrier
+Từ hệ thống ngưỡng định lượng trên Bảng~\ref{tab:risk_thresholds_4milestones} và Bảng~\ref{tab:risk_tiers_tau}, nghiên cứu rút ra ba kết luận trực tiếp cho cơ chế cảnh báo sớm:
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Ngưỡng chất lượng học tập và độ đều đặn mang tính bất biến cao:} Điểm đảo dấu $\phi=0$ của \texttt{weighted\_\allowbreak avg\_score} ổn định chặt quanh vùng $62.90$--$69.11$ điểm; \texttt{submission\_rate} yêu cầu duy trì tỷ lệ nộp $\ge 0.80$--$0.90$ để giữ tác động bảo vệ ($\phi < 0$); tương tự, \texttt{consistency\_score} giữ ngưỡng $\phi=0$ hầu như không đổi tại $0.78$--$0.82$ qua cả 4 mốc.
+    \item \textbf{Ngưỡng vắng mặt dịch chuyển tỷ lệ thuận với độ dài cửa sổ quan sát:} Điểm đảo dấu $\phi=0$ của \texttt{days\_since\_\allowbreak last\_activity} tăng đều theo thời lượng tích lũy ($7.28 \rightarrow 15.23 \rightarrow 28.22 \rightarrow 38.99$ ngày), và của \texttt{max\_inactivity\_\allowbreak streak} tăng tương ứng ($16.18 \rightarrow 30.99 \rightarrow 33.78 \rightarrow 57.04$ ngày). Hệ thống cảnh báo sớm vì vậy cần áp dụng ngưỡng vắng mặt động theo tiến độ thay vì một ngưỡng cố định cho toàn kỳ.
+    \item \textbf{Phân tầng rủi ro đơn điệu kết hợp ngưỡng $\bar{\tau}^*_k$ nội bộ:} Việc tách $P(\text{At-Risk}\mid x)$ thành bốn tầng (\textit{An toàn}, \textit{Theo dõi}, \textit{Nguy cơ Cao}, \textit{Nguy cơ Rất cao}) dựa trên ngưỡng tối ưu nhạy chi phí $\bar{\tau}^*_k$ ($0.344; 0.354; 0.428; 0.402$) cho phép cố vấn học tập ưu tiên can thiệp khẩn cấp nhóm \textit{Nguy cơ Rất cao} ($P \ge \tau + 0.5(1-\tau)$) đồng thời theo dõi chủ động nhóm cận ngưỡng ($0.65\tau \le P < \tau$).
+\end{itemize}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Giải thích Cục bộ (Local XAI): Case Studies Đa mốc \& Quỹ đạo Dọc Thời gian}
+%======================================================================
+
+Bảng~\ref{tab:case_studies_4milestones} và các Hình~\ref{fig:45_waterfall_25}--\ref{fig:48_waterfall_100} tổng hợp 16 hồ sơ giải thích cục bộ đại diện đầy đủ 4 góc của Ma trận Nhầm lẫn OOF (\texttt{TP, FP, TN, FN}) trên tất cả 4 lát cắt $25\%, 50\%, 75\%, 100\%$:
+
+\begin{table}[!htbp]
+\centering
+\caption{Tổng hợp 16 Case Studies OOF (\texttt{TP, FP, TN, FN}) qua Cả 4 Mốc Thời gian}
+\label{tab:case_studies_4milestones}
+{\tiny\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{C{0.6cm} C{0.6cm} L{2.25cm} C{0.85cm} C{1.15cm} C{1.0cm} Y}
+\toprule
+\textbf{Mốc} & \textbf{Loại} & \textbf{Mã SV \& Khóa} & \textbf{KQ} & \textbf{$P$ ($\tau^*_k$)} & \textbf{$f(x)$} & \textbf{2 Tác nhân SHAP Lớn nhất ($\phi_i$)} \\
+\midrule
+\multirow{4}{*}{\textbf{25\%}}
+ & \textbf{TP} & \texttt{\#399203} (\texttt{DDD-14B}) & Withd. & 0.9000 (0.36) & +2.1970 & \texttt{weighted\_avg\_score} ($+1.1758$); \texttt{avg\_score} ($+0.5170$) \\
+ & \textbf{FP} & \texttt{\#508068} (\texttt{FFF-13B}) & Pass & 0.7199 (0.36) & +0.9438 & \texttt{avg\_score} ($+0.3084$); \texttt{highest\_education} ($-0.1836$) \\
+ & \textbf{TN} & \texttt{\#604378} (\texttt{EEE-13J}) & Pass & 0.0600 (0.33) & $-2.7515$ & \texttt{avg\_score} ($-0.4642$); \texttt{weighted\_avg\_score} ($-0.3205$) \\
+ & \textbf{FN} & \texttt{\#294112} (\texttt{CCC-14J}) & Fail & 0.1601 (0.35) & $-1.6577$ & \texttt{avg\_score} ($-0.4972$); \texttt{weighted\_avg\_score} ($-0.3523$) \\
+\midrule
+\multirow{4}{*}{\textbf{50\%}}
+ & \textbf{TP} & \texttt{\#631978} (\texttt{GGG-14B}) & Fail & 0.9000 (0.35) & +2.1970 & \texttt{submission\_rate} ($+1.1654$); \texttt{days\_since\_last\_act} ($+0.5346$) \\
+ & \textbf{FP} & \texttt{\#633467} (\texttt{DDD-14B}) & Pass & 0.7186 (0.35) & +0.9375 & \texttt{submission\_rate} ($+0.7879$); \texttt{days\_since\_last\_act} ($-0.2936$) \\
+ & \textbf{TN} & \texttt{\#172965} (\texttt{DDD-14J}) & Pass & 0.0600 (0.36) & $-2.7511$ & \texttt{weighted\_avg\_score} ($-0.4807$); \texttt{submission\_rate} ($-0.4066$) \\
+ & \textbf{FN} & \texttt{\#678777} (\texttt{BBB-14J}) & Withd. & 0.1600 (0.35) & $-1.6581$ & \texttt{submission\_rate} ($-0.4961$); \texttt{highest\_education} ($+0.1658$) \\
+\midrule
+\multirow{4}{*}{\textbf{75\%}}
+ & \textbf{TP} & \texttt{\#609837} (\texttt{GGG-13J}) & Fail & 0.9000 (0.42) & +2.1968 & \texttt{days\_since\_last\_act} ($+0.8986$); \texttt{submission\_rate} ($+0.7537$) \\
+ & \textbf{FP} & \texttt{\#387009} (\texttt{CCC-14B}) & Pass & 0.7189 (0.42) & +0.9390 & \texttt{weighted\_avg\_score} ($+0.8368$); \texttt{earned\_weight\_score} ($+0.4551$) \\
+ & \textbf{TN} & \texttt{\#313756} (\texttt{FFF-14B}) & Pass & 0.0600 (0.49) & $-2.7512$ & \texttt{earned\_weight\_score} ($-0.7529$); \texttt{days\_since\_last\_act} ($-0.5568$) \\
+ & \textbf{FN} & \texttt{\#559551} (\texttt{EEE-13J}) & Fail & 0.1601 (0.42) & $-1.6572$ & \texttt{days\_since\_last\_act} ($+0.9272$); \texttt{earned\_weight\_score} ($-0.9035$) \\
+\midrule
+\multirow{4}{*}{\textbf{100\%}}
+ & \textbf{TP} & \texttt{\#186988} (\texttt{BBB-13B}) & Fail & 0.8994 (0.36) & +2.1910 & \texttt{days\_since\_last\_act} ($+0.7203$); \texttt{earned\_weight\_score} ($+0.6744$) \\
+ & \textbf{FP} & \texttt{\#625067} (\texttt{CCC-14J}) & Pass & 0.7194 (0.36) & +0.9413 & \texttt{weighted\_avg\_score} ($+0.9900$); \texttt{earned\_weight\_score} ($+0.6975$) \\
+ & \textbf{TN} & \texttt{\#656496} (\texttt{DDD-14J}) & Pass & 0.0601 (0.42) & $-2.7503$ & \texttt{max\_inactivity\_streak} ($-0.8312$); \texttt{submission\_rate} ($+0.5233$) \\
+ & \textbf{FN} & \texttt{\#536726} (\texttt{BBB-13B}) & Fail & 0.1617 (0.36) & $-1.6455$ & \texttt{max\_inactivity\_streak} ($-0.6441$); \texttt{avg\_score} ($-0.5113$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Bên cạnh 16 trường hợp cắt ngang theo từng mốc, Bảng~\ref{tab:longitudinal_case} theo dõi \textbf{quỹ đạo rủi ro dọc thời gian} của cùng một sinh viên cụ thể là \texttt{\#604918} (\texttt{FFF-2013J}, kết quả thực tế \texttt{Fail}). Tại mốc 25\%, sinh viên này đạt điểm khởi đầu cao ($\texttt{weighted\_avg\_score} = 81.0$, $P = 0.3017 < \tau^*_5 = 0.35$) nên nằm trong vùng an toàn; tuy nhiên đến mốc 50\%, việc ngưng tương tác kéo dài ($\texttt{days\_since\_last\_activity} = 60.0$, $\phi = +1.1808$) và bỏ bài nộp ($\texttt{submission\_rate} = 0.50$, $\phi = +1.1493$) lập tức đẩy xác suất rủi ro vọt lên $0.9701$ (vượt $\tau^*_3 = 0.35$), trước khi leo tới $0.9963$ ở mốc 75\% ($127$ ngày vắng) và $0.9976$ ở mốc 100\% ($194$ ngày ngưng hoạt động). Quỹ đạo này minh chứng giá trị thực tiễn của hệ thống giám sát liên tục đa mốc $25\% \rightarrow 100\%$ nhằm phát hiện kịp thời các trường hợp sa sút muộn.
+
+\begin{table}[!htbp]
+\centering
+\caption{Quỹ đạo Giải thích Exact TreeSHAP Dọc Thời gian của Sinh viên \texttt{\#604918} (\texttt{FFF-2013J}, Kết quả: \texttt{Fail})}
+\label{tab:longitudinal_case}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{C{0.85cm} C{0.8cm} C{0.9cm} C{2.15cm} C{1.05cm} Y}
+\toprule
+\textbf{Mốc} & \textbf{Fold} & \textbf{$\tau^*_k$} & \textbf{$P_{\text{OOF}}$} & \textbf{$f(x)$} & \textbf{Top 3 Tác nhân SHAP Dẫn dắt Quỹ đạo ($\phi_i$)} \\
+\midrule
+\textbf{25\%} & 5 & 0.35 & 0.3017 (An toàn) & $-0.8392$ & \texttt{weighted\_avg\_score}=81.0 ($-0.2314$); \texttt{earned\_weight\_score}=20.25 ($-0.1527$); \texttt{highest\_education}=0 ($-0.1447$) \\
+\textbf{50\%} & 3 & 0.35 & \textbf{0.9701} (Cảnh báo) & $+3.4809$ & \texttt{days\_since\_last\_act}=60.0 ($+1.1808$); \texttt{submission\_rate}=0.50 ($+1.1493$); \texttt{clicks\_last\_2\_weeks}=0 ($+0.3999$) \\
+\textbf{75\%} & 4 & 0.42 & \textbf{0.9963} (Cảnh báo) & $+5.5830$ & \texttt{days\_since\_last\_act}=127.0 ($+2.5129$); \texttt{submission\_rate}=0.40 ($+1.4571$); \texttt{max\_inactivity}=127.0 ($+0.4861$) \\
+\textbf{100\%} & 3 & 0.36 & \textbf{0.9976} (Cảnh báo) & $+6.0487$ & \texttt{max\_inactivity}=194.0 ($+1.7680$); \texttt{days\_since\_last\_act}=194.0 ($+1.7654$); \texttt{submission\_rate}=0.17 ($+1.7648$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\FloatBarrier
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{45_week8_local_waterfall_25pct.png}
+    \caption{Giải thích cục bộ Exact TreeSHAP Waterfall trên không gian log-odds tại mốc 25\% Dynamic Active OOF: TP \texttt{\#399203} (A), FP \texttt{\#508068} (B), TN \texttt{\#604378} (C) và FN \texttt{\#294112} (D).}
+    \label{fig:45_waterfall_25}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{46_week8_local_waterfall_50pct.png}
+    \caption{Giải thích cục bộ Exact TreeSHAP Waterfall trên không gian log-odds tại mốc 50\% Dynamic Active OOF: TP \texttt{\#631978} (A), FP \texttt{\#633467} (B), TN \texttt{\#172965} (C) và FN \texttt{\#678777} (D).}
+    \label{fig:46_waterfall_50}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{47_week8_local_waterfall_75pct.png}
+    \caption{Giải thích cục bộ Exact TreeSHAP Waterfall trên không gian log-odds tại mốc 75\% Dynamic Active OOF: TP \texttt{\#609837} (A), FP \texttt{\#387009} (B), TN \texttt{\#313756} (C) và FN \texttt{\#559551} (D).}
+    \label{fig:47_waterfall_75}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{48_week8_local_waterfall_100pct.png}
+    \caption{Giải thích cục bộ Exact TreeSHAP Waterfall trên không gian log-odds tại mốc 100\% Dynamic Active OOF: TP \texttt{\#186988} (A), FP \texttt{\#625067} (B), TN \texttt{\#656496} (C) và FN \texttt{\#536726} (D).}
+    \label{fig:48_waterfall_100}
+\end{figure}
+
+\FloatBarrier
+Từ kết quả phân rã Exact TreeSHAP cục bộ trên 16 hồ sơ thuộc bốn góc ma trận nhầm lẫn (\texttt{TP, FP, TN, FN}) qua bốn mốc tiến độ tại Bảng~\ref{tab:case_studies_4milestones} và các Hình~\ref{fig:45_waterfall_25}--\ref{fig:48_waterfall_100}, nghiên cứu rút ra ba kết luận thực tiễn trực tiếp cho vận hành hệ thống cảnh báo sớm:
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Dịch chuyển tác nhân rủi ro cá nhân theo tiến độ học kỳ:} Ở nhóm dự báo đúng nguy cơ (\texttt{TP}), động lực đẩy rủi ro chủ đạo chuyển dịch rõ rệt từ kết quả đánh giá đầu kỳ tại mốc 25\% (\texttt{\#399203}: \texttt{weighted\_\allowbreak avg\_score} $\phi = +1.1758$, \texttt{avg\_score} $\phi = +0.5170$) sang kỷ luật nộp bài tại mốc 50\% (\texttt{\#631978}: \texttt{submission\_rate} $\phi = +1.1654$), rồi sang gián đoạn tương tác và điểm tích lũy ở giai đoạn 75\%--100\% (\texttt{\#609837}, \texttt{\#186988}). Do đó, nội dung can thiệp sư phạm cần điều chỉnh trọng tâm tương ứng theo từng chặng của học kỳ.
+    \item \textbf{Cơ chế bỏ sót (\texttt{FN}) và yêu cầu giám sát đa mốc kèm hiển thị SHAP thành phần:} Trường hợp \texttt{\#294112} tại mốc 25\% ($P = 0.1601$, kết quả \texttt{Fail}) có điểm khởi đầu thuận lợi (\texttt{avg\_score} $\phi = -0.4972$) trước khi sa sút về sau, chứng tỏ việc chấm điểm một lần ở đầu khóa không thể phát hiện rủi ro phát sinh muộn. Đặc biệt, trường hợp \texttt{\#559551} tại mốc 75\% ($P = 0.1601$, kết quả \texttt{Fail}) bộc lộ cơ chế bù trừ log-odds giữa tín hiệu vắng mặt kéo dài (\texttt{days\_since\_\allowbreak last\_activity} $\phi = +0.9272$) và điểm tích lũy trước đó (\texttt{earned\_\allowbreak weight\_score} $\phi = -0.9035$). Vì vậy, hệ thống cần theo dõi lặp lại qua nhiều mốc đồng thời hiển thị đầy đủ phân rã Exact TreeSHAP thành phần để cố vấn nhận diện các tín hiệu rủi ro đơn lẻ đang bị điểm quá khứ triệt tiêu.
+    \item \textbf{Giới hạn cảnh báo trên nhóm vượt khó (\texttt{FP}) và nguyên tắc hỗ trợ quyết định:} Các hồ sơ báo động nhầm tại cả bốn mốc (\texttt{\#508068}, \texttt{\#633467}, \texttt{\#387009}, \texttt{\#625067}; $P \approx 0.72$) đều có điểm quá trình hoặc tỷ lệ nộp bài thấp nhưng vẫn hoàn thành đạt yêu cầu nhờ kết quả thi cuối kỳ. Kết quả này khẳng định đầu ra của mô hình giữ vai trò công cụ hỗ trợ quyết định (\textit{decision support}) nhằm giúp cố vấn học tập xác minh bối cảnh cùng người học, thay vì tự động hóa kết luận học vụ.
+\end{itemize}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Hệ thống Demo Cảnh báo Sớm Đa mốc \& Giải thích XAI Tương tác}
+%======================================================================
+
+Toàn bộ kết quả mô hình hóa Tuần 7 và hệ sinh thái giải thích XAI Tuần 8 được đóng gói thành ứng dụng web tương tác Streamlit vận hành theo chế độ \textbf{5-Fold Out-of-Fold thuần túy (0\% rò rỉ dữ liệu)} trên \textbf{cả hai chế độ Cohort}: \textit{Dynamic Active} ($25\%$--$100\%$) và \textit{Full Cohort} ($N = 32{,}593$, dùng held-out \texttt{StratifiedGroupKFold} / \texttt{id\_student \% 5} thay cho mô hình toàn bộ để đạt $0$ chồng lấn sinh viên và ROC-AUC OOF $0.9020, 0.9490, 0.9742, 0.9845$). Khi chuyển mốc thời gian, hệ thống đồng bộ đúng 5 mô hình phân vùng, lớp tiền xử lý \texttt{OULAD5FoldCVEngine} và ngưỡng tối ưu $\bar{\tau}^* = 0.344; 0.354; 0.428; 0.402$, tổ chức thành \textbf{3 phân hệ chức năng cốt lõi} (Hình~\ref{fig:52_demo_overview}):
+\begin{enumerate}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Tổng quan Cảnh báo \& Top 10 Grouped XAI:} 5 thẻ KPI OOF theo mốc (25\%: $26{,}248$ lượt / $23{,}904$ SV, $12{,}380$ cảnh báo $= 47.2\%$, $\text{AUC}=0.8484$; 100\%: $22{,}522$ lượt / $21{,}191$ SV, $6{,}627$ cảnh báo $= 29.4\%$, $\text{AUC}=0.9655$), Donut phân tầng 4 mức rủi ro co giãn đơn điệu theo $\tau$, Ma trận nhầm lẫn động, và bảng \textbf{Top 10 Grouped OHE Consensus XAI + Spearman}.
+    \item \textbf{Danh sách Ưu tiên Can thiệp \& Cold-Start CSV Upload:} Tra cứu sinh viên, xuất danh sách ưu tiên (UTF-8 BOM) và bộ chấm điểm lô sinh viên mới từ CSV ngoài (\texttt{score\_cold\_start\_batch}, hỗ trợ từ tối thiểu 4 cột đầu kỳ cùng Top-3 Exact TreeSHAP và khuyến nghị).
+    \item \textbf{Tra cứu Hồ sơ Sinh viên theo ID (Toàn cục OULAD $\times$ SEDL):} Tra cứu độc lập bộ lọc Sidebar trên toàn bộ $32{,}593$ lượt đăng ký / $28{,}785$ sinh viên (kể cả SV đa khóa học hay rút môn sớm), hiển thị trọn vẹn 5 khối thông tin: nhân khẩu học \& bảng tất cả khóa học kèm rủi ro OOF 4 mốc, Exact TreeSHAP Top 15 \& Radar SEDL+SRL, toàn bộ bài đánh giá (\texttt{assessments} $\times$ \texttt{studentAssessment}), chuỗi thời gian nhật ký VLE theo ngày/tuần \& phân rã 20 loại hoạt động, cùng kho tra cứu toàn bộ đặc trưng snapshot đa mốc và xuất \texttt{JSON/CSV}.
+\end{enumerate}
+
+Kiểm thử tự động \texttt{streamlit.\allowbreak testing.\allowbreak v1.\allowbreak AppTest} xác nhận giao diện vận hành ổn định qua cả 3 tab với 0 ngoại lệ thời gian chạy, đồng thời notebook Tuần 8 hoàn tất \textbf{11/11 Unit Tests PASSED}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{52_week8_streamlit_dashboard_overview.png}
+    \caption{Giao diện thực tế của hệ thống Demo cảnh báo sớm và giải thích XAI 5-Fold OOF đa mốc trên trình duyệt (3 Tab): Tab 1 Tổng quan \& XAI tại mốc 25\% ($\text{AUC}=0.8484$, a); Tab 2 Danh sách Ưu tiên Can thiệp \& Cold-Start CSV (b); và Tab 3 Tra cứu Hồ sơ Sinh viên theo ID (c).}
+    \label{fig:52_demo_overview}
+\end{figure}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Tổng kết Thực nghiệm Tuần 8}
+%======================================================================
+
+\begin{monobox}[Tổng kết Đóng góp Khoa học \& Ứng dụng Tuần 8 (4 Mốc 25\%--100\%)]
+\begin{itemize}[leftmargin=5mm, itemsep=2pt]
+    \item \textbf{Hệ sinh thái XAI Khử Thổi phồng OHE \& Ngưỡng Rủi ro Đa mốc:} Kết hợp 3 phương pháp bổ trợ (\textit{Gain, Joint OHE 5-Fold Permutation, Grouped Exact TreeSHAP}) cùng trích xuất ngưỡng đảo dấu $\phi=0$ và ngưỡng phân loại $\bar{\tau}^*_k$ trên 5-Fold OOF qua 4 mốc ($96{,}530$ lượt OOF, sai số cộng tính $\le 3.91 \times 10^{-7}$).
+    \item \textbf{Minh chứng Thực nghiệm Khung Adapted 3D-SEDL + Context:} Lượng hóa sự chuyển giao từ bối cảnh tĩnh ($18.10\% \rightarrow 5.45\%$) sang hành vi học tập ($42.06\% \rightarrow 62.79\%$) khi $\text{ROC-AUC}$ tăng từ $0.8485$ lên $0.9656$.
+    \item \textbf{Sản phẩm Demo Vận hành Đa mốc 0\% Rò rỉ:} Đóng gói ứng dụng Demo 3 phân hệ (Tab 1 Tổng quan \& XAI, Tab 2 Ưu tiên Can thiệp \& Cold-Start CSV, Tab 3 Hồ sơ SV theo ID trên Full Cohort OOF) cùng \textbf{11/11 kiểm thử tự động notebook PASSED}.
+\end{itemize}
+\end{monobox}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{brier1950}
+G.~W.~Brier (1950). Verification of forecasts expressed in terms of probability. \textit{Monthly Weather Review}, 78(1), 1--3. DOI: \url{https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}
+
+\bibitem{chen2016}
+T.~Chen and C.~Guestrin (2016). XGBoost: A scalable tree boosting system. In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)}, pp.~785--794. ACM. DOI: \url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem{elkan2001}
+C.~Elkan (2001). The foundations of cost-sensitive learning. In \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI '01)}, pp.~973--978.
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{krishna2022}
+S.~Krishna, T.~Han, A.~Gu, S.~Wu, S.~Jabbari, and H.~Lakkaraju (2022). The disagreement problem in explainable machine learning: A practitioner's perspective. \textit{arXiv preprint arXiv:2202.01602} (published in \textit{Transactions on Machine Learning Research}, 2024). URL: \url{https://arxiv.org/abs/2202.01602}
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{lundberg2017}
+S.~M.~Lundberg and S.-I.~Lee (2017). A unified approach to interpreting model predictions. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~4765--4774.
+
+\bibitem{lundberg2020}
+S.~M.~Lundberg, G.~Erion, H.~Chen, A.~DeGrave, J.~M.~Prutkin, B.~Nair, R.~Katz, J.~Himmelfarb, N.~Bansal, and S.-I.~Lee (2020). From local explanations to global understanding with explainable AI for trees. \textit{Nature Machine Intelligence}, 2(1), 56--67. DOI: \url{https://doi.org/10.1038/s42256-019-0138-9}
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{rengasamy2021}
+D.~Rengasamy, B.~C.~Rothwell, and G.~P.~Figueredo (2021). Towards a more reliable interpretation of machine learning outputs for safety-critical systems using feature importance fusion. \textit{Applied Sciences}, 11(24), 11854. DOI: \url{https://doi.org/10.3390/app112411854}
+
+\bibitem{saarela2021}
+M.~Saarela and S.~Jauhiainen (2021). Comparison of feature importance measures as explanations for classification models. \textit{SN Applied Sciences}, 3(2), 272. DOI: \url{https://doi.org/10.1007/s42452-021-04148-9}
+
+\bibitem{spearman1904}
+C.~Spearman (1904). The proof and measurement of association between two things. \textit{The American Journal of Psychology}, 15(1), 72--101. DOI: \url{https://doi.org/10.2307/1412159}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,761 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 3}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 3}}\\[0.25cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.15cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.35cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Khai phá dữ liệu theo Khung SEDL, kiểm định các giả thuyết H1a--H1c, H3a và đối chuẩn chuyển đổi bài toán từ 4-class sang 2-class}\\[0.45cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 1 / 11 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\hrule
+\vspace{0.2cm}
+
+{\small\tableofcontents}
+\vspace{0.25cm}
+\hrule
+
+\newpage
+
+\section{Tổng quan tiến độ tuần 3}
+
+
+\vspace{-0.15cm}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.3cm} Y >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai trong Tuần 3} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T3.1} & Phân tích phân bố số lượt click (\texttt{total\_clicks}) và số ngày hoạt động (\texttt{active\_days}) giữa 4 nhóm gốc và 2 nhóm nhị phân (Kiểm định \textbf{H1a}) & HOÀN THÀNH \\
+\textbf{T3.2} & Khảo sát chuỗi thời gian (Temporal Trends): Xu hướng click và tỷ lệ sinh viên hoạt động từ Tuần $-1$ đến Tuần $27$, phân tách \texttt{Fail} và \texttt{Withdrawn} & HOÀN THÀNH \\
+\textbf{T3.3} & Đánh giá mối quan hệ giữa điểm bài tập đầu tiên (\texttt{TMA1}), tỷ lệ nộp bài, độ nộp sớm (\texttt{avg\_days\_early}) và học trước khai giảng (Kiểm định \textbf{H1b}) & HOÀN THÀNH \\
+\textbf{T3.4} & Phân tích tương tác theo loại tài nguyên (\texttt{activity\_type}) và tương quan của diễn đàn \texttt{forumng} với tỷ lệ bỏ học (Kiểm định \textbf{H1c}) & HOÀN THÀNH \\
+\textbf{T3.5} & Phân tích bảng chéo (Cross-tabulation) các yếu tố nhân khẩu học và kiểm định $\chi^2$ (kết hợp phân tích ma trận tương quan đa biến trên toàn bộ các chiều tương tác) & HOÀN THÀNH \\
+\textbf{T3.6} & Kiểm định thống kê tham số (Welch's $t$, ANOVA $F$, Cohen's $d$) và phi tham số trên các đặc trưng liên tục & HOÀN THÀNH \\
+\textbf{T3.7} & Thiết lập các mô hình dự đoán cơ sở (baseline) theo y văn, đối sánh chuyển đổi cấu hình từ \textbf{4-class} sang \textbf{2-class} (toàn khóa và cảnh báo sớm 25\%, 50\%) & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ thực hiện các nhiệm vụ nghiên cứu trong Tuần 3}
+\end{table}
+\vspace{-0.1cm}
+
+\section{Kiểm tra bản ghi trùng \texttt{studentVle} và toàn vẹn dữ liệu}
+
+\begin{enumerate}[leftmargin=*, itemsep=1.5pt, topsep=1pt]
+    \item \textbf{Phân biệt trùng lặp 6 cột và trùng khóa phiên 5 cột}:
+    \begin{itemize}[leftmargin=*, itemsep=1pt]
+        \item Khi xét trên khóa 5 cột \texttt{(code\_module, code\_presentation, id\_student, id\_site, date)}, có \textbf{2,195,960 dòng trùng khóa (20.61\%)}.
+        \item Khi xét trên toàn bộ 6 cột (bao gồm cả \texttt{sum\_click}), có \textbf{787,170 dòng trùng hoàn toàn (7.39\%)}.
+        \item \textit{Bản chất và cơ chế ghi nhận}: Tài liệu gốc của OULAD (Kuzilek et al., 2017~\cite{kuzilek2017}) không định nghĩa cụ thể cơ chế ghi nhận mức phiên của VLE. Cấu trúc dữ liệu cho thấy hệ thống logging của The Open University ghi nhận theo từng phiên truy cập trong ngày (session-level logging) vào một tài nguyên xác định. Các phiên độc lập trong cùng ngày có cùng số lượt click (chủ yếu là phiên ngắn với $\text{sum\_click} = 1$ hoặc $2$) tạo ra các dòng trùng lặp trên cả 6 cột. Do đó, phép cộng gộp tổng số lượt nhấp chuột ($\sum \text{sum\_click}$) theo bộ khóa tổ hợp 5 trường định danh \texttt{(code\_module, code\_presentation, id\_student, id\_site, date)} bảo toàn trọn vẹn tổng tương tác thực tế (\textbf{39,605,099 lượt click}).
+    \end{itemize}
+    \item \textbf{Kiểm tra khóa ngoại tổ hợp \& Đa đăng ký (Multi-Enrollment)}:
+    \begin{itemize}[leftmargin=*, itemsep=1pt]
+        \item Đối chiếu các khóa ngoại tổ hợp giữa \texttt{studentRegistration}, \texttt{studentVle} với \texttt{studentInfo}, cũng như giữa \texttt{studentVle} và \texttt{vle} đều đạt \textbf{0 lỗi (100\% toàn vẹn)}.
+        \item Trong 32,593 lượt đăng ký có \textbf{28,785 mã sinh viên duy nhất (\texttt{id\_student})}, gồm \textbf{3,538 sinh viên} học từ 2 môn/kỳ trở lên. Theo khung phòng chống rò rỉ dữ liệu của Kaufman et al. (2012)~\cite{kaufman2012}, phát hiện này khẳng định việc phân chia Train/Val/Test bắt buộc phải áp dụng \textbf{Group Split theo \texttt{id\_student}}.
+        \item Có \textbf{29,228 lượt đăng ký (89.68\%)} phát sinh tương tác VLE và \textbf{3,365 lượt đăng ký (10.32\%)} không có tương tác nào (\texttt{total\_clicks = 0}, phần lớn thuộc nhóm rút môn sớm \texttt{Withdrawn}).
+    \end{itemize}
+\end{enumerate}
+
+\section{Giải thích các định nghĩa và công thức kiểm định thống kê}
+
+Để giúp người đọc nắm bắt thấu đáo cơ sở phương pháp luận và bản chất toán học trước khi đi vào các kết quả phân tích khám phá dữ liệu (EDA) và kiểm định giả thuyết, phần này trình bày chi tiết định nghĩa, công thức toán học và ý nghĩa sư phạm -- thực tiễn của toàn bộ các đại lượng thống kê đã được dự án sử dụng.
+
+\subsection{Số đo xu hướng trung tâm và độ phân tán của dữ liệu lệch phải}
+Dữ liệu học tập trực tuyến (LMS logs) có đặc thù phân bố lệch phải rất mạnh (Right-skewed / Positive skewness) do phần lớn sinh viên có mức tương tác vừa phải, trong khi một nhóm nhỏ sinh viên siêu tích cực (Super-active learners) tích lũy số lượt click cao gấp hàng chục lần:
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Trung bình số học (Arithmetic Mean, $\bar{x}$)}:
+    \begin{equation}
+    \bar{x} = \frac{1}{n} \sum_{i=1}^n x_i
+    \end{equation}
+    \textit{Ý nghĩa \& Hạn chế}: Phản ánh mức kỳ vọng tổng thể nhưng cực kỳ nhạy cảm với các giá trị ngoại lai (outliers). Trong OULAD, giá trị trung bình lượt click thường lớn hơn trung vị từ 1.5 đến 3.5 lần.
+    \item \textbf{Trung vị (Median, $\tilde{x}$) và Khoảng tứ phân vị (Interquartile Range -- IQR)}~\cite{tukey1977}:
+    Trung vị là giá trị chia đôi tập dữ liệu đã sắp xếp ($50\%$ quan sát nhỏ hơn hoặc bằng $\tilde{x}$). Khoảng tứ phân vị theo Tukey (1977)~\cite{tukey1977} được xác định bởi:
+    \begin{equation}
+    \text{IQR} = Q_3 - Q_1
+    \end{equation}
+    trong đó $Q_1$ là phân vị thứ $25\%$ và $Q_3$ là phân vị thứ $75\%$.
+    \textit{Ý nghĩa}: Median và IQR là các số đo thống kê bền vững (Robust Statistics)~\cite{tukey1977}, không bị bóp méo bởi các giá trị cực trị, phản ánh chính xác hành vi của đại đa số người học bình thường.
+    \item \textbf{Hệ số bất đối xứng (Skewness, $\gamma_1$) và Độ nhọn (Kurtosis, $\beta_2$)}:
+    \begin{equation}
+    \text{Skewness} = \frac{\frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^3}{\left[\frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2\right]^{3/2}}, \quad \text{Kurtosis} = \frac{\frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^4}{\left[\frac{1}{n}\sum_{i=1}^n (x_i - \bar{x})^2\right]^2}
+    \end{equation}
+    Skewness dương lớn ($\gamma_1 > 1$) khẳng định đuôi phân phối kéo dài về phía giá trị lớn; Kurtosis cao ($\beta_2 > 3$) cho thấy phân phối có đỉnh nhọn và đuôi nặng, minh chứng cho sự cần thiết phải kết hợp hàm biến đổi $\ln(1+x)$ hoặc phương pháp phi tham số.
+\end{itemize}
+
+\subsection{\texorpdfstring{Kiểm định tham số so sánh giá trị trung bình: Welch's $t$-test \& One-Way ANOVA}{Kiểm định tham số so sánh giá trị trung bình: Welch's t-test và One-Way ANOVA}}
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Kiểm định Welch's $t$-test (So sánh 2 nhóm độc lập)}~\cite{welch1947}:
+    Khác với kiểm định Student's $t$-test truyền thống vốn đòi hỏi giả định phương sai hai nhóm bằng nhau ($\sigma_1^2 = \sigma_2^2$), kiểm định Welch's $t$-test~\cite{welch1947} được thiết kế đặc thù cho trường hợp phương sai không đồng nhất (Heteroscedasticity):
+    \begin{equation}
+    t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}
+    \end{equation}
+    với bậc tự do hiệu chỉnh Welch--Satterthwaite~\cite{welch1947}:
+    \begin{equation}
+    \nu \approx \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2 / n_1)^2}{n_1 - 1} + \frac{(s_2^2 / n_2)^2}{n_2 - 1}}
+    \end{equation}
+    \textit{Ý nghĩa trong dự án}: Nhóm Not At-Risk có độ lệch chuẩn số lượt click và ngày học lớn hơn nhóm At-Risk nhiều lần ($s_1 \gg s_2$). Sử dụng Welch's $t$-test đảm bảo kiểm soát sai số loại I chính xác mà không vi phạm giả định thống kê.
+    \item \textbf{Phân tích phương sai một yếu tố (One-Way ANOVA $F$-test -- So sánh $k \ge 3$ nhóm)}~\cite{fisher1925}:
+    Kiểm định giả thuyết không $H_0: \mu_1 = \mu_2 = \dots = \mu_k$ theo Fisher (1925)~\cite{fisher1925} trên 4 nhóm kết quả học tập gốc (\texttt{Distinction, Pass, Fail, Withdrawn}):
+    \begin{equation}
+    F = \frac{\text{MSB}}{\text{MSW}} = \frac{\sum_{i=1}^k n_i (\bar{x}_i - \bar{x})^2 / (k - 1)}{\sum_{i=1}^k \sum_{j=1}^{n_i} (x_{ij} - \bar{x}_i)^2 / (N - k)}
+    \end{equation}
+    trong đó $\text{MSB}$ là phương sai giữa các nhóm (Mean Square Between) và $\text{MSW}$ là phương sai nội bộ từng nhóm (Mean Square Within).
+\end{itemize}
+
+\subsection{Độ lớn hiệu ứng (Effect Size) và Nghịch lý Mẫu lớn trong Dữ liệu lớn (Big Data Paradox)}
+Trong phân tích dữ liệu quy mô lớn ($N = 32{,}593$ lượt đăng ký), xuất hiện hiện tượng \textbf{Nghịch lý giá trị $p$ ($p$-value Paradox)} được Lin, Lucas \& Shmueli (2013)~\cite{lin2013} phân tích: do sai số chuẩn $\text{SE} \propto 1/\sqrt{N}$ thu nhỏ về tiệm cận $0$, hầu như mọi khác biệt số học dù rất nhỏ cũng đều đạt mức ý nghĩa thống kê $p < 0.0001$. Do đó, nghiên cứu bắt buộc phải lượng hóa mức độ ảnh hưởng bằng \textbf{Độ lớn hiệu ứng (Effect Size)}~\cite{cohen1988}:
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Hệ số Cohen's $d$ (Dành cho 2 nhóm độc lập)}~\cite{cohen1988}:
+    \begin{equation}
+    d = \frac{\bar{x}_1 - \bar{x}_2}{s_{\text{pooled}}}, \quad \text{với } s_{\text{pooled}} = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}
+    \end{equation}
+    \textit{Chuẩn đánh giá y văn (Cohen, 1988~\cite{cohen1988})}:
+    \begin{itemize}[itemsep=1pt]
+        \item $|d| \approx 0.2$: Hiệu ứng nhỏ (Small effect) -- khác biệt ở mức tối thiểu.
+        \item $|d| \approx 0.5$: Hiệu ứng trung bình (Medium effect) -- có thể nhận diện rõ rệt trên thực tế.
+        \item $|d| \ge 0.8$: Hiệu ứng lớn (Large effect) -- năng lực phân tách nhóm rất mạnh.
+    \end{itemize}
+    \textit{Minh họa thực nghiệm}: Biến \texttt{active\_days} đạt $d = 1.608$ (hiệu ứng cực lớn), chứng minh số ngày duy trì học tập tạo ra sự phân hóa vượt trội hoàn toàn giữa người đỗ và người trượt.
+\end{itemize}
+
+\subsection{\texorpdfstring{Kiểm định tính độc lập biến phân loại: Chi-Square ($\chi^2$) và Hệ số liên kết Cramér's $V$}{Kiểm định tính độc lập biến phân loại: Chi-Square và Hệ số liên kết Cramer's V}}
+Để đánh giá mối quan hệ giữa các biến định tính (như Giới tính, Khu vực, Trình độ học vấn, Tình trạng khuyết tật) với nhãn nguy cơ học tập (\texttt{At-Risk}):
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Kiểm định Chi-Square ($\chi^2$ Test of Independence)}~\cite{pearson1900}:
+    \begin{equation}
+    \chi^2 = \sum_{i=1}^r \sum_{j=1}^c \frac{(O_{ij} - E_{ij})^2}{E_{ij}}
+    \end{equation}
+    trong đó $O_{ij}$ là tần số quan sát thực tế tại ô hàng $i$, cột $j$; $E_{ij} = \frac{R_i \times C_j}{N}$ là tần số kỳ vọng lý thuyết nếu hai biến hoàn toàn độc lập; bậc tự do $df = (r - 1)(c - 1)$.
+    \item \textbf{Hệ số liên kết Cramér's $V$ (Effect Size cho kiểm định $\chi^2$)}~\cite{cramer1946}:
+    Do giá trị $\chi^2$ tỷ lệ thuận tuyến tính với cỡ mẫu $N$, hệ số Cramér's $V$~\cite{cramer1946} được sử dụng để chuẩn hóa độ lớn liên kết về đoạn $[0, 1]$:
+    \begin{equation}
+    V = \sqrt{\frac{\chi^2}{N \times \min(r - 1, c - 1)}}
+    \end{equation}
+    \textit{Ngưỡng diễn giải}~\cite{cohen1988}: $V < 0.1$ (liên kết không đáng kể); $0.1 \le V < 0.3$ (liên kết yếu đến trung bình); $V \ge 0.3$ (liên kết mạnh).
+\end{itemize}
+
+\subsection{\texorpdfstring{Cầu nối toán học quy đổi Cohen's $d$ sang Hệ số tương quan Point-Biserial $r$}{Cầu nối toán học quy đổi Cohen's d sang Hệ số tương quan Point-Biserial r}}
+Để so sánh công bằng giữa biến định lượng (đo bằng Cohen's $d$) và biến định tính (đo bằng Cramér's $V$), nghiên cứu áp dụng công thức quy đổi chuẩn hóa theo Cohen (1988)~\cite{cohen1988} sang độ lớn hệ số tương quan Point-Biserial $|r| \in [0, 1]$ (với $r \in [-1, 1]$):
+\begin{equation}
+|r| = \frac{|d|}{\sqrt{d^2 + \frac{1}{p(1 - p)}}}
+\end{equation}
+Với tỷ lệ lớp Not At-Risk $p = 15{,}385 / 32{,}593 \approx 0.472$, ta có hằng số quy đổi $\frac{1}{p(1 - p)} \approx 4.0125$.
+Nhờ đó, giá trị $d = 1.608$ của \texttt{active\_days} cho độ lớn tương quan $|r| \approx 0.626$ (tức $r \approx -0.626$ khi xét tương quan nghịch với nhãn nguy cơ \texttt{At-Risk = 1}), cao gấp hơn 4 lần biến nhân khẩu học liên kết mạnh nhất là \texttt{highest\_education} ($V = 0.1504$).
+
+\subsection{Kiểm định phi tham số và Hiệu chỉnh kiểm định bội}
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Kiểm định Mann-Whitney $U$ (So sánh 2 nhóm phi tham số)}~\cite{mann1947}:
+    Dựa trên phép xếp hạng thứ tự (ranks) trên toàn bộ mẫu gộp ($N = n_1 + n_2$), thống kê kiểm định $U$~\cite{mann1947} không đòi hỏi giả định phân phối chuẩn:
+    \begin{equation}
+    U_1 = n_1 n_2 + \frac{n_1(n_1 + 1)}{2} - R_1, \quad U_2 = n_1 n_2 - U_1, \quad U = \min(U_1, U_2)
+    \end{equation}
+    trong đó $R_1$ là tổng thứ hạng của nhóm 1 (\texttt{Not At-Risk}). Khi $n_1, n_2 > 20$, đại lượng $z = \frac{U - \mu_U}{\sigma_U}$ với $\mu_U = \frac{n_1 n_2}{2}$ và $\sigma_U = \sqrt{\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}$ tiệm cận chuẩn $N(0, 1)$.
+    \item \textbf{Kiểm định Kruskal-Wallis $H$ (So sánh $k \ge 3$ nhóm phi tham số)}~\cite{kruskal1952}:
+    Phiên bản phi tham số của One-Way ANOVA nhằm kiểm định sự đồng nhất phân bố giữa $k = 4$ nhóm kết quả học tập gốc~\cite{kruskal1952}:
+    \begin{equation}
+    H = \frac{12}{N(N + 1)} \sum_{j=1}^k \frac{R_j^2}{n_j} - 3(N + 1)
+    \end{equation}
+    với $R_j$ là tổng thứ hạng của nhóm thứ $j$ ($n_j$ mẫu), tuân theo phân phối $\chi^2$ với $k - 1 = 3$ bậc tự do.
+    \item \textbf{Hiệu chỉnh Bonferroni~\cite{dunn1961} \& Holm--Bonferroni Step-down~\cite{holm1979}}: Khi kiểm định đồng thời $m = 11$ biến liên tục, xác suất mắc ít nhất một sai lầm loại I (tích tụ dương tính giả) tăng theo công thức $1 - (1 - \alpha)^m \approx 43.1\%$. Nghiên cứu áp dụng đồng thời:
+    \begin{itemize}[itemsep=1pt]
+        \item \textit{Chuẩn Bonferroni}~\cite{dunn1961}: Đặt ngưỡng bác bỏ cố định nghiêm ngặt:
+        \begin{equation}
+        \alpha' = \frac{\alpha}{m} = \frac{0.05}{11} \approx 0.00454
+        \end{equation}
+        \item \textit{Thủ tục tuần tự Holm (Holm Step-down)}~\cite{holm1979}: Sắp xếp các giá trị $p$ theo thứ tự tăng dần $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$. Tại mỗi bước $k \in \{1, \dots, m\}$:
+        \begin{equation}
+        \text{Bác bỏ } H_{0,(k)} \iff p_{(k)} \le \frac{\alpha}{m - k + 1}
+        \end{equation}
+        Quy trình tiếp tục cho đến khi gặp giả thuyết đầu tiên không thỏa mãn thì dừng lại. Toàn bộ 11 biến của dự án đều đạt $p < 10^{-4} \ll \alpha'$, khẳng định ý nghĩa thống kê bền vững tuyệt đối.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Các chỉ số hành vi và nhận thức học tập đặc thù LMS (Khung Adapted SEDL + Context)}
+Nhằm chuyển hóa dữ liệu nhật ký vết click thô (Clickstream logs) và bản ghi học vụ thành các thông số định lượng phản ánh tiến trình nhận thức và thái độ học tập theo Khung lý thuyết \textbf{Adapted SEDL + Context} (Bergdahl et al., 2024~\cite{bergdahl2024} -- vận hành hóa 3 chiều gắn kết quan sát được \textit{Behavioural, Cognitive, Social} trên OULAD kết hợp \textit{Demographic \& Context}, do dữ liệu clickstream không có nhật ký tự báo cáo cho chiều \textit{Emotional}) kết hợp lý thuyết tự điều chỉnh học tập SRL (Zimmerman, 2000~\cite{zimmerman2000}), dự án định nghĩa và chuẩn hóa toán học 5 chỉ số cốt lõi:
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=2pt]
+    \item \textbf{Tỷ lệ hoàn thành nhiệm vụ đánh giá (\texttt{submission\_rate})}:
+    \begin{equation}
+    \text{submission\_rate} = \frac{\sum_{i=1}^{M_{\text{due}}} \mathbb{I}(\text{bài kiểm tra } i \text{ đã nộp})}{M_{\text{due}}}
+    \end{equation}
+    trong đó $M_{\text{due}}$ là tổng số lượng bài kiểm tra đã đến hạn nộp tính đến mốc thời gian khảo sát, và $\mathbb{I}(\cdot)$ là hàm chỉ báo nhận giá trị $1$ nếu sinh viên đã nộp bài.
+    \textit{Ý nghĩa sư phạm}: Thước đo trực tiếp phản ánh sự tuân thủ quy chế đào tạo (Academic Compliance) và cam kết học tập (Commitment). Việc bỏ nộp dù chỉ một bài kiểm tra đầu tiên (như \texttt{TMA1}) là chỉ dấu cảnh báo sớm rõ nét nhất của nguy cơ bỏ học giữa chừng.
+    \item \textbf{Mức độ chủ động thời gian / Nộp bài sớm (\texttt{avg\_days\_early})}:
+    \begin{equation}
+    \text{avg\_days\_early} = \frac{1}{|A_{\text{sub}}|} \sum_{i \in A_{\text{sub}}} (\text{date}_{\text{due}, i} - \text{date}_{\text{submitted}, i})
+    \end{equation}
+    trong đó $A_{\text{sub}}$ là tập các bài tập sinh viên đã nộp, $\text{date}_{\text{due}, i}$ là ngày hạn chót của bài kiểm tra $i$, và $\text{date}_{\text{submitted}, i}$ là ngày nộp bài thực tế.
+    \textit{Ý nghĩa \& Diễn giải}: Đại diện cho năng lực Tự điều chỉnh học tập (Self-Regulated Learning -- SRL). Giá trị dương ($\text{avg\_days\_early} > 0$) thể hiện tính chủ động và thói quen lập kế hoạch học tập chu đáo; giá trị âm phản ánh xu hướng trì hoãn học tập (Academic Procrastination) hoặc sự quá tải học thuật.
+    \item \textbf{Số ngày tích cực tương tác (\texttt{active\_days})}:
+    \begin{equation}
+    \text{active\_days} = \sum_{t=1}^{T} \mathbb{I}\left( \sum_{a \in \mathcal{A}} \text{clicks}(t, a) > 0 \right)
+    \end{equation}
+    trong đó $T$ là tổng số ngày quan sát, $\text{clicks}(t, a)$ là số lượt nhấp chuột vào tài nguyên học tập loại $a$ trong ngày $t$.
+    \textit{Ý nghĩa}: Đo lường sự bền bỉ, kiên trì (Grit) và thói quen phân bổ việc học đều đặn (Distributed Practice) thay vì học dồn cục bộ. Trong thực nghiệm OULAD, đây là đặc trưng có độ phân tách mạnh mẽ nhất giữa sinh viên đỗ và trượt ($d = 1.608$).
+    \item \textbf{Cường độ tương tác trong ngày hoạt động (\texttt{clicks\_per\_active\_day})}:
+    \begin{equation}
+    \text{clicks\_per\_active\_day} = \frac{\text{total\_clicks}}{\max(\text{active\_days}, 1)}
+    \end{equation}
+    \textit{Ý nghĩa}: Phân biệt giữa người học đều đặn có nhịp độ học tập ổn định (Steady Learners) và người học dồn ứ (Crammers -- dồn hàng nghìn lượt click vào 1--2 ngày ngay trước hạn nộp bài để đối phó).
+    \item \textbf{Tương tác chuẩn bị trước thềm khai giảng (\texttt{pre\_course\_clicks})}:
+    \begin{equation}
+    \text{pre\_course\_clicks} = \sum_{t < 0} \sum_{a \in \mathcal{A}} \text{clicks}(t, a)
+    \end{equation}
+    với $t < 0$ là các mốc thời gian trước ngày khai giảng chính thức của khóa học ($t = 0$).
+    \textit{Ý nghĩa}: Đo lường mức độ sẵn sàng học tập (Academic Readiness), động lực nội tại và sự chủ động nghiên cứu đề cương, tài nguyên nhập môn trước khi giảng viên bắt đầu giảng dạy.
+\end{itemize}
+
+\subsection{Các độ đo đánh giá mô hình học máy và Kiểm định McNemar}
+Để đánh giá toàn diện mô hình học máy trong bài toán phân loại cảnh báo sớm, các độ đo chuẩn mực được xác định như sau:
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=2pt]
+    \item \textbf{Ma trận nhầm lẫn (Confusion Matrix)}: Gồm 4 khả năng dự báo: True Positive (TP), False Positive (FP), True Negative (TN), False Negative (FN). Trong đó quy ước lớp dương tính ($1$) là sinh viên có nguy cơ học tập (\texttt{At-Risk} bao gồm \texttt{Fail} và \texttt{Withdrawn}), lớp âm tính ($0$) là sinh viên an toàn (\texttt{Not At-Risk} bao gồm \texttt{Distinction} và \texttt{Pass}).
+    \item \textbf{Accuracy, Precision, Recall và $F_1$-Score}:
+    \begin{equation}
+    \text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}, \quad \text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}
+    \end{equation}
+    \begin{equation}
+    \text{Recall (Độ bao phủ nguy cơ)} = \frac{\text{TP}}{\text{TP} + \text{FN}}, \quad F_1 = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+    \end{equation}
+    \item \textbf{Lý giải Sư phạm về Recall -- ``Chỉ số sinh mệnh'' trong Cảnh báo sớm}:
+    Trong giáo dục trực tuyến, chi phí sai số mang tính bất đối xứng nghiêm trọng (\textit{Asymmetric Misclassification Costs})~\cite{elkan2001,jayaprakash2014}:
+    \begin{itemize}[itemsep=2pt]
+        \item \textit{Bỏ sót sinh viên nguy cơ (False Negative -- FN)}: Đây là tổn thất sư phạm tồi tệ nhất. Sinh viên thực sự gặp khó khăn trong học tập hoặc có ý định bỏ học bị mô hình đánh giá nhầm là an toàn, dẫn đến việc không nhận được bất kỳ sự trợ giúp, nhắc nhở hay can thiệp kịp thời nào từ giảng viên và cố vấn học tập. Hậu quả trực tiếp là sinh viên trượt môn hoặc bỏ học vĩnh viễn, đánh mất thời gian, chi phí học phí và cơ hội học tập.
+        \item \textit{Cảnh báo nhầm sinh viên an toàn (False Positive -- FP)}: Mô hình dự báo một sinh viên có năng lực tốt vào diện có nguy cơ. Hậu quả thực tế chỉ là sinh viên đó nhận được một email nhắc nhở động viên từ hệ thống LMS hoặc một lời mời tư vấn ngắn từ cố vấn học tập. Sinh viên chỉ cần vài giây để xác nhận tình trạng tốt của mình, chi phí can thiệp gần như bằng $0$ và hoàn toàn không gây bất kỳ tác hại nào cho lộ trình học tập.
+    \end{itemize}
+    Vì vậy, \textbf{Recall được xác định là ``chỉ số sinh mệnh''} tối thượng: một hệ thống cảnh báo sớm bắt buộc phải tối đa hóa Recall (hạn chế tối đa FN) trong khi duy trì Precision ở mức chấp nhận được để tránh gây phiền hà quá mức cho ban quản trị.
+    \item \textbf{Diện tích dưới đường cong ROC (ROC-AUC)}~\cite{fawcett2006}: Đánh giá năng lực xếp hạng xác suất dự đoán của mô hình phân biệt giữa sinh viên an toàn và sinh viên nguy cơ trên toàn bộ các ngưỡng phân loại $\tau \in [0, 1]$:
+    \begin{equation}
+    \text{AUC} = \int_0^1 \text{TPR}(\text{FPR}^{-1}(t)) \, dt = P(S_{\text{pos}} > S_{\text{neg}})
+    \end{equation}
+    trong đó $S_{\text{pos}}$ và $S_{\text{neg}}$ lần lượt là điểm số dự báo (confidence score) của một mẫu dương tính (\texttt{At-Risk}) và một mẫu âm tính (\texttt{Not At-Risk}) được chọn ngẫu nhiên.
+    \item \textbf{Kiểm định McNemar (So sánh 2 mô hình phân loại trên cùng tập Test)}~\cite{mcnemar1947,dietterich1998}:
+    Để kiểm tra xem hai thuật toán phân loại có sự khác biệt có ý nghĩa thống kê về tỷ lệ phân loại sai hay không trên cùng một tập kiểm thử độc lập, ta lập bảng tiếp liên $2 \times 2$ của các trường hợp bất đồng (Discordant Pairs):
+    \begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|c|c|c|}
+    \hline
+     & \textbf{Mô hình B Đúng} & \textbf{Mô hình B Sai} \\
+    \hline
+    \textbf{Mô hình A Đúng} & $a$ (Cả hai cùng đúng) & $b$ (A đúng, B sai) \\
+    \hline
+    \textbf{Mô hình A Sai} & $c$ (A sai, B đúng) & $d$ (Cả hai cùng sai) \\
+    \hline
+    \end{tabular}
+    \end{table}
+    Thống kê kiểm định McNemar có hiệu chỉnh tính liên tục của Yates được tính bởi:
+    \begin{equation}
+    \chi^2 = \frac{(|b - c| - 1)^2}{b + c}, \quad df = 1
+    \end{equation}
+    Nếu giá trị $p > 0.05$, ta không thể bác bỏ giả thuyết $H_0: p_b = p_c$, khẳng định hai mô hình có hiệu năng phân loại tương đương nhau về mặt thống kê. Trong dự án, kiểm định này được áp dụng để chứng minh tính tương đương giữa mô hình gộp xác suất $4 \rightarrow 2$ và mô hình nhị phân $2$-class trực tiếp ($p > 0.40$).
+\end{itemize}
+
+\section{Phân tích khám phá dữ liệu (EDA) theo Khung lý thuyết SEDL}
+
+\subsection{Chiều Hành vi (Behavioural Engagement) -- Kiểm định Giả thuyết H1a (T3.1)}
+
+Bảng 2 thống kê các chỉ số hành vi theo 4 nhóm gốc và 2 nhóm nhị phân. Do phân bố số lượt click lệch phải rất mạnh (trung bình lớn hơn nhiều so với trung vị; ví dụ nhóm \texttt{Distinction} có trung bình 2,666.8 so với trung vị 1,896.0; nhóm \texttt{Withdrawn} có trung bình 314.0 so với trung vị 89.0), phân tích cần kết hợp đồng thời cả số đo xu hướng trung tâm (trung bình, trung vị) và độ phân tán (IQR):
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y r r r r r r r@{}}
+\toprule
+\textbf{Nhóm kết quả} & \textbf{Lượt ĐK} & \textbf{Mean Clicks} & \textbf{Median Clicks} & \textbf{IQR Clicks} & \textbf{Mean Days} & \textbf{Median Days} & \textbf{Clicks/Day} \\
+\midrule
+\texttt{Distinction} & 3,024 & 2,666.8 & 1,896.0 & 2,823.0 & 110.0 & 103.0 & 21.94 \\
+\texttt{Pass} & 12,361 & 1,921.8 & 1,343.0 & 1,885.0 & 87.0 & 78.0 & 20.46 \\
+\texttt{Fail} & 7,052 & 651.9 & 317.0 & 698.3 & 33.2 & 22.0 & 16.29 \\
+\texttt{Withdrawn} & 10,156 & 314.0 & 89.0 & 373.0 & 16.3 & 7.0 & 12.05 \\
+\midrule
+\textbf{Not At-Risk (0)} & \textbf{15,385} & \textbf{2,068.2} & \textbf{1,425.0} & -- & \textbf{91.6} & \textbf{82.0} & \textbf{20.76} \\
+\textbf{At-Risk (1)} & \textbf{17,208} & \textbf{452.4} & \textbf{175.0} & -- & \textbf{23.2} & \textbf{12.0} & \textbf{13.79} \\
+\bottomrule
+\end{tabularx}
+\caption{Thống kê phân bố lượt click (\texttt{total\_clicks}) và số ngày hoạt động (\texttt{active\_days}) theo kết quả học tập}
+\end{table}
+
+\begin{monobox}[Kết luận Giả thuyết H1a (Chiều Hành vi)]
+Dữ liệu thực nghiệm \textbf{ủng hộ mạnh mẽ Giả thuyết H1a}.
+
+\medskip
+\textbf{1. Quy mô mẫu.} $N = 32{,}593$ lượt đăng ký, ứng với 28,785 sinh viên duy nhất. Với mẫu lớn, phân tích tập trung vào \textbf{độ lớn hiệu ứng (Effect Size)} thay vì chỉ dựa vào ý nghĩa thống kê.
+
+\medskip
+\textbf{2. Kết quả chính.} Nhóm \texttt{Not At-Risk} vượt trội hơn nhóm \texttt{At-Risk} trên cả hai chỉ số:
+\begin{itemize}
+    \item \textbf{Số ngày hoạt động:} cao gấp \textbf{3.95 lần} (91.6 so với 23.2 ngày; Welch's $t = 140.71$, Cohen's $d = 1.608$).
+    \item \textbf{Số lượt click:} cao gấp \textbf{4.57 lần} (2,068.2 so với 452.4; $t = 93.96$, $d = 1.086$).
+    \item \textbf{Cường độ tương tác mỗi ngày truy cập:} $20.76$ so với $13.79$ click/ngày ($d = 0.585$).
+\end{itemize}
+Như vậy, nhóm \texttt{Not At-Risk} hơn cả về bề rộng thời gian (số ngày hoạt động) lẫn cường độ tương tác trong mỗi ngày truy cập.
+
+\end{monobox}
+
+\subsection{Chiều Nhận thức (Cognitive Engagement) \& Bài kiểm tra \texttt{TMA1} -- Kiểm định Giả thuyết H1b (T3.3)}
+
+Phần này phân tích hành vi nộp bài kiểm tra đầu tiên (\texttt{TMA1}), tỷ lệ nộp bài (\texttt{submission\_rate}), số ngày nộp trước hạn (\texttt{avg\_days\_early}) và sự chuẩn bị trước khai giảng (\texttt{pre\_course\_clicks}):
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l r c c Y@{}}
+\toprule
+\textbf{Phân nhóm kết quả \texttt{TMA1}} & \textbf{Lượt ĐK} & \textbf{Tỷ trọng mẫu} & \textbf{Tỷ lệ At-Risk (\%)} & \textbf{Đặc điểm quan sát} \\
+\midrule
+\textbf{Không nộp bài \texttt{TMA1}} & 8,167 & 25.06\% & \textbf{94.37\%} & Nguy cơ rất cao (94.37\%), với 74.3\% trong số này là Withdrawn (6,071 lượt ĐK) \\
+\textbf{Điểm \texttt{TMA1} $< 40$ (Yếu)} & 1,410 & 4.33\% & \textbf{62.62\%} & Tỷ lệ At-Risk 62.62\%, tương đương nhóm điểm 40--60 \\
+\textbf{Điểm \texttt{TMA1} $40 - 60$ (Trung bình)} & 3,093 & 9.49\% & \textbf{63.60\%} & Tỷ lệ At-Risk 63.60\%, mức nguy cơ cao cần cảnh báo \\
+\textbf{Điểm \texttt{TMA1} $60 - 75$ (Khá)} & 6,563 & 20.14\% & \textbf{43.70\%} & Tỷ lệ At-Risk 43.70\%, giảm gần 20 điểm \% so với nhóm $< 60$ \\
+\textbf{Điểm \texttt{TMA1} $75 - 100$ (Giỏi)} & 13,360 & 40.99\% & \textbf{28.32\%} & Tỷ lệ At-Risk thấp nhất (28.32\%), 71.7\% hoàn thành môn \\
+\bottomrule
+\end{tabularx}
+\caption{Phân tầng xác suất rơi vào nhóm \texttt{At-Risk} theo kết quả bài kiểm tra đầu tiên (\texttt{TMA1})}
+\end{table}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=2pt]
+    \item \textbf{Phân tầng rủi ro qua điểm số \texttt{TMA1}}: Lượt đăng ký không nộp \texttt{TMA1} ($n = 8{,}167$) có nguy cơ rơi vào \texttt{At-Risk} lên tới \textbf{94.37\%}. Khi có nộp bài, hai nhóm điểm $< 40$ ($62.62\%$) và $40 - 60$ ($63.60\%$) có tỷ lệ rủi ro tương đương nhau (chênh lệch $0.98$ điểm \% nằm trong sai số ngẫu nhiên), khẳng định mức điểm dưới 60 đều là tín hiệu nguy cơ cao. Tính chung trên 24,426 lượt đăng ký có nộp TMA1, tỷ lệ \texttt{At-Risk} chỉ còn \textbf{38.9\%}.
+    \item \textbf{Hành vi chuẩn bị trước khai giảng ($\text{date} < 0$)}: Có 23,809 lượt đăng ký ($73.05\%$) truy cập LMS trước ngày mở lớp (\texttt{pre\_course\_clicks} $> 0$). Nhóm này có tỷ lệ \texttt{At-Risk} là \textbf{44.66\%}, thấp hơn \textbf{30.19 điểm phần trăm} so với nhóm không truy cập trước khai giảng ($n = 8{,}784$, tỷ lệ \texttt{At-Risk} là \textbf{74.85\%}; $\chi^2 = 2{,}345.86, p < 0.0001$). Cần lưu ý phần lớn sinh viên rút môn trước ngày khai giảng thường chưa kịp phát sinh tương tác trên LMS.
+    \item \textbf{Tính kịp thời khi nộp bài (\texttt{avg\_days\_early})}: Biến này đo số ngày nộp trước hạn bình quân trên mọi bài nộp. Với nhóm \texttt{Not At-Risk}, do 99.98\% lượt ĐK có nộp bài ($15{,}382/15{,}385$), trung bình tập có nộp hay toàn mẫu đều đạt \textbf{14.11 ngày} (Distinction 17.95, Pass 13.17). Với nhóm \texttt{At-Risk}, trên 60.8\% lượt ĐK có nộp bài ($10{,}460/17{,}208$), mức nộp sớm trung bình là \textbf{8.73 ngày} (Fail 9.28, Withdrawn có nộp 8.06), tương ứng độ chênh lệch có ý nghĩa thống kê ($t = 15.57, d = 0.205, p < 10^{-4}$).
+\end{itemize}
+
+\begin{monobox}[Kết luận Giả thuyết H1b (Chiều Nhận thức)]
+Dữ liệu thực nghiệm \textbf{ủng hộ mạnh mẽ Giả thuyết H1b}.
+
+\medskip
+\textbf{1. Chỉ báo phân tách mạnh nhất: hành vi nộp bài \texttt{TMA1}.} Đây là chỉ báo phân tách mạnh nhất trong các biến phân loại:
+\begin{itemize}
+    \item \textbf{Kiểm định độc lập:} $\chi^2 = 7{,}554.53$, $p < 0.0001$, $V = 0.4814$.
+    \item \textbf{Điểm số:} \texttt{tma1\_score} (quy $0$ cho trường hợp không nộp) đạt $t = 112.74$, $d = 1.219$.
+\end{itemize}
+Lưu ý: việc điền 0 cho bài không nộp khiến chỉ số này phản ánh đồng thời cả hành vi nộp bài lẫn điểm số.
+
+\medskip
+\textbf{2. Các chỉ báo hỗ trợ.} Hai thói quen sau đều tương quan thuận với khả năng hoàn thành môn:
+\begin{itemize}
+    \item \textbf{Nộp bài sớm:} \texttt{avg\_days\_early}, $d = 0.205$ (tính trên tập sinh viên có nộp bài).
+    \item \textbf{Truy cập trước khai giảng:} biến liên tục số lượt click trước khai giảng (\texttt{pre\_course\_clicks}) đạt $d = 0.427$; xét theo trạng thái có/không truy cập trước khai giảng đạt $\chi^2 = 2{,}345.86$, $V = 0.2683$.
+\end{itemize}
+
+\end{monobox}
+
+\subsection{Phân tích chuỗi thời gian (Temporal Trends): Phân tách \texttt{Fail} và \texttt{Withdrawn} (T3.2)}
+
+Nhằm kiểm chứng giả thuyết về sự khác biệt hành vi giữa hai nhóm con thuộc nhãn \texttt{At-Risk} (\texttt{Fail} và \texttt{Withdrawn}), Bảng 4 theo dõi lượt click trung bình (Cohort Mean Clicks) và tỷ lệ sinh viên hoạt động (\% Active Students) từ Tuần $-1$ đến Tuần $27$ qua các mốc trọng yếu:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}l Z Z Z Z@{}}
+\toprule
+\textbf{Mốc tuần học} & \textbf{Distinction} & \textbf{Pass} & \textbf{Fail} & \textbf{Withdrawn} \\
+& \footnotesize(Clicks $|$ \%Active) & \footnotesize(Clicks $|$ \%Active) & \footnotesize(Clicks $|$ \%Active) & \footnotesize(Clicks $|$ \%Active) \\
+\midrule
+\textbf{Tuần $-1$} (Trước mở lớp) & 62.7 $|$ 80.3\% & 40.9 $|$ 73.2\% & 21.8 $|$ 55.0\% & 17.4 $|$ 43.9\% \\
+\textbf{Tuần $0$} (Khai giảng) & 113.6 $|$ 89.8\% & 81.1 $|$ 86.5\% & 44.7 $|$ 71.2\% & 34.7 $|$ 51.5\% \\
+\textbf{Tuần $2$} (Đỉnh đầu kỳ) & 117.9 $|$ 91.2\% & 92.4 $|$ 89.9\% & 55.7 $|$ 72.1\% & 40.9 $|$ 47.9\% \\
+\textbf{Tuần $4$} (Sau 1 tháng) & 87.4 $|$ 89.9\% & 65.0 $|$ 86.2\% & 32.1 $|$ 62.2\% & 20.8 $|$ 38.5\% \\
+\textbf{Tuần $9$} (\textbf{Mốc 25\%}) & \textbf{71.4 $|$ 85.9\%} & \textbf{48.1 $|$ 78.0\%} & \textbf{20.1 $|$ 44.0\%} & \textbf{10.9 $|$ 21.8\%} \\
+\textbf{Tuần $18$} (\textbf{Mốc 50\%}) & \textbf{80.6 $|$ 88.0\%} & \textbf{60.0 $|$ 82.1\%} & \textbf{16.2 $|$ 33.9\%} & \textbf{4.0 $|$ 9.8\%} \\
+\textbf{Tuần $27$} (\textbf{Mốc 75\%}) & 56.7 $|$ 82.6\% & 41.3 $|$ 71.4\% & 7.4 $|$ 19.7\% & 0.5 $|$ 2.3\% \\
+\bottomrule
+\end{tabularx}
+\caption{Diễn biến cường độ click và tỷ lệ sinh viên duy trì hoạt động qua các mốc thời gian khóa học}
+\end{table}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=2pt]
+    \item \textbf{Quỹ đạo nhóm \texttt{Withdrawn}}: Tỷ lệ sinh viên tương tác suy giảm rất nhanh sau Tuần 2 ($47.9\% \rightarrow 38.5\%$ ở Tuần 4 $\rightarrow 21.8\%$ ở Tuần 9). Tại mốc 25\% thời lượng (Tuần 9), chỉ còn \textbf{21.8\% sinh viên nhóm Withdrawn còn phát sinh tương tác trong tuần} (tương đương gần 4/5 không còn ghi nhận click). Dù nhiều sinh viên đã chính thức hủy môn trước mốc này, nhật ký hệ thống ghi nhận 1,279 lượt đăng ký (1,229 sinh viên) nhóm Withdrawn vẫn có tương tác sau ngày rút môn với tổng cộng 98,745 lượt click để tra cứu hoặc tải tài liệu.
+    \item \textbf{Quỹ đạo nhóm \texttt{Fail}}: Trong hai tuần đầu, $71.2\% - 72.1\%$ sinh viên \texttt{Fail} vẫn đăng nhập với lượng click đạt khoảng $55\% - 60\%$ so với nhóm \texttt{Pass}. Tuy nhiên, mức độ gắn kết suy giảm dần theo tiến trình học: đến mốc 25\% (Tuần 9) còn $44.0\%$ sinh viên hoạt động (lượng click bằng khoảng $41.8\%$ nhóm Pass); sang nửa sau khóa học (Tuần 18 và 27), tỷ lệ hoạt động giảm còn $33.9\%$ và $19.7\%$, với lượng tương tác chỉ bằng khoảng $27\%$ và $18\%$ so với nhóm \texttt{Pass}.
+\end{itemize}
+
+\subsection{Chiều Xã hội (Social Engagement -- \texttt{forumng}) -- Kiểm định Giả thuyết H1c (T3.4)}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}
+\toprule
+\textbf{Mức độ tương tác Diễn đàn (\texttt{clicks\_forumng})} & \textbf{Distinction} & \textbf{Pass} & \textbf{Fail} & \textbf{Withdrawn} & \textbf{Tổng At-Risk} \\
+\midrule
+\textbf{0 clicks} (Cô lập xã hội hoàn toàn) & 0.87\% & 6.04\% & 22.15\% & \textbf{70.94\%} & \textbf{93.09\%} \\
+\textbf{1 -- 20 clicks} (Tương tác xã hội thấp) & 3.64\% & 24.80\% & 33.37\% & 38.19\% & \textbf{71.56\%} \\
+\textbf{21 -- 100 clicks} (Tương tác trung bình) & 6.24\% & 38.75\% & 27.35\% & 27.66\% & \textbf{55.01\%} \\
+\textbf{$> 100$ clicks} (Tương tác tích cực) & 16.60\% & \textbf{56.69\%} & 14.62\% & \textbf{12.09\%} & \textbf{26.71\%} \\
+\bottomrule
+\end{tabularx}
+\caption{Phân bố kết quả học tập theo mức độ tham gia diễn đàn thảo luận (\texttt{forumng}) -- Kiểm định H1c}
+\end{table}
+
+\begin{monobox}[Kết luận Giả thuyết H1c (Chiều Xã hội)]
+Dữ liệu thực nghiệm \textbf{ủng hộ Giả thuyết H1c về mối tương quan giữa tương tác xã hội và kết quả học tập}.
+
+\medskip
+\textbf{1. Khác biệt giữa các nhóm.} Mức độ tương tác diễn đàn (\texttt{clicks\_forumng}) khác biệt có ý nghĩa thống kê cao:
+\begin{itemize}
+    \item \textbf{4 nhóm gốc:} One-way ANOVA cho $F(3, 32{,}589) = 1{,}238.15$, $p < 0.0001$.
+    \item \textbf{2 nhóm nhị phân:} Welch's $t = 53.23$, Cohen's $d = 0.618$ (hiệu ứng mức trung bình).
+\end{itemize}
+
+\medskip
+\textbf{2. Tỷ lệ rút môn theo mức tương tác.}
+\begin{itemize}
+    \item \textbf{Không tương tác diễn đàn:} tỷ lệ \texttt{Withdrawn} lên tới \textbf{70.94\%}; tổng tỷ lệ \texttt{At-Risk} là \textbf{93.09\%}.
+    \item \textbf{Thảo luận tích cực ($> 100$ clicks):} tỷ lệ \texttt{Withdrawn} chỉ còn \textbf{12.09\%}.
+\end{itemize}
+\end{monobox}
+
+\section{Kiểm định thống kê và đánh giá nhân khẩu học (T3.5, T3.6)}
+
+\subsection{Bảng tổng hợp kiểm định giả thuyết thống kê các biến liên tục (T3.6)}
+
+Tất cả 11 đặc trưng định lượng đại diện cho các chiều SEDL~\cite{bergdahl2024} đều được kiểm định tham số (Welch's $t$-test~\cite{welch1947} trên 2 nhóm, One-way ANOVA~\cite{fisher1925} trên 4 nhóm) cùng độ lớn hiệu ứng Cohen's $d$~\cite{cohen1988}.
+
+Do phân phối số lượt click trên LMS lệch phải mạnh (mean $\gg$ median), nghiên cứu đã đối chứng bằng kiểm định phi tham số (Mann--Whitney $U$~\cite{mann1947} cho 2 nhóm, Kruskal--Wallis $H$~\cite{kruskal1952} cho 4 nhóm); toàn bộ đều đạt $p < 0.0001$. Quy trình hiệu chỉnh kiểm định đa biến (Bonferroni~\cite{dunn1961} với $\alpha' = 0.05 / 11 \approx 0.0045$ và Holm step-down~\cite{holm1979}) xác nhận cả 11 biến số đều giữ vững ý nghĩa thống kê ($p < 10^{-4}$). Để kiểm soát hiện tượng 3,538 sinh viên đa đăng ký vi phạm giả định quan sát độc lập, kiểm tra độ nhạy chỉ giữ lượt đăng ký đầu tiên ($N = 28{,}785$) trên toàn bộ 18 biến EDA mở rộng xác nhận \textbf{18/18} kiểm định vẫn giữ vững ý nghĩa thống kê sau hiệu chỉnh Holm--Bonferroni ($\max p_{\text{Holm}} = 2.24\times 10^{-2}$) với độ lớn hiệu ứng ổn định (ví dụ \texttt{active\_days} $d = 1.58$ so với $1.61$, \texttt{total\_clicks} $d = 1.06$ so với $1.09$).
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y l r r r r r@{}}
+\toprule
+\textbf{Đặc trưng (Feature)} & \textbf{Chiều SEDL} & \textbf{Mean (0)} & \textbf{Mean (1)} & \textbf{Welch $t$} & \textbf{ANOVA $F$} & \textbf{Cohen's $d$} \\
+\midrule
+\texttt{submission\_rate}$^*$ & Behav/Cog & 0.96 & 0.27 & 262.40 & 27,871.0 & \textbf{2.782} \\
+\texttt{active\_days} & Behavioural & 91.56 & 23.21 & 140.71 & 7,781.2 & \textbf{1.608} \\
+\texttt{avg\_score}$^{*,\ddagger}$ & Cognitive & 78.58 & 38.93 & 142.19 & 8,342.0 & \textbf{1.508} \\
+\texttt{tma1\_score}$^\ddagger$ & Cognitive & 75.65 & 37.51 & 112.74 & 5,437.1 & \textbf{1.219} \\
+\texttt{total\_clicks} & Behavioural & 2,068.23 & 452.43 & 93.96 & 3,556.6 & \textbf{1.086} \\
+\texttt{clicks\_oucontent} & Cognitive & 598.47 & 116.19 & 71.03 & 1,944.6 & \textbf{0.823} \\
+\texttt{clicks\_quiz} & Cognitive & 364.68 & 79.66 & 58.09 & 1,348.3 & \textbf{0.672} \\
+\texttt{clicks\_forumng} & Social & 423.08 & 85.09 & 53.23 & 1,238.2 & \textbf{0.618} \\
+\texttt{clicks\_per\_active\_day} & Behavioural & 20.76 & 13.79 & 53.12 & 1,136.8 & \textbf{0.585} \\
+\texttt{avg\_days\_early}$^\dagger$ (phạt $-10$) & Cognitive & 13.44 & 2.06 & 45.04 & 795.1 & \textbf{0.502} \\
+\texttt{pre\_course\_clicks} & Behavioural & 94.41 & 40.42 & 37.43 & 611.6 & \textbf{0.427} \\
+\bottomrule
+\end{tabularx}
+\caption{Kết quả kiểm định thống kê Welch's $t$-test, One-way ANOVA và Cohen's $d$ (0: Not At-Risk, 1: At-Risk; toàn bộ $p < 10^{-4}$)}
+
+\vspace{0.15cm}
+\noindent\footnotesize\textit{Ghi chú}: Dấu ($^*$) chỉ các biến điểm số và số bài nộp tích lũy trực tiếp định nghĩa kết quả thi (gây rò rỉ nhãn~\cite{kaufman2012} nếu dùng sớm). Dấu ($^\ddagger$) chỉ các biến điểm số (\texttt{avg\_score}, \texttt{tma1\_score}) có gán $0$ điểm cho các lượt chưa nộp bài (ví dụ $8{,}167$ lượt không nộp \texttt{TMA1}), do đó chỉ số $d = 1.219$ của \texttt{tma1\_score} gộp cả hiệu ứng nộp bài lẫn điểm số. Dấu ($^\dagger$) chỉ biến \texttt{avg\_days\_early} có gán phạt $-10.0$ ngày trễ (đồng bộ chuẩn Tuần 4) cho toàn bộ $6{,}751$ lượt không nộp bài (gồm $6{,}748$ lượt thuộc nhóm At-Risk và 3 lượt thuộc nhóm Not At-Risk, đạt $t = 45.04, d = 0.502$); trên tập thực tế có nộp bài, chỉ số này đạt Mean(0) = 14.11, Mean(1) = 8.73 ($t = 15.57, d = 0.205$). Toàn bộ kiểm định đều đạt $p < 10^{-4}$ (chuẩn Bonferroni $\alpha' \approx 0.0045$~\cite{dunn1961} và Holm~\cite{holm1979}).
+\end{table}
+
+\subsection{\texorpdfstring{Kiểm định Chi-Square ($\chi^2$) và ảnh hưởng của Nhân khẩu học (T3.5)}{Kiểm định Chi-Square và ảnh hưởng của Nhân khẩu học (T3.5)}}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l r c c Y@{}}
+\toprule
+\textbf{Biến phân loại / Nhân khẩu học} & \textbf{Giá trị $\chi^2$} & \textbf{df} & \textbf{Cramér's $V$} & \textbf{Quy luật phân hóa tỷ lệ At-Risk} \\
+\midrule
+Trạng thái nộp bài \texttt{TMA1} & 7,554.53 & 1 & \textbf{0.4814} & Không nộp: 94.37\% vs Có nộp: 38.9\% \\
+Truy cập trước khai giảng (\texttt{pre\_course\_clicks} $> 0$) & 2,345.86 & 1 & \textbf{0.2683} & Không học sớm: 74.85\% vs Có học sớm: 44.66\% \\
+\texttt{highest\_education} (Học vấn) & 737.25 & 4 & \textbf{0.1504} & Không bằng cấp: 70.32\% $\rightarrow$ Sau ĐH: 34.50\% \\
+\texttt{imd\_band} (Kinh tế vùng IMD) & 721.97 & 10 & \textbf{0.1488} & Vùng nghèo 0-10\%: 64.84\% $\rightarrow$ 90-100\%: 42.47\% \\
+\texttt{age\_band} (Nhóm tuổi) & 154.22 & 2 & \textbf{0.0688} & Tuổi 0-35: 54.97\% $\rightarrow$ Tuổi $\ge 55$: 38.43\% \\
+\texttt{disability} (Khuyết tật) & 114.90 & 1 & \textbf{0.0594} & Có khuyết tật: 61.85\% vs Không: 51.82\% \\
+\texttt{gender} (Giới tính) & 16.30 & 1 & \textbf{0.0224} & Nam (M): 53.83\% vs Nữ (F): 51.59\% \\
+\bottomrule
+\end{tabularx}
+\caption{Kiểm định độc lập $\chi^2$ và hệ số liên kết Cramér's $V$ đối với biến mục tiêu \texttt{At-Risk}}
+\end{table}
+
+\begin{monobox}[Kết luận Giả thuyết H3a (Tương tác LMS vs Nhân khẩu học)]
+Dữ liệu thực nghiệm \textbf{ủng hộ bước đầu Giả thuyết H3a}.
+
+\medskip
+\textbf{1. Đặc trưng nhân khẩu học tĩnh.} Mức liên kết với nhãn \texttt{At-Risk} yếu: toàn bộ Cramér's $V \le 0.1504$.
+
+\medskip
+\textbf{2. Biến hành vi tương tác trực tiếp không điều kiện} (không tính biến rò rỉ kết quả thi).
+\begin{itemize}
+    \item \textbf{Khoảng hiệu ứng:} $d \in [0.43, 1.61]$.
+    \item \textbf{Quy đổi sang độ lớn tương quan:} $|r| = |d|/\sqrt{d^2 + 1/(pq)}$ với $1/(pq) \approx 4.01$, cho $|r| \in [0.21, 0.63]$ (tức $r \in [-0.63, -0.21]$ khi xét tương quan nghịch với nhãn \texttt{At-Risk = 1}).
+    \item \textbf{Cận dưới:} \texttt{pre\_course\_clicks}, $|r| \approx 0.21$ ($r \approx -0.21$).
+    \item \textbf{Cận trên:} \texttt{active\_days}, $|r| \approx 0.63$ ($r \approx -0.626$).
+\end{itemize}
+Các biến này phân hóa mạnh hơn biến nhân khẩu học cao nhất ($V = 0.15$).
+
+\medskip
+\textbf{3. Biến hành vi có điều kiện.} \texttt{avg\_days\_early} (chỉ tính trên người nộp bài) có $d = 0.205$, $|r| \approx 0.10$, tức lực liên kết thấp hơn các biến không điều kiện.
+\end{monobox}
+
+\section{Thực nghiệm mô hình đối chuẩn (Baseline): Chuyển cấu hình 4-class sang 2-class (T3.7)}
+
+\subsection{Thiết kế thực nghiệm đối chuẩn}
+
+Để thiết lập mốc đối chuẩn (baseline) đối chiếu với các công trình nghiên cứu trước đây trên tập dữ liệu OULAD (Kuzilek et al., 2017~\cite{kuzilek2017}; Hlosta et al., 2017~\cite{hlosta2017}; Jayaprakash et al., 2014~\cite{jayaprakash2014}), nghiên cứu triển khai 4 thuật toán học máy kinh điển qua thư viện Scikit-learn~\cite{pedregosa2011}: Logistic Regression~\cite{cox1958}, Decision Tree~\cite{breiman1984}, Random Forest~\cite{breiman2001} và Gradient Boosting~\cite{friedman2001}.
+
+Dữ liệu được phân chia theo phương pháp \textbf{Stratified Group Split (\texttt{StratifiedGroupKFold} 80/20 theo \texttt{id\_student})}~\cite{pedregosa2011} gồm 80\% huấn luyện (26,074 lượt đăng ký) và 20\% kiểm thử (6,519 lượt đăng ký), bảo đảm \textbf{0 sinh viên trùng lặp giữa Train và Test} và \textbf{loại bỏ hoàn toàn bài thi \texttt{Exam}} khỏi tập đặc trưng để chống rò rỉ dữ liệu~\cite{kaufman2012}. Các mô hình được huấn luyện với cấu hình tham số mặc định và cố định hạt giống sinh số ngẫu nhiên nhằm đảm bảo tính tái lập thực nghiệm.
+
+Bộ đặc trưng đầu vào gồm có: nhân khẩu học, tổng lượt click, số ngày học, lượt click theo nhóm tài nguyên học tập chủ lực (6 loại chính trên VLE), điểm số và số bài nộp quá trình (Coursework). Riêng ở các mốc cảnh báo sớm (25\% và 50\% thời lượng), toàn bộ dữ liệu chỉ được tính dồn đến đúng thời điểm cắt, nhằm tránh tuyệt đối việc rò rỉ thông tin từ tương lai. Thực nghiệm đối chuẩn này nhằm so sánh 3 cấu hình nhãn:
+\begin{enumerate}[leftmargin=*, itemsep=1pt, topsep=1pt]
+    \item \textbf{Cấu hình 4-class Đa lớp Gốc (4-Class Multiclass)}: Phân loại 4 nhãn kết quả gốc (\texttt{Distinction, Pass, Fail, Withdrawn}).
+    \item \textbf{Cấu hình 4-sang-2 Hậu nghiệm (Post-hoc Probability Aggregation)}: Huấn luyện mô hình 4 lớp, sau đó gộp xác suất dự đoán $P(\text{At-Risk}) = P(\text{Fail}) + P(\text{Withdrawn})$.
+    \item \textbf{Cấu hình 2-class Nhị phân Trực tiếp (Direct Binary Target)}: Huấn luyện trực tiếp trên 2 nhãn \texttt{0: Not At-Risk} (\texttt{Pass + Distinction}) và \texttt{1: At-Risk} (\texttt{Fail + Withdrawn}).
+\end{enumerate}
+
+\subsection{Kết quả đối sánh hiệu năng khi chuyển từ cấu hình 4-class sang 2-class}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}Y c c c c c c c c c@{}}
+\toprule
+\textbf{Mô hình Baseline} & \textbf{4-Cls Acc} & \textbf{Macro-F1} & \textbf{F1 (\texttt{Fail})} & \textbf{4$\rightarrow$2 F1} & \textbf{2-Cls Acc} & \textbf{2-Cls Prec} & \textbf{2-Cls Rec} & \textbf{F1 (At-Risk)} & \textbf{2-Cls AUC} \\
+\midrule
+Logistic Regression & 68.78\% & 59.60\% & 39.0\% & 89.6\% & \textbf{89.58\%} & 92.0\% & 87.86\% & \textbf{89.91\%} & 0.9588 \\
+Decision Tree & 68.98\% & 59.41\% & 35.4\% & 89.7\% & \textbf{90.60\%} & 95.2\% & 86.52\% & \textbf{90.67\%} & 0.9600 \\
+Random Forest & 70.26\% & 58.30\% & 40.4\% & 90.7\% & \textbf{91.18\%} & 95.2\% & 87.77\% & \textbf{91.31\%} & 0.9711 \\
+Gradient Boosting & 71.33\% & 63.60\% & 46.1\% & 91.7\% & \textbf{91.81\%} & 95.0\% & \textbf{89.13\%} & \textbf{91.99\%} & \textbf{0.9741} \\
+\bottomrule
+\end{tabularx}
+\caption{Đối sánh hiệu năng giữa cấu hình 4-class đa lớp gốc và cấu hình 2-class nhị phân (Group Split toàn khóa, 0 SV trùng, 0 bài thi \texttt{Exam})}
+\vspace{-0.15cm}
+\end{table}
+
+\textbf{Phân tích bản chất việc chuyển đổi từ bài toán 4 lớp sang 2 lớp}:
+
+Độ tăng Accuracy từ $71.33\%$ lên $91.81\%$ hay F1 lớp At-Risk đạt $91.99\%$ (so với Macro-F1 4 lớp là $63.60\%$) trên phép chia \textbf{Group Split sạch ($N = 6{,}519$ Test, 0 sinh viên trùng lặp)} \textbf{không phản ánh đột phá thuật toán}, mà là kết quả tất yếu khi đơn giản hóa không gian bài toán từ 4 nhãn xuống 2 nhãn nhị phân:
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=1pt]
+    \item Trong bài toán 4 lớp, sự nhầm lẫn tập trung rất mạnh giữa \texttt{Distinction $\leftrightarrow$ Pass} (cùng có cường độ học tập cao) và giữa \texttt{Fail $\leftrightarrow$ Withdrawn}, kéo F1 riêng của lớp \texttt{Fail} xuống chỉ còn $35.4\%$--$46.1\%$ (Random Forest đạt $40.4\%$ và Macro-F1 $58.30\%$).
+    \item Về mặt can thiệp sư phạm, sự nhầm lẫn nội bộ giữa \texttt{Distinction $\leftrightarrow$ Pass} (cùng nhóm an toàn) hoặc giữa \texttt{Fail $\leftrightarrow$ Withdrawn} (cùng nhóm rủi ro) không làm sai lệch quyết định hỗ trợ người học.
+\end{itemize}
+
+\textbf{So sánh công bằng trên cùng mục tiêu 2 lớp}: Đối chiếu giữa mô hình 4 lớp gộp xác suất hậu nghiệm $P(\text{At-Risk}) = P(\text{Fail}) + P(\text{Withdrawn})$ (ngưỡng 0.5, cột \textbf{4$\rightarrow$2 F1}: $89.6\%$--$91.7\%$) và mô hình huấn luyện nhị phân trực tiếp (cột \textbf{F1 (At-Risk)}: $89.91\%$--$91.99\%$), điểm F1 đạt mức tương đương với độ lệch $\le 0.97$ điểm phần trăm (hoàn toàn cùng xu hướng dưới kiểm định McNemar~\cite{mcnemar1947,dietterich1998} trên $6{,}519$ mẫu Group-Split). Do bộ đặc trưng toàn khóa chứa điểm số và bài nộp tích lũy, đối chuẩn ở mốc 25\% sẽ là căn cứ thực tế quyết định.
+
+\subsection{Kết quả đối chuẩn Cảnh báo sớm (Early Warning Snapshots: 25\%, 50\%, 100\% -- Group Split)}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}l Y c c c c c c c@{}}
+\toprule
+\textbf{Mốc dự đoán} & \textbf{Mô hình Baseline} & \textbf{4-Cls Acc} & \textbf{Macro-F1} & \textbf{2-Cls Acc} & \textbf{2-Cls Prec} & \textbf{2-Cls Recall} & \textbf{F1 (At-Risk)} & \textbf{ROC-AUC} \\
+\midrule
+\multirow{3}{*}{\textbf{25\% ($\sim$Tuần 9)}}
+ & Logistic Regression & 60.3\% & 48.1\% & 78.5\% & 82.8\% & 75.0\% & 78.7\% & 0.872 \\
+ & Random Forest & 61.2\% & 47.4\% & 80.2\% & 86.1\% & 74.6\% & 79.9\% & 0.885 \\
+ & Gradient Boosting & 61.4\% & 52.2\% & \textbf{80.4\%} & 85.3\% & \textbf{75.9\%} & \textbf{80.3\%} & \textbf{0.889} \\
+\midrule
+\multirow{3}{*}{\textbf{50\% ($\sim$Tuần 18)}}
+ & Logistic Regression & 63.7\% & 53.5\% & 83.6\% & 87.3\% & 80.6\% & 83.8\% & 0.914 \\
+ & Random Forest & 64.7\% & 52.2\% & 84.6\% & 89.8\% & 79.8\% & 84.5\% & 0.928 \\
+ & Gradient Boosting & 66.0\% & 57.2\% & \textbf{86.0\%} & 90.3\% & \textbf{82.3\%} & \textbf{86.1\%} & \textbf{0.934} \\
+\midrule
+\textbf{100\% (Cuối khóa)} & Gradient Boosting & 71.3\% & 63.6\% & \textbf{91.8\%} & 95.0\% & \textbf{89.1\%} & \textbf{92.0\%} & \textbf{0.974} \\
+\bottomrule
+\end{tabularx}
+\caption{Hiệu năng mô hình Baseline trong cấu hình 2-class tại các mốc thời gian cắt dữ liệu (Group Split)}
+\end{table}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=2pt]
+    \item \textbf{Rò rỉ mục tiêu (Target Leakage) ở mốc 100\%}: Kết quả ROC-AUC đạt $0.9741$ ở mốc 100\% (toàn khóa) chịu ảnh hưởng từ hiện tượng rò rỉ mục tiêu (target leakage)~\cite{kaufman2012} do sử dụng các biến tích lũy toàn khóa như tổng số bài nộp và điểm trung bình (dù đã loại bỏ bài thi \texttt{Exam}). Vì vậy, giá trị ứng dụng thực tế tập trung vào các mốc cảnh báo sớm (25\% và 50\%)~\cite{adnan2021,hlosta2017}, nơi dữ liệu tương lai được loại bỏ hoàn toàn.
+    \item \textbf{Hiệu năng cảnh báo sớm ở mốc 25\% và 50\%}: Tại \textbf{mốc 25\% thời lượng ($\sim$Tuần 9)} trên phép chia Group-Stratified sạch (0 sinh viên trùng lặp), mô hình Gradient Boosting~\cite{friedman2001} đạt \textbf{Recall = 75.9\%} và \textbf{ROC-AUC = 0.889}, đáp ứng sát ngưỡng tiêu chí $\text{Recall} \ge 75\%$ của \textbf{RQ2} trên \texttt{Full Cohort}. Tuy nhiên, hai mô hình Logistic Regression ($75.0\%$) và Random Forest ($74.6\%$) vẫn nằm sát biên, đồng thời kết quả \texttt{Full Cohort} chưa loại trừ nhóm sinh viên đã rút môn trước mốc cắt (nhận diện trực tiếp do có tổng tương tác bằng 0). Do đó, đề tài sẽ đánh giá lại nghiêm ngặt hơn trên \texttt{Dynamic Active Cohort} ở Tuần 5--7. Đến \textbf{mốc 50\% ($\sim$Tuần 18)}, Recall tăng lên \textbf{82.3\%} và ROC-AUC đạt \textbf{0.934}.
+    \item \textbf{Ý nghĩa của Group Split theo \texttt{id\_student}}: Việc chuyển sang \texttt{StratifiedGroupKFold} ngay từ vòng đối chuẩn EDA đã kiểm soát triệt để hiện tượng đa đăng ký của $3{,}538$ sinh viên, tạo chuẩn đối chiếu thống nhất với quy trình Tuần 4--8~\cite{kaufman2012}.
+\end{itemize}
+
+\section{Định hướng triển khai tuần 4}
+
+Kết quả EDA và thực nghiệm Baseline Tuần 3 là cơ sở trực tiếp để triển khai \textbf{Tuần 4 (Tiền xử lý dữ liệu chuyên sâu)}:
+\begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item Thiết lập quy trình xử lý giá trị khuyết thiếu chuẩn hóa (điền giá trị phổ biến nhất cho thiếu chỉ số kinh tế vùng \texttt{imd\_band}~\cite{dclg2015}, điền điểm bài không nộp và xử lý trường hợp rút môn trước mốc cắt dự đoán).
+    \item Xử lý ngoại lai (outliers) cho các biến tương tác lệch phải bằng biến đổi $\ln(1+x)$ kết hợp kỹ thuật Winsorizing~\cite{dixon1960} theo phân vị IQR~\cite{tukey1977}.
+    \item Phân chia dữ liệu \textbf{Group-Stratified Split (70\% Train / 15\% Validation / 15\% Test)} theo \texttt{id\_student}, bảo đảm chống rò rỉ dữ liệu~\cite{kaufman2012} cho 3,538 sinh viên đa đăng ký.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H.~Friedman, R.~A.~Olshen, and C.~J.~Stone (1984). \textit{Classification and Regression Trees}. Belmont, CA: Wadsworth International Group.
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{cohen1988}
+J.~Cohen (1988). \textit{Statistical Power Analysis for the Behavioral Sciences} (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.
+
+\bibitem{cox1958}
+D.~R.~Cox (1958). The regression analysis of binary sequences. \textit{Journal of the Royal Statistical Society: Series B (Methodological)}, 20(2), 215--242.
+
+\bibitem{cramer1946}
+H.~Cram\'er (1946). \textit{Mathematical Methods of Statistics}. Princeton, NJ: Princeton University Press.
+
+\bibitem{dclg2015}
+Department for Communities and Local Government (2015). \textit{The English Indices of Deprivation 2015: Statistical Release}. London, UK: UK Government.
+
+\bibitem{dietterich1998}
+T.~G.~Dietterich (1998). Approximate statistical tests for comparing supervised classification learning algorithms. \textit{Neural Computation}, 10(7), 1895--1923. DOI: \url{https://doi.org/10.1162/089976698300017197}
+
+\bibitem{dixon1960}
+W.~J.~Dixon (1960). Simplified estimation from censored normal samples. \textit{The Annals of Mathematical Statistics}, 31(4), 385--391.
+
+\bibitem{dunn1961}
+O.~J.~Dunn (1961). Multiple comparisons among means. \textit{Journal of the American Statistical Association}, 56, 52--64.
+
+\bibitem{elkan2001}
+C.~Elkan (2001). The foundations of cost-sensitive learning. In \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI '01)}, pp.~973--978.
+
+\bibitem{fawcett2006}
+T.~Fawcett (2006). An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8), 861--874. DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+
+\bibitem{fisher1925}
+R.~A.~Fisher (1925). \textit{Statistical Methods for Research Workers}. Edinburgh and London: Oliver and Boyd.
+
+\bibitem{friedman2001}
+J.~H.~Friedman (2001). Greedy function approximation: A gradient boosting machine. \textit{The Annals of Statistics}, 29(5), 1189--1232. DOI: \url{https://doi.org/10.1214/aos/1013203451}
+
+\bibitem{hlosta2017}
+M.~Hlosta, Z.~Zdrahal, and J.~Zendulka (2017). Ouroboros: Early identification of at-risk students without models based on legacy data. In \textit{Proceedings of the 7th International Learning Analytics \& Knowledge Conference (LAK '17)}, pp.~6--15. ACM. DOI: \url{https://doi.org/10.1145/3027385.3027449}
+
+\bibitem{holm1979}
+S.~Holm (1979). A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, 6(2), 65--70.
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{kruskal1952}
+W.~H.~Kruskal and W.~A.~Wallis (1952). Use of ranks in one-criterion variance analysis. \textit{Journal of the American Statistical Association}, 47(260), 583--621.
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{lin2013}
+M.~Lin, H.~C.~Lucas~Jr., and G.~Shmueli (2013). Too big to fail: Large samples and the $p$-value problem. \textit{Information Systems Research}, 24(4), 906--917. DOI: \url{https://doi.org/10.1287/isre.2013.0480}
+
+\bibitem{mann1947}
+H.~B.~Mann and D.~R.~Whitney (1947). On a test of whether one of two random variables is stochastically larger than the other. \textit{The Annals of Mathematical Statistics}, 18(1), 50--60.
+
+\bibitem{mcnemar1947}
+Q.~McNemar (1947). Note on the sampling error of the difference between correlated proportions or percentages. \textit{Psychometrika}, 12(2), 153--157. DOI: \url{https://doi.org/10.1007/BF02295996}
+
+\bibitem{pearson1900}
+K.~Pearson (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. \textit{Philosophical Magazine}, Series~5, 50(302), 157--175.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{tukey1977}
+J.~W.~Tukey (1977). \textit{Exploratory Data Analysis}. Reading, MA: Addison-Wesley.
+
+\bibitem{welch1947}
+B.~L.~Welch (1947). The generalization of `Student's' problem when several different population variances are involved. \textit{Biometrika}, 34(1--2), 28--35. DOI: \url{https://doi.org/10.1093/biomet/34.1-2.28}
+
+\bibitem{zimmerman2000}
+B.~J.~Zimmerman (2000). Attaining self-regulation: A social cognitive perspective. In M.~Boekaerts, P.~R.~Pintrich, and M.~Zeidner (Eds.), \textit{Handbook of Self-Regulation}, pp.~13--39. San Diego, CA: Academic Press.
+
+\end{thebibliography}
+
+\vspace{0.4cm}
+\begin{center}
+    \textbf{--- HẾT ---}
+\end{center}
+
+\end{document}

@@ -1,0 +1,45 @@
+================================================================================
+THÔNG TIN MÃ NGUỒN & LIÊN KẾT LƯU TRỮ (03_Code)
+================================================================================
+
+Đề tài      : Hệ thống Phân tích Dữ liệu Học tập LMS & Cảnh báo Sớm Sinh viên
+              (OULAD x SEDL) — Đồ án Project I
+Sinh viên   : Vũ Hoà Bình
+MSSV        : 202416137
+
+--------------------------------------------------------------------------------
+1. LIÊN KẾT REPOSITORY CHÍNH THỨC (GITHUB)
+--------------------------------------------------------------------------------
+GitHub Repository URL : https://github.com/vuhoabinh2416137/Project_I
+Git Remote (origin)   : https://github.com/vuhoabinh2416137/Project_I.git
+
+Lệnh sao chép mã nguồn (Clone):
+    git clone https://github.com/vuhoabinh2416137/Project_I.git
+
+--------------------------------------------------------------------------------
+2. LIÊN KẾT WEB DEMO TRỰC TUYẾN (STREAMLIT CLOUD — KHỐI DEMO)
+--------------------------------------------------------------------------------
+Live Web Demo URL     : https://lms-early-warning-xai.streamlit.app/
+
+--------------------------------------------------------------------------------
+3. LIÊN KẾT LƯU TRỮ DỰ PHÒNG (GOOGLE DRIVE)
+--------------------------------------------------------------------------------
+Google Drive Backup Link : [Chưa điền — Sinh viên bổ sung link Google Drive lưu toàn bộ bản nộp trước khi nộp ĐAMH]
+
+--------------------------------------------------------------------------------
+4. CẤU TRÚC THƯ MỤC TRONG 03_Code/
+--------------------------------------------------------------------------------
+03_Code/
+├── GitHub_Link.txt          # Tệp thông tin liên kết GitHub & Google Drive (tệp này)
+├── Source_Code/             # Mã nguồn thực nghiệm chuẩn Notebook-Only
+│   ├── README.md            # Hướng dẫn tổng quan, phương pháp & tái lập thí nghiệm
+│   ├── requirements.txt     # Danh sách thư viện Python (>= 3.10)
+│   ├── notebooks/           # Chuỗi 7 Jupyter Notebooks (01_data_loading .. 07_model_explanation)
+│   ├── models/              # Gói mô hình XGBoost 5-Fold 4 mốc & metadata
+│   ├── data/                # Dữ liệu gốc OULAD (raw/) và dữ liệu/kết quả đã xử lý (processed/)
+│   └── reports/figures/     # Hình vẽ phân tích trực quan (PNG)
+└── Web_Demo/                # Ứng dụng Web Demo chạy trên localhost (Streamlit)
+    ├── README.md            # Hướng dẫn cài đặt, khởi chạy & sử dụng chi tiết 3 Tab
+    ├── app.py               # Mã nguồn ứng dụng Streamlit (OULAD x SEDL, 5-Fold OOF + Exact TreeSHAP)
+    └── start.bat            # Script khởi chạy nhanh Streamlit trên Windows (port 8501)
+================================================================================

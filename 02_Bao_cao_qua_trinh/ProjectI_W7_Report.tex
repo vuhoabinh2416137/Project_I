@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\graphicspath{{../03_Code/Source_Code/reports/figures/}{../03_Code/Source_Code/}{../reports/figures/}{reports/figures/}{../}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 7}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.2mm, bottom=2.2mm
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 7}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Triển khai đồng bộ 5 Mô hình Baseline và 5 Mô hình Nâng cao theo giao thức 5-Fold Stratified Group Cross-Validation (gom nhóm \texttt{id\_student}, In-Fold Zero Data Leakage); kiểm định thống kê Paired $t$-test \& McNemar; tối ưu siêu tham số lồng Nested 5-Fold $\times$ 3-Fold kết hợp ngưỡng In-Fold $\tau^*_k$; thực nghiệm Cảnh báo Sớm (25\% $\rightarrow$ 100\%) và Phân loại 4-Class}\\[1cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 19 / 11 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.5cm}
+
+\tableofcontents
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+\newpage
+
+%======================================================================
+\section{Tổng quan tiến độ tuần 7}
+%======================================================================
+
+Bảng~\ref{tab:w7_progress} tổng hợp 8 nhiệm vụ nghiên cứu và triển khai đã hoàn thành trong Tuần 7:
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.3cm} Y >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai trong Tuần 7} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T7.1} & Thiết kế giao thức \textbf{5-Fold Stratified Group CV} (gom nhóm \texttt{id\_student}, 0 sinh viên trùng lặp giữa Train và Test ở 5/5 Fold) và quy trình tiền xử lý khép kín In-Fold trên nền tảng 114 biến mã hóa từ Tuần 6 & HOÀN THÀNH \\
+\textbf{T7.2} & Kiểm chứng thực nghiệm \textbf{Single Split vs. 5-Fold OOF CV} qua 5 seed ngẫu nhiên (1, 7, 42, 123, 2026) nhằm loại bỏ rủi ro ``ăn may'' (Recall dao động tới 2.77 điểm \% trên một lần chia đơn lẻ) & HOÀN THÀNH \\
+\textbf{T7.3} & Triển khai và đối chuẩn \textbf{5 Mô hình Baseline} (Logistic Regression, Random Forest, SVM, Decision Tree, KNN) qua 5-Fold CV trên cả 4 mốc (25\%--100\%) và phân tích sai số Out-of-Fold tại mốc trọng tâm 25\% ($N = 26{,}248$) & HOÀN THÀNH \\
+\textbf{T7.4} & Triển khai \textbf{5 Mô hình Nâng cao} (Ensemble / Stacking với \texttt{GroupKFold(3)} và meta-learner không trọng số hiệu chuẩn, CatBoost nguyên bản, XGBoost, LightGBM, MLP) trên cả 4 mốc (25\%--100\%); top 4 chiếm trọn thứ hạng đầu ROC-AUC qua cả 4 mốc & HOÀN THÀNH \\
+\textbf{T7.5} & Kiểm định ý nghĩa thống kê toàn diện qua \textbf{Paired $t$-test 5-Fold} trên cả 4 mốc (25\%--100\%) và \textbf{McNemar OOF Test} (mốc 25\% và 100\%) giữa 4 mô hình Tree-Boosting/Stacking và 2 Baseline mạnh nhất (Random Forest, Logistic Regression) & HOÀN THÀNH \\
+\textbf{T7.6} & Thực hiện \textbf{Nested 5-Fold $\times$ 3-Fold Hyperparameter Tuning} (\texttt{n\_iter=12}, chọn tham số đồng thuận bằng \texttt{inner\_cv\_roc\_auc}), hiệu chuẩn xác suất \texttt{XGBoost} (\texttt{scale\_pos\_weight=1.0}, Brier $= 0.1510$) và tối ưu ngưỡng \textbf{In-Fold $\tau^*_k$} vượt chuẩn Đề cương tại mốc 25\% & HOÀN THÀNH \\
+\textbf{T7.7} & Đánh giá \textbf{Early Prediction} qua 4 mốc ($25\% \rightarrow 50\% \rightarrow 75\% \rightarrow 100\%$) trên Dynamic Active \& Full Cohort ($N=32{,}593$), kiểm định tổng quát hóa \textbf{Temporal Out-of-Time (\texttt{2014J})} \& \textbf{Leave-One-Module-Out (LOMO)}, và phân loại đa lớp \textbf{4-Class} (\texttt{sample\_weight} cân bằng) & HOÀN THÀNH \\
+\textbf{T7.8} & Tuyển chọn và lưu trữ mô hình tối ưu (\textbf{XGBoost (Tuned)} 4 mốc đóng gói hoàn chỉnh kèm siêu dữ liệu), hoàn tất \textbf{20/20 kiểm thử tự động PASSED} và xuất 7 biểu đồ phân tích chuyên sâu & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ thực hiện các nhiệm vụ nghiên cứu trong Tuần 7.}
+\label{tab:w7_progress}
+\end{table}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Kiến trúc 5-Fold Stratified Group CV \& Chống Rò rỉ Sinh viên}
+%======================================================================
+
+Tuần 7 triển khai đồng bộ hệ thống mô hình Baseline và Mô hình Nâng cao trên nền tảng bộ dữ liệu lát cắt 114 chiều đã mã hóa từ Tuần 6 (gồm 84 biến số học, 3 biến thứ bậc, 24 biến nhị phân One-Hot và 3 biến chỉ báo khuyết thiếu dữ liệu). Điểm nâng cấp cốt lõi của Tuần 7 là chuẩn hóa dùng chung lớp tiền xử lý \texttt{OULAD5FoldCVEngine} (loại bỏ tên biến thừa, chặn ngoại lai $q_{99}$ cho 10 cột click thưa có $\text{IQR} = 0$~\cite{tukey1977}, áp dụng $\ln(1+x)$ đồng bộ cho cả 34 biến lệch phải và giữ nguyên dấu âm \texttt{clicks\_trend}) trong giao thức \textbf{5-Fold Stratified Group Cross-Validation} (\texttt{StratifiedGroupKFold} trong Scikit-learn~\cite{pedregosa2011}, có xáo trộn ngẫu nhiên với seed cố định) gom nhóm nghiêm ngặt theo \texttt{id\_student}. Tuân thủ quy tắc phòng tránh rò rỉ dữ liệu của Kaufman et al. (2012)~\cite{kaufman2012}, toàn bộ các bước phụ thuộc phân phối dữ liệu chỉ ước lượng tham số trên tập huấn luyện của từng phân vùng $k$ ($80\%$) trước khi biến đổi sang tập kiểm thử của phân vùng đó ($20\%$).
+
+Trong bộ dữ liệu OULAD~\cite{kuzilek2017}, cùng một sinh viên có thể đăng ký nhiều học phần hoặc thi lại giữa các kỳ. Nếu chia dữ liệu ngẫu nhiên theo dòng, mô hình sẽ học thuộc dấu vân tay nhân khẩu học và thói quen của sinh viên ở tập Train rồi gặp lại chính sinh viên đó ở tập Test~\cite{kaufman2012}. Giao thức 5-Fold của Tuần 7 khắc phục triệt để vấn đề này trên $N = 26{,}248$ lượt sinh viên đang bám lớp ở mốc 25\% (Dynamic Active Cohort, tỷ lệ At-Risk $= 41.39\%$), như tổng hợp trong Bảng~\ref{tab:fold_audit} và minh họa tại Hình~\ref{fig:31_cv_arch}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kiểm định Tính Cân bằng và Độc lập Sinh viên qua 5 Fold tại Mốc 25\% (Dynamic Active Cohort)}
+\label{tab:fold_audit}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{C{1.4cm} Z Z Z Z Z Z Z C{1.7cm}}
+\toprule
+\textbf{Fold ($k$)} & \textbf{Train} & \textbf{Test} & \textbf{Tỷ lệ} & \textbf{SV Train} & \textbf{SV Test} & \textbf{AR Train} & \textbf{AR Test} & \textbf{Trùng SV} \\
+\midrule
+Fold 1 & 20,997 & 5,251 & 20.01\% & 19,112 & 4,792 & 41.38\% & 41.40\% & \textbf{0} \\
+Fold 2 & 20,999 & 5,249 & 20.00\% & 19,122 & 4,782 & 41.39\% & 41.38\% & \textbf{0} \\
+Fold 3 & 20,999 & 5,249 & 20.00\% & 19,132 & 4,772 & 41.39\% & 41.38\% & \textbf{0} \\
+Fold 4 & 20,999 & 5,249 & 20.00\% & 19,127 & 4,777 & 41.39\% & 41.38\% & \textbf{0} \\
+Fold 5 & 20,998 & 5,250 & 20.00\% & 19,123 & 4,781 & 41.38\% & 41.39\% & \textbf{0} \\
+\midrule
+\textbf{Tổng OOF} & --- & \textbf{26,248} & \textbf{100.0\%} & --- & \textbf{23,904} & --- & \textbf{41.39\%} & \textbf{0 (5/5)} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{31_week7_5fold_cv_architecture_and_baseline_comparison.png}
+    \caption{Kiểm chứng phân chia 5 Fold cân bằng 20\% với 0\% trùng lặp sinh viên (A), so sánh hiệu năng 5 mô hình Baseline (B) và độ ổn định ROC-AUC qua từng Fold 1--5 (C).}
+    \label{fig:31_cv_arch}
+\end{figure}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+Khi kiểm nghiệm 5 seed chia đơn lẻ (1, 7, 42, 123, 2026), kết quả cho thấy biến động lớn do may rủi chọn mẫu Test:\nopagebreak[4]
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Logistic Regression:} Recall dao động từ $0.6960$ (seed 42) tới $0.7233$ (seed 1) --- chênh lệch \textbf{2.73 điểm \%}; F1 dao động $0.7095$--$0.7275$ (\textbf{1.80\%}); AUC dao động $0.8410$--$0.8498$ (\textbf{0.88\%}).
+    \item \textbf{Random Forest:} Recall dao động từ $0.6601$ (seed 42, 123) tới $0.6878$ (seed 1) --- chênh lệch \textbf{2.77 điểm \%}; F1 dao động $0.7021$--$0.7198$ (\textbf{1.77\%}); AUC dao động $0.8409$--$0.8489$ (\textbf{0.80\%}).
+\end{itemize}
+So với giá trị trung bình 5-Fold (Logistic Regression Recall $= 0.7137 \pm 0.0104$; Random Forest Recall $= 0.6743 \pm 0.0092$), một phép chia đơn lẻ có thể làm sai lệch đáng kể đánh giá năng lực thực của mô hình.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{5 Mô hình Baseline \& Phân tích Lỗi Out-of-Fold}
+%======================================================================
+
+\subsection{\texorpdfstring{Hiệu năng 5-Fold CV của 5 Mô hình Baseline (Mốc 25\% Dynamic Active, $\tau = 0.50$)}{Hiệu năng 5-Fold CV của 5 Mô hình Baseline (Mốc 25\%, tau = 0.50)}}
+
+Bảng~\ref{tab:baseline_5fold} tổng hợp kết quả chuẩn 5-Fold của 5 mô hình cơ bản triển khai bằng Scikit-learn~\cite{pedregosa2011}: Logistic Regression~\cite{cox1958}, Random Forest~\cite{breiman2001}, Support Vector Machine (SVM)~\cite{cortes1995}, Decision Tree~\cite{breiman1984} và $k$-Nearest Neighbors (KNN)~\cite{cover1967}, đánh giá trên ROC-AUC~\cite{fawcett2006} và PR-AUC~\cite{davis2006}. Tại ngưỡng xác suất mặc định $\tau = 0.50$, ba mô hình đạt ROC-AUC cao nhất được tuyển chọn vào Top 3 Baseline gồm \textbf{Logistic Regression}, \textbf{Random Forest} và \textbf{SVM}. Tuy nhiên, chưa một mô hình Baseline nào đạt chỉ tiêu cảnh báo sớm $\text{Recall} \ge 0.75$ tại mốc 25\%.
+
+\begin{table}[!htbp]
+\centering
+\caption{Bảng Đối sánh 5 Mô hình Baseline tại Mốc 25\% Dynamic Active ($\tau = 0.50$, Mean $\pm$ SD)}
+\label{tab:baseline_5fold}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{C{0.65cm} L{2.45cm} Z Z Z Z Z Z C{0.9cm}}
+\toprule
+\textbf{Hạng} & \textbf{Mô hình Baseline} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Fit (s)} \\
+\midrule
+1 & Logistic Regression & 0.7706$\pm$0.0067 & 0.7271$\pm$0.0100 & \textbf{0.7137$\pm$0.0104} & \textbf{0.7203$\pm$0.0078} & \textbf{0.8445$\pm$0.0026} & \textbf{0.8234$\pm$0.0056} & 0.967 \\
+2 & Random Forest & \textbf{0.7732$\pm$0.0043} & 0.7520$\pm$0.0078 & 0.6743$\pm$0.0092 & 0.7110$\pm$0.0057 & 0.8416$\pm$0.0046 & 0.8200$\pm$0.0061 & 1.524 \\
+3 & SVM & 0.7519$\pm$0.0083 & \textbf{0.8554$\pm$0.0079} & 0.4821$\pm$0.0220 & 0.6164$\pm$0.0185 & 0.8188$\pm$0.0045 & 0.7973$\pm$0.0058 & 3.955 \\
+4 & Decision Tree & 0.7376$\pm$0.0081 & 0.6923$\pm$0.0153 & 0.6603$\pm$0.0288 & 0.6755$\pm$0.0129 & 0.8108$\pm$0.0061 & 0.7795$\pm$0.0076 & 0.611 \\
+5 & KNN & 0.7553$\pm$0.0045 & 0.8014$\pm$0.0101 & 0.5436$\pm$0.0148 & 0.6477$\pm$0.0096 & 0.8065$\pm$0.0060 & 0.7858$\pm$0.0073 & 0.502 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+Chi tiết ROC-AUC / Recall / F1 qua từng Fold 1--5 của 2 Baseline dẫn đầu:\nopagebreak[4]
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Logistic Regression:} AUC $= 0.8429$, $0.8416$, $0.8439$, $0.8480$, $0.8461$; Recall $= 0.6960$, $0.7233$, $0.7169$, $0.7164$, $0.7161$; F1 $= 0.7095$, $0.7260$, $0.7149$, $0.7281$, $0.7230$.
+    \item \textbf{Random Forest:} AUC $= 0.8422$, $0.8357$, $0.8422$, $0.8483$, $0.8395$; Recall $= 0.6601$, $0.6786$, $0.6846$, $0.6768$, $0.6714$; F1 $= 0.7021$, $0.7104$, $0.7137$, $0.7174$, $0.7115$.
+\end{itemize}
+
+\FloatBarrier
+
+Bên cạnh phân tích chuyên sâu tại mốc sớm 25\%, Bảng~\ref{tab:baseline_4snaps} mở rộng kết quả 5-Fold CV của cả 5 mô hình Baseline qua toàn bộ 4 mốc cắt thời lượng khóa học ($25\% \rightarrow 50\% \rightarrow 75\% \rightarrow 100\%$) trên Dynamic Active Cohort ($\tau = 0.50$). Khi thông tin học tập tích lũy đầy dần về cuối khóa, năng lực phân tách của tất cả các mô hình Baseline đều tăng mạnh (ROC-AUC của Random Forest tăng từ $0.8416$ ở 25\% lên $0.9042$, $0.9441$ và $0.9635$ ở 100\%), trong đó Logistic Regression giữ Recall cao nhất nhóm Baseline ở cả 4 mốc ($0.7137 \rightarrow 0.8612$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Diễn biến 5-Fold CV của 5 Mô hình Baseline qua 4 Mốc Thời gian ($\tau = 0.50$, Dynamic Active Cohort)}
+\label{tab:baseline_4snaps}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{L{2.65cm} C{1.45cm} C{1.45cm} C{1.45cm} C{1.45cm} C{1.45cm} C{1.45cm} C{1.45cm} Z}
+\toprule
+\multirow{2}{*}{\textbf{Mô hình Baseline}} & \multicolumn{2}{c}{\textbf{Mốc 25\% ($N=26{,}248$)}} & \multicolumn{2}{c}{\textbf{Mốc 50\% ($N=24{,}601$)}} & \multicolumn{2}{c}{\textbf{Mốc 75\% ($N=23{,}159$)}} & \multicolumn{2}{c}{\textbf{Mốc 100\% ($N=22{,}522$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & \textbf{ROC-AUC} & \textbf{F1 / Rec} & \textbf{ROC-AUC} & \textbf{F1 / Rec} & \textbf{ROC-AUC} & \textbf{F1 / Rec} & \textbf{ROC-AUC} & \textbf{F1 / Rec} \\
+\midrule
+Logistic Regression & \textbf{0.8445} & \textbf{0.720}/\textbf{0.714} & \textbf{0.9049} & \textbf{0.778}/\textbf{0.782} & 0.9424 & 0.819/\textbf{0.832} & 0.9619 & 0.852/\textbf{0.861} \\
+Random Forest & 0.8416 & 0.711/0.674 & 0.9042 & 0.776/0.745 & \textbf{0.9441} & \textbf{0.827}/0.801 & \textbf{0.9635} & \textbf{0.862}/0.828 \\
+SVM & 0.8188 & 0.616/0.482 & 0.8875 & 0.741/0.645 & 0.9357 & 0.803/0.716 & 0.9584 & 0.834/0.725 \\
+Decision Tree & 0.8108 & 0.676/0.660 & 0.8798 & 0.755/0.748 & 0.9262 & 0.805/0.819 & 0.9459 & 0.830/0.846 \\
+KNN & 0.8065 & 0.648/0.544 & 0.8759 & 0.715/0.604 & 0.9206 & 0.774/0.662 & 0.9433 & 0.820/0.709 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Các giá trị là trung bình 5-Fold Test tại ngưỡng mặc định $\tau = 0.50$; cột F1 / Rec thể hiện F1-Score và Recall At-Risk làm tròn 3 chữ số thập phân.}
+\end{table}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Phân tích Sai số Out-of-Fold (OOF Error Analysis)}
+
+\Needspace{5\baselineskip}
+Tổng hợp $26{,}248$ dự đoán độc lập Out-of-Fold (minh họa trực quan tại Hình~\ref{fig:32_baseline_cm} và Hình~\ref{fig:33_baseline_roc}) làm rõ nguyên nhân mô hình bỏ sót nguy cơ ở giai đoạn đầu khóa:\nopagebreak[4]
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Phân bổ Lỗi:} Logistic Regression đạt $\text{TP} = 7{,}753$, $\text{FN} = 3{,}110$ (gồm $1{,}875$ \texttt{Fail} và $1{,}235$ \texttt{Withdrawn}), $\text{TN} = 12{,}474$, $\text{FP} = 2{,}911$ ($2{,}804$ \texttt{Pass} $+$ $107$ \texttt{Distinction}). Random Forest có $\text{FN} = 3{,}538$ ($2{,}153$ \texttt{Fail} $+$ $1{,}385$ \texttt{Withdrawn}) và $\text{FP} = 2{,}416$ ($2{,}320$ \texttt{Pass} $+$ $96$ \texttt{Distinction}). SVM ở $\tau=0.50$ quá thận trọng nên bỏ sót tới $5{,}626$ sinh viên.
+    \item \textbf{Chân dung nhóm Bị bỏ sót (False Negative):} Những sinh viên bị bỏ sót tại mốc 25\% có hành vi ban đầu tích cực gần tương đương nhóm an toàn (nhóm bị Logistic Regression bỏ sót đạt trung bình $660.1$ clicks, $29.5$ ngày học, $\text{submission\_\allowbreak rate} = 0.930$, $\text{days\_\allowbreak since\_\allowbreak last\_\allowbreak activity} = 3.49$ ngày; nhóm bị Random Forest bỏ sót đạt $654.5$ clicks, $29.2$ ngày học, $\text{submission\_\allowbreak rate} = 0.926$, vắng $4.06$ ngày). Đây là nhóm sinh viên chỉ bắt đầu sa sút ở nửa sau khóa học, minh chứng sự cần thiết của các mốc theo dõi $50\%$--$100\%$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{32_week7_baseline_oof_confusion_matrices.png}
+    \caption{Ma trận Nhầm lẫn Out-of-Fold trên toàn bộ $26{,}248$ sinh viên của 5 mô hình Baseline và biểu đồ so sánh lỗi bỏ sót (FN) với cảnh báo nhầm (FP).}
+    \label{fig:32_baseline_cm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{33_week7_baseline_roc_and_pr_curves_5fold.png}
+    \caption{Đường cong ROC OOF (A) và Precision-Recall OOF (B) của 5 mô hình Baseline tại mốc 25\% Dynamic Active Cohort.}
+    \label{fig:33_baseline_roc}
+\end{figure}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{5 Mô hình Nâng cao \& Kiểm định Ý nghĩa Thống kê}
+%======================================================================
+
+\subsection{\texorpdfstring{Đối sánh Toàn diện 10 Mô hình trên 5-Fold CV (Mốc 25\% Dynamic Active, $\tau = 0.50$)}{Đối sánh Toàn diện 10 Mô hình trên 5-Fold CV (Mốc 25\%, tau = 0.50)}}
+
+Nghiên cứu tiếp tục triển khai 5 mô hình nâng cao: XGBoost~\cite{chen2016}, LightGBM~\cite{ke2017}, CatBoost nguyên bản~\cite{prokhorenkova2018}, mạng nơ-ron đa tầng (MLP)~\cite{rumelhart1986} và mô hình kết hợp đa tầng (Ensemble / Stacking)~\cite{wolpert1992}, đối sánh toàn diện với 5 mô hình Baseline trong Bảng~\ref{tab:10_models} và Hình~\ref{fig:34_benchmark}. Nhằm triệt tiêu hoàn toàn rò rỉ sinh viên đa môn trong quá trình tạo đặc trưng meta-level, kiến trúc Stacking dùng \textbf{\texttt{GroupKFold(n\_splits=3)} theo \texttt{id\_student}} trên dữ liệu đã xáo trộn ngẫu nhiên và \texttt{LogisticRegression} meta-learner \textbf{không đặt trọng số kép} (giúp cải thiện Brier Score từ $0.1564$ xuống $0.1521$), đưa Ensemble / Stacking giữ vững hạng \#1 ROC-AUC ($0.8494 \pm 0.0036$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Bảng Xếp hạng Toàn diện 10 Mô hình (5 Baseline + 5 Advanced) tại Mốc 25\% Dynamic Active ($\tau = 0.50$)}
+\label{tab:10_models}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{C{0.72cm} L{2.7cm} C{1.3cm} Z Z Z Z Z}
+\toprule
+\textbf{Hạng} & \textbf{Mô hình} & \textbf{Nhóm} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
+\midrule
+1 & \textbf{Ensemble / Stacking} & Adv & \textbf{0.7671$\pm$0.0081} & 0.6736$\pm$0.0133 & 0.7172$\pm$0.0083 & \textbf{0.8494$\pm$0.0036} & \textbf{0.8291$\pm$0.0047} \\
+2 & \textbf{CatBoost} & Adv & 0.7327$\pm$0.0104 & \textbf{0.7148$\pm$0.0084} & \textbf{0.7236$\pm$0.0069} & 0.8489$\pm$0.0035 & 0.8283$\pm$0.0044 \\
+3 & \textbf{XGBoost} & Adv & 0.7363$\pm$0.0094 & 0.7058$\pm$0.0127 & 0.7206$\pm$0.0077 & 0.8477$\pm$0.0031 & 0.8279$\pm$0.0048 \\
+4 & \textbf{LightGBM} & Adv & 0.7333$\pm$0.0087 & 0.7099$\pm$0.0070 & 0.7214$\pm$0.0044 & 0.8471$\pm$0.0028 & 0.8273$\pm$0.0034 \\
+5 & Logistic Regression & Base & 0.7271$\pm$0.0100 & 0.7137$\pm$0.0104 & 0.7203$\pm$0.0078 & 0.8445$\pm$0.0026 & 0.8234$\pm$0.0056 \\
+6 & Random Forest & Base & 0.7520$\pm$0.0078 & 0.6743$\pm$0.0092 & 0.7110$\pm$0.0057 & 0.8416$\pm$0.0046 & 0.8200$\pm$0.0061 \\
+7 & Neural Network (MLP) & Adv & 0.7671$\pm$0.0160 & 0.6537$\pm$0.0160 & 0.7057$\pm$0.0106 & 0.8412$\pm$0.0040 & 0.8207$\pm$0.0071 \\
+8 & SVM & Base & \textbf{0.8554$\pm$0.0079} & 0.4821$\pm$0.0220 & 0.6164$\pm$0.0185 & 0.8188$\pm$0.0045 & 0.7973$\pm$0.0058 \\
+9 & Decision Tree & Base & 0.6923$\pm$0.0153 & 0.6603$\pm$0.0288 & 0.6755$\pm$0.0129 & 0.8108$\pm$0.0061 & 0.7795$\pm$0.0076 \\
+10 & KNN & Base & 0.8014$\pm$0.0101 & 0.5436$\pm$0.0148 & 0.6477$\pm$0.0096 & 0.8065$\pm$0.0060 & 0.7858$\pm$0.0073 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{34_week7_baseline_vs_advanced_5fold_benchmark.png}
+    \caption{Xếp hạng 10 mô hình (5 Baseline vs 5 Advanced) theo 5-Fold Test ROC-AUC (A) và PR-AUC / F1-Score tại mốc 25\% Dynamic Active Cohort (B).}
+    \label{fig:34_benchmark}
+\end{figure}
+
+\FloatBarrier
+Để kiểm chứng tính nhất quán xuyên suốt toàn khóa học, Bảng~\ref{tab:10_models_4snaps} và Hình~\ref{fig:37_10models_4snaps} mở rộng đối chuẩn của toàn bộ 10 mô hình (ở ngưỡng mặc định $\tau = 0.50$) trên cả 4 mốc cắt $25\% \rightarrow 50\% \rightarrow 75\% \rightarrow 100\%$ thuộc Dynamic Active Cohort. Ở mọi mốc tiến độ, 4 mô hình Tree-Boosting và Stacking luôn chiếm trọn 4 vị trí dẫn đầu về ROC-AUC: tại mốc 25\% dẫn đầu là Ensemble / Stacking ($0.8494$), tại mốc 50\% và 75\% là CatBoost ($0.9082$ và $0.9458$), và tại mốc 100\% là Ensemble / Stacking cùng LightGBM ($0.9653$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Đối sánh Toàn diện 10 Mô hình qua cả 4 Mốc Thời gian ($\tau = 0.50$, Dynamic Active Cohort)}
+\label{tab:10_models_4snaps}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{L{2.65cm} C{1.15cm} C{1.27cm} C{1.27cm} C{1.27cm} C{1.27cm} C{1.27cm} C{1.27cm} C{1.27cm} Z}
+\toprule
+\multirow{2}{*}{\textbf{Mô hình}} & \multirow{2}{*}{\textbf{Nhóm}} & \multicolumn{2}{c}{\textbf{Mốc 25\%}} & \multicolumn{2}{c}{\textbf{Mốc 50\%}} & \multicolumn{2}{c}{\textbf{Mốc 75\%}} & \multicolumn{2}{c}{\textbf{Mốc 100\%}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & \textbf{AUC} & \textbf{F1} & \textbf{AUC} & \textbf{F1} & \textbf{AUC} & \textbf{F1} & \textbf{AUC} & \textbf{F1} \\
+\midrule
+\textbf{Ensemble / Stacking} & Adv & \textbf{0.8494} & 0.7172 & 0.9073 & \textbf{0.7810} & 0.9456 & \textbf{0.8289} & \textbf{0.9653} & 0.8642 \\
+\textbf{CatBoost} & Adv & 0.8489 & \textbf{0.7236} & \textbf{0.9082} & 0.7806 & \textbf{0.9458} & 0.8258 & 0.9652 & 0.8581 \\
+\textbf{XGBoost} & Adv & 0.8477 & 0.7206 & 0.9057 & 0.7801 & 0.9453 & 0.8272 & 0.9652 & \textbf{0.8644} \\
+\textbf{LightGBM} & Adv & 0.8471 & 0.7214 & 0.9057 & 0.7799 & 0.9452 & 0.8269 & \textbf{0.9653} & 0.8607 \\
+Random Forest & Base & 0.8416 & 0.7110 & 0.9042 & 0.7758 & 0.9441 & 0.8274 & 0.9635 & 0.8623 \\
+Logistic Regression & Base & 0.8445 & 0.7203 & 0.9049 & 0.7779 & 0.9424 & 0.8185 & 0.9619 & 0.8520 \\
+Neural Network (MLP) & Adv & 0.8412 & 0.7057 & 0.8996 & 0.7653 & 0.9401 & 0.8186 & 0.9611 & 0.8554 \\
+SVM & Base & 0.8188 & 0.6164 & 0.8875 & 0.7407 & 0.9357 & 0.8034 & 0.9584 & 0.8337 \\
+Decision Tree & Base & 0.8108 & 0.6755 & 0.8798 & 0.7552 & 0.9262 & 0.8054 & 0.9459 & 0.8304 \\
+KNN & Base & 0.8065 & 0.6477 & 0.8759 & 0.7152 & 0.9206 & 0.7744 & 0.9433 & 0.8199 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Thứ tự mô hình sắp xếp theo giá trị trung bình ROC-AUC 5-Fold qua 4 mốc giảm dần; toàn bộ các chỉ số được đánh giá tại ngưỡng mặc định $\tau = 0.50$.}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{37_week7_10models_4milestones_benchmark.png}
+    \caption{Tiến hóa 5-Fold Test ROC-AUC của 10 mô hình qua 4 mốc 25\%--100\% (A) và Heatmap F1-Score ($\tau = 0.50$) trên Dynamic Active Cohort (B).}
+    \label{fig:37_10models_4snaps}
+\end{figure}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{\texorpdfstring{Kiểm định Thống kê (Paired $t$-test 5-Fold \& McNemar OOF Test)}{Kiểm định Thống kê (Paired t-test 5-Fold và McNemar OOF Test)}}
+
+Để xác nhận mức cải thiện của nhóm mô hình nâng cao không phải do biến động ngẫu nhiên của phép chia dữ liệu, nghiên cứu áp dụng đồng thời hai kiểm định đối sánh cặp theo khuyến nghị của Dietterich (1998)~\cite{dietterich1998}:
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{Paired $t$-test 5-Fold:} Kiểm định $t$ bắt cặp trên hiệu số các chỉ số ($\Delta\text{AUC}$, $\Delta\text{F1}$) qua cùng $K = 5$ phân vùng kiểm thử độc lập ($df = 4$), nhằm đánh giá tính ổn định của chênh lệch hiệu năng theo từng phân vùng.
+    \item \textbf{Kiểm định McNemar trên tập Out-of-Fold (ký hiệu $\text{McN.}$)~\cite{mcnemar1947,dietterich1998}:} Là kiểm định phi tham số trên bảng tần số chéo $2\times 2$ đối với cặp dự đoán nhị phân (tại ngưỡng mặc định $\tau = 0.50$) của hai mô hình trên cùng tập mẫu Out-of-Fold ($N = 26{,}248$ tại mốc 25\% và $N = 22{,}522$ tại mốc 100\%). Gọi $n_{01}$ là số trường hợp mô hình cơ sở $A$ dự đoán sai nhưng mô hình nâng cao $B$ dự đoán đúng, và $n_{10}$ là số trường hợp $A$ dự đoán đúng nhưng $B$ dự đoán sai. Dưới giả thuyết không $H_0$ rằng hai mô hình có tỷ lệ sai số tương đương, thống kê kiểm định McNemar có hiệu chỉnh liên tục được xác định bởi~\cite{dietterich1998}:
+    \[
+        \chi^2_{\text{McN.}} = \frac{\left(|n_{01} - n_{10}| - 1\right)^2}{n_{01} + n_{10}} \;\dot{\sim}\; \chi^2_1
+    \]
+    với trị số $p_{\text{McN.}}$ tính từ phân phối $\chi^2$ bậc tự do $df = 1$. Do chỉ xét quyết định cứng tại một ngưỡng cắt cố định ($\tau = 0.50$), kiểm định McNemar đóng vai trò bổ trợ cho Paired $t$-test trên đường cong xếp hạng xác suất ROC-AUC.
+\end{itemize}
+
+Bảng~\ref{tab:stat_tests} và Bảng~\ref{tab:stat_tests_4snaps} tổng hợp kết quả kiểm định Paired $t$-test và McNemar OOF Test giữa 4 mô hình Tree-Boosting/Stacking và hai Baseline mạnh nhất:
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả Kiểm định Ý nghĩa Thống kê giữa Nhóm Nâng cao và Hai Baseline Mạnh nhất (Mốc 25\%)}
+\label{tab:stat_tests}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{L{3.9cm} R{1.3cm} R{1.7cm} R{1.3cm} R{1.7cm} R{1.4cm} Z}
+\toprule
+\textbf{Cặp Đối sánh} & \textbf{$\Delta$AUC} & \textbf{$p$ (AUC)} & \textbf{$\Delta$F1} & \textbf{$p$ (F1)} & \textbf{$\chi^2$ McN.} & \textbf{$p_{\text{McN.}}$} \\
+\midrule
+Stacking vs. Random Forest & +0.0078 & \textbf{0.000117} & +0.0062 & \textbf{0.024120} & \textbf{30.6945} & \textbf{3.02e-08} \\
+Stacking vs. Logistic Reg & +0.0049 & \textbf{0.009822} & $-0.0031$ & 0.099315 & \textbf{30.1152} & \textbf{4.07e-08} \\
+CatBoost vs. Random Forest & +0.0074 & \textbf{0.000289} & +0.0126 & \textbf{0.004232} & 0.2756 & 0.599583 \\
+CatBoost vs. Logistic Reg & +0.0044 & \textbf{0.013532} & +0.0033 & 0.151529 & \textbf{4.0865} & \textbf{0.043226} \\
+XGBoost vs. Random Forest & +0.0061 & \textbf{0.001645} & +0.0096 & \textbf{0.011953} & 0.0531 & 0.817838 \\
+XGBoost vs. Logistic Reg & +0.0032 & \textbf{0.007321} & +0.0003 & 0.897827 & 2.6828 & 0.101437 \\
+LightGBM vs. Random Forest & +0.0055 & \textbf{0.010379} & +0.0103 & \textbf{0.017313} & 0.0047 & 0.945129 \\
+LightGBM vs. Logistic Reg & +0.0026 & 0.067971 & +0.0011 & 0.717138 & 1.7706 & 0.183306 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} $\Delta\text{AUC}, \Delta\text{F1}$ và trị số $p$ tương ứng tính từ Paired $t$-test 5-Fold; $\chi^2\text{ McN.}$ và $p_{\text{McN.}}$ là thống kê và trị số $p$ của kiểm định McNemar OOF trên $26{,}248$ dự đoán nhị phân tại $\tau = 0.50$. Giá trị in đậm biểu thị có ý nghĩa thống kê ($p < 0.05$).}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Kiểm định Paired $t$-test 5-Fold ($\Delta\text{AUC}$ và Trị số $p$) qua 4 Mốc Thời gian}
+\label{tab:stat_tests_4snaps}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{L{3.55cm} C{1.15cm} C{1.15cm} C{1.15cm} C{1.15cm} C{1.15cm} C{1.15cm} C{1.15cm} Z}
+\toprule
+\multirow{2}{*}{\textbf{Cặp Đối sánh}} & \multicolumn{2}{c}{\textbf{Mốc 25\%}} & \multicolumn{2}{c}{\textbf{Mốc 50\%}} & \multicolumn{2}{c}{\textbf{Mốc 75\%}} & \multicolumn{2}{c}{\textbf{Mốc 100\%}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & \textbf{$\Delta$AUC} & \textbf{$p$ (AUC)} & \textbf{$\Delta$AUC} & \textbf{$p$ (AUC)} & \textbf{$\Delta$AUC} & \textbf{$p$ (AUC)} & \textbf{$\Delta$AUC} & \textbf{$p$ (AUC)} \\
+\midrule
+Stacking vs. Random Forest & +0.0078 & \textbf{0.0001} & +0.0031 & \textbf{0.0000} & +0.0015 & \textbf{0.0002} & +0.0018 & \textbf{0.0036} \\
+Stacking vs. Logistic Reg & +0.0049 & \textbf{0.0098} & +0.0024 & \textbf{0.0318} & +0.0032 & \textbf{0.0007} & +0.0034 & \textbf{0.0003} \\
+CatBoost vs. Random Forest & +0.0074 & \textbf{0.0003} & +0.0040 & \textbf{0.0005} & +0.0017 & \textbf{0.0088} & +0.0017 & \textbf{0.0365} \\
+CatBoost vs. Logistic Reg & +0.0044 & \textbf{0.0135} & +0.0033 & \textbf{0.0077} & +0.0035 & \textbf{0.0039} & +0.0033 & \textbf{0.0015} \\
+XGBoost vs. Random Forest & +0.0061 & \textbf{0.0016} & +0.0016 & 0.1014 & +0.0011 & \textbf{0.0372} & +0.0017 & 0.0705 \\
+XGBoost vs. Logistic Reg & +0.0032 & \textbf{0.0073} & +0.0009 & 0.1942 & +0.0029 & \textbf{0.0000} & +0.0033 & \textbf{0.0010} \\
+LightGBM vs. Random Forest & +0.0055 & \textbf{0.0104} & +0.0016 & 0.0531 & +0.0011 & 0.1307 & +0.0018 & 0.0676 \\
+LightGBM vs. Logistic Reg & +0.0026 & 0.0680 & +0.0009 & 0.2676 & +0.0028 & \textbf{0.0002} & +0.0034 & \textbf{0.0022} \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} Giá trị $p$ in đậm biểu thị khác biệt có ý nghĩa thống kê ($p < 0.05$); tại mốc 50\% Stacking vs. Random Forest đạt $p = 2.6\times 10^{-5}$, tại 75\% XGBoost vs. Logistic Regression đạt $p = 1.0\times 10^{-5}$. Tại mốc 100\%, kiểm định McNemar OOF ghi nhận Ensemble / Stacking ($\chi^2 = 69.35, p = 8.25\times 10^{-17}$), XGBoost ($\chi^2 = 52.61, p = 4.08\times 10^{-13}$) và LightGBM ($\chi^2 = 30.87, p = 2.76\times 10^{-8}$) so với Logistic Regression, cùng CatBoost vs. Random Forest ($\chi^2 = 26.85, p = 2.20\times 10^{-7}$).}
+\end{table}
+
+\FloatBarrier
+Trên toàn bộ 32 cặp đối sánh qua 4 mốc thời gian, 4 mô hình Tree-Boosting và Stacking luôn giữ $\Delta\text{AUC} > 0$ so với hai Baseline mạnh nhất; riêng Stacking và CatBoost vượt trội có ý nghĩa thống kê trên ROC-AUC ở cả 4 mốc ($p \le 0.0365$).
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{\texorpdfstring{Nested 5-Fold Tuning, Early Prediction (25\%--100\%) \& 4-Class}{Nested 5-Fold Tuning, Early Prediction (25--100\%) và 4-Class}}
+%======================================================================
+
+\subsection{\texorpdfstring{Nested 5-Fold $\times$ 3-Fold Tuning, Hiệu chuẩn Xác suất và Ngưỡng In-Fold $\tau^*_k$}{Nested 5-Fold x 3-Fold Tuning, Hiệu chuẩn và Ngưỡng In-Fold}}
+
+Nhằm tìm kiếm siêu tham số tối ưu và ngưỡng $\tau^*_k$ đạt mục tiêu học nhạy chi phí $\text{Recall} \ge 0.75$~\cite{jayaprakash2014,elkan2001} mà không chạm tới dữ liệu Test, vòng lặp Nested Tuning (theo giao thức Nested Cross-Validation của Varma \& Simon, 2006~\cite{varma2006}, với 3 phân vùng phân tầng theo nhóm sinh viên bên trong tập huấn luyện của từng phân vùng $k$, \texttt{n\_iter=12} ứng viên mỗi phân vùng, chọn bộ tham số đồng thuận hoàn toàn bằng \texttt{inner\_cv\_roc\_auc} để bảo đảm Zero Test Leakage~\cite{kaufman2012}) thu được kết quả trên mốc 25\% (Dynamic Active Cohort):\nopagebreak[4]
+\begin{itemize}[leftmargin=6mm, itemsep=1.5pt]
+    \item \textbf{CatBoost (Tối ưu riêng từng phân vùng):} Recall tăng từ $0.7148$ (ở $\tau = 0.50$) lên $\mathbf{0.7776 \pm 0.0076}$ ($\bar{\tau}^*_k = 0.426$), $\text{F1} = 0.7269 \pm 0.0072$, $\text{ROC-AUC} = 0.8489 \pm 0.0040$, $\text{Brier} = 0.1547$.
+    \item \textbf{XGBoost (Hiệu chuẩn xác suất \texttt{scale\_pos\_weight=1.0}):} Recall tăng từ $0.6440$ ($\tau = 0.50$) lên $\mathbf{0.7667 \pm 0.0122}$ ($\bar{\tau}^*_k = 0.352$), $\text{F1} = 0.7240 \pm 0.0060$, $\text{ROC-AUC} = 0.8481 \pm 0.0037$, $\text{PR-AUC} = \mathbf{0.8285}$.
+    \item \textbf{LightGBM (Tối ưu riêng từng phân vùng):} Recall tăng từ $0.7117$ (ở $\tau = 0.50$) lên $\mathbf{0.7794 \pm 0.0192}$ ($\bar{\tau}^*_k = 0.420$), $\text{F1} = 0.7255 \pm 0.0049$, $\text{ROC-AUC} = 0.8475 \pm 0.0034$, $\text{Brier} = 0.1549$.
+\end{itemize}
+
+Bộ siêu tham số đồng thuận của mô hình \textbf{XGBoost (Tuned)} (chọn tại Fold 2 có \texttt{inner\_cv\_roc\_auc} cao nhất $= 0.8481$, bảo đảm không chạm outer Test fold) được tuyển chọn làm mô hình cây đơn giải thích hiệu chuẩn tốt nhất cho Tuần 8: \texttt{subsample} $= 0.8$, điều chuẩn $L_2$ (\texttt{reg\_lambda}) $= 3.0$, \texttt{n\_estimators} $= 220$, \texttt{min\_child\_weight} $= 1$, độ sâu cây \texttt{max\_depth} $= 5$, \texttt{learning\_rate} $= 0.03$, \texttt{colsample\_bytree} $= 0.75$ và \texttt{scale\_pos\_weight} $= 1.0$.
+
+\Needspace{6\baselineskip}
+\subsection{\texorpdfstring{Tiến hóa Dự báo Sớm qua 4 Mốc Thời gian (25\% $\rightarrow$ 50\% $\rightarrow$ 75\% $\rightarrow$ 100\%)}{Tiến hóa Dự báo Sớm qua 4 Mốc Thời gian (25\% -> 100\%)}}
+
+Bảng~\ref{tab:early_pred} và Hình~\ref{fig:35_early} trình bày diễn biến hiệu năng của 4 kiến trúc hàng đầu khi sử dụng bộ siêu tham số đồng thuận và tối ưu ngưỡng $\tau^*_k$ trong từng phân vùng qua 4 lát cắt thời gian~\cite{adnan2021}:
+
+\begin{table}[!htbp]
+\centering
+\caption{Hiệu năng 5-Fold CV với Tham số Đồng thuận và Ngưỡng In-Fold $\tau^*_k$ qua 4 Mốc (Dynamic Active Cohort)}
+\label{tab:early_pred}
+{\scriptsize\setlength{\tabcolsep}{1.2pt}
+\begin{tabularx}{\textwidth}{@{}C{0.74cm} L{2.90cm} C{0.68cm} Z C{1.82cm} Z C{1.82cm} Z Z@{}}
+\toprule
+\textbf{Mốc} & \textbf{Mô hình (Tuned + $\tau^*_k$)} & \textbf{$\bar{\tau}^*_k$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} \\
+\midrule
+\multirow{4}{*}{\textbf{25\%}} & Ensemble / Stacking & 0.324 & 0.6770 & \textbf{0.7833$\pm$0.0394} & \textbf{0.7250} & \textbf{0.8490$\pm$0.0040} & \textbf{0.8291} & 0.1519 \\
+& \textbf{XGBoost (Tuned)} & 0.344 & \textbf{0.6803} & 0.7750$\pm$0.0161 & 0.7244 & 0.8485$\pm$0.0043 & 0.8288 & \textbf{0.1510} \\
+& CatBoost / HistGBM & 0.422 & 0.6766 & 0.7814$\pm$0.0252 & 0.7247 & 0.8484$\pm$0.0036 & 0.8280 & 0.1548 \\
+& LightGBM & 0.418 & 0.6758 & 0.7796$\pm$0.0217 & 0.7237 & 0.8478$\pm$0.0036 & 0.8277 & 0.1549 \\
+\midrule
+\multirow{4}{*}{\textbf{50\%}} & CatBoost / HistGBM & 0.516 & \textbf{0.7911} & 0.7716$\pm$0.0074 & \textbf{0.7811} & \textbf{0.9075$\pm$0.0020} & \textbf{0.8862} & 0.1146 \\
+& Ensemble / Stacking & 0.392 & 0.7881 & 0.7746$\pm$0.0188 & 0.7808 & 0.9072$\pm$0.0025 & 0.8861 & 0.1128 \\
+& \textbf{XGBoost (Tuned)} & 0.354 & 0.7704 & \textbf{0.7894$\pm$0.0094} & 0.7796 & 0.9070$\pm$0.0026 & 0.8861 & \textbf{0.1111} \\
+& LightGBM & 0.500 & 0.7787 & 0.7779$\pm$0.0173 & 0.7778 & 0.9063$\pm$0.0021 & 0.8852 & 0.1149 \\
+\midrule
+\multirow{4}{*}{\textbf{75\%}} & \textbf{XGBoost (Tuned)} & 0.428 & 0.8666 & 0.7914$\pm$0.0304 & 0.8264 & \textbf{0.9460$\pm$0.0018} & \textbf{0.9249} & \textbf{0.0782} \\
+& Ensemble / Stacking & 0.472 & 0.8647 & 0.7973$\pm$0.0275 & \textbf{0.8288} & 0.9456$\pm$0.0017 & 0.9246 & 0.0803 \\
+& CatBoost / HistGBM & 0.566 & 0.8475 & \textbf{0.8066$\pm$0.0114} & 0.8264 & 0.9456$\pm$0.0020 & 0.9241 & 0.0825 \\
+& LightGBM & 0.600 & \textbf{0.8675} & 0.7899$\pm$0.0268 & 0.8263 & 0.9453$\pm$0.0022 & 0.9239 & 0.0824 \\
+\midrule
+\multirow{4}{*}{\textbf{100\%}} & \textbf{XGBoost (Tuned)} & 0.402 & 0.8992 & \textbf{0.8338$\pm$0.0298} & 0.8646 & \textbf{0.9656$\pm$0.0011} & \textbf{0.9487} & \textbf{0.0586} \\
+& LightGBM & 0.644 & \textbf{0.9238} & 0.8131$\pm$0.0151 & 0.8648 & 0.9653$\pm$0.0013 & 0.9482 & 0.0628 \\
+& Ensemble / Stacking & 0.482 & 0.9041 & 0.8311$\pm$0.0231 & \textbf{0.8657} & 0.9653$\pm$0.0012 & 0.9484 & 0.0609 \\
+& CatBoost / HistGBM & 0.600 & 0.9042 & 0.8306$\pm$0.0261 & 0.8653 & 0.9651$\pm$0.0014 & 0.9480 & 0.0623 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Trên Full Cohort ($N = 32{,}593$), nhóm mô hình Tree-Boosting tinh chỉnh đạt ROC-AUC từ $0.9019$--$0.9022$ (25\%) lên $0.9491$--$0.9498$ (50\%), $0.9742$--$0.9744$ (75\%) và $0.9844$--$0.9846$ (100\%), với $\text{Recall} = 0.8149$--$0.8221$ ngay từ mốc 25\%.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{35_week7_early_prediction_5fold_progression_25_50_75_100.png}
+    \caption{Tiến hóa ROC-AUC Early Prediction qua 4 mốc 25\%--100\% (A) và bước nhảy Recall/F1 nhờ tối ưu ngưỡng In-Fold $\tau^*_k$ (B).}
+    \label{fig:35_early}
+\end{figure}
+
+\FloatBarrier
+\Needspace{7\baselineskip}
+\subsection{\texorpdfstring{Kiểm định Tổng quát hóa Temporal Out-of-Time (\texttt{2014J}) \& Cross-Module (LOMO)}{Kiểm định Tổng quát hóa Temporal Out-of-Time (2014J) và LOMO}}
+
+Để kiểm chứng khả năng triển khai trên học kỳ tương lai và môn học mới hoàn toàn (\textbf{0 sinh viên trùng lặp} giữa Train và Test), Bảng~\ref{tab:oot_lomo} tổng hợp kết quả hai kiểm định với \textbf{XGBoost (Tuned)}:
+
+\begin{table}[H]
+\centering
+\caption{Kiểm định Tổng quát hóa Out-of-Time (\texttt{2014J}) và Cross-Module LOMO (XGBoost Tuned)}
+\label{tab:oot_lomo}
+{\scriptsize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{@{}L{3.15cm} R{0.90cm} C{0.96cm} C{0.65cm} Z Z Z Z Z Z@{}}
+\toprule
+\textbf{Kiểm định / Tập Test} & \textbf{$N_{\text{te}}$} & \textbf{At-Risk} & \textbf{$\tau$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{A. Temporal Out-of-Time (\texttt{2013B + 2013J + 2014B} $\rightarrow$ \texttt{2014J})}} \\
+\midrule
+Mốc 25\% (\texttt{2014J}) & 8{,}753 & 37.66\% & 0.34 & 0.6148 & 0.7573 & 0.6786 & 0.8218 & 0.7746 & 0.1599 \\
+Mốc 50\% (\texttt{2014J}) & 8{,}160 & 33.12\% & 0.31 & 0.6330 & \textbf{0.8110} & \textbf{0.7110} & \textbf{0.8807} & \textbf{0.8365} & \textbf{0.1228} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{B. Cross-Module Leave-One-Module-Out (LOMO trên 7 học phần \texttt{AAA}--\texttt{GGG}, Mốc 25\%)}} \\
+\midrule
+Học phần \texttt{AAA} & 698 & 23.93\% & 0.35 & 0.3297 & 0.9042 & 0.4832 & 0.8012 & 0.6133 & 0.2030 \\
+Học phần \texttt{BBB} & 6{,}207 & 39.52\% & 0.37 & 0.5668 & 0.8027 & 0.6644 & 0.8043 & 0.7782 & 0.1771 \\
+Học phần \texttt{CCC} & 3{,}191 & 47.41\% & 0.32 & 0.5102 & 0.9762 & 0.6701 & 0.8252 & 0.8377 & 0.1992 \\
+Học phần \texttt{DDD} & 4{,}993 & 47.73\% & 0.35 & 0.8094 & 0.6630 & \textbf{0.7290} & 0.8531 & \textbf{0.8574} & 0.1706 \\
+Học phần \texttt{EEE} & 2{,}471 & 33.23\% & 0.34 & \textbf{0.8894} & 0.4994 & 0.6396 & \textbf{0.8602} & 0.8097 & \textbf{0.1520} \\
+Học phần \texttt{FFF} & 6{,}290 & 42.00\% & 0.34 & 0.8197 & 0.5988 & 0.6920 & 0.8482 & 0.8295 & 0.1723 \\
+Học phần \texttt{GGG} & 2{,}398 & 36.86\% & 0.37 & 0.3746 & \textbf{0.9966} & 0.5445 & 0.7618 & 0.6952 & 0.3877 \\
+\midrule
+\textbf{Trung bình (7 môn)} & --- & --- & --- & --- & \textbf{0.7773} & 0.6318 & \textbf{0.8220} & 0.7744 & 0.2088 \\
+\bottomrule
+\end{tabularx}}
+\vspace{1mm}
+\parbox{\textwidth}{\scriptsize\textit{Ghi chú:} OOT \texttt{2014J} đã loại SV học lại khỏi Train ($1{,}181$ SV tại 25\%, $934$ SV tại 50\%); tại $\tau=0.50$, Recall giảm còn $0.6019$ (25\%) và $0.6748$ (50\%). Tại LOMO, $\tau$ là ngưỡng hiệu chuẩn nội bộ từ 6 học phần còn lại.}
+\end{table}
+
+\Needspace{7\baselineskip}
+Từ Bảng~\ref{tab:oot_lomo}, có thể rút ra hai kết luận trực tiếp cho triển khai thực tế: (1) khi dịch chuyển sang học kỳ tương lai \texttt{2014J} (tỷ lệ \texttt{At-Risk} giảm từ $43.15\%$ xuống $37.66\%$), năng lực xếp hạng rủi ro vẫn ổn định ($\text{ROC-AUC}=0.8218$ ở 25\% và $0.8807$ ở 50\%, chỉ giảm $\sim 2.6$--$2.7$ điểm \% so với 5-Fold CV) và ngưỡng lịch sử bảo thủ $\tau_{\text{hist}}$ giữ được $\text{Recall} \ge 0.75$; (2) khi đánh giá trên môn học mới hoàn toàn (LOMO), mô hình vẫn đạt trung bình $\text{ROC-AUC}=0.8220$, nhưng dùng chung một ngưỡng $\tau$ tạo sự phân cực giữa nhóm thiên về Precision cao (\texttt{DDD}, \texttt{EEE}, \texttt{FFF}) và nhóm thiên về Recall cao (\texttt{AAA}, \texttt{CCC}, \texttt{GGG}). Điều này khẳng định các đặc trưng hành vi LMS tổng quát tốt qua thời gian và giữa các môn, chỉ cần \textbf{hiệu chuẩn lại ngưỡng $\tau$ theo đặc thù nhóm môn} (STEM vs. Khoa học Xã hội) khi áp dụng cho học phần mới.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{\texorpdfstring{Thí nghiệm Mở rộng Phân loại 4 Lớp (\texttt{Distinction, Pass, Fail, Withdrawn})}{Thí nghiệm Mở rộng Phân loại 4 Lớp}}
+
+Bảng~\ref{tab:4class} và Hình~\ref{fig:36_tuning_4class} tổng hợp kết quả phân loại 4 lớp gốc ở mốc 25\% và 100\% (cả hai mô hình dùng \texttt{compute\_sample\_weight('balanced')} để cân bằng nghịch tần suất lớp):
+
+\begin{table}[H]
+\centering
+\caption{Kết quả Phân loại Đa lớp 4-Class qua 5-Fold CV trên Dynamic Active Cohort (OvR: One-vs-Rest)}
+\label{tab:4class}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{C{0.85cm} L{3.6cm} Z Z Z Z Z}
+\toprule
+\textbf{Mốc} & \textbf{Mô hình 4-Class} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{OvR AUC} & \textbf{Binary AUC} & \textbf{Bin. Recall} \\
+\midrule
+25\% & LightGBM (4-Class, bal.) & \textbf{0.5177$\pm$0.0065} & \textbf{0.4864$\pm$0.0058} & \textbf{0.7914} & \textbf{0.8473} & \textbf{0.7744} \\
+25\% & XGBoost (4-Class, bal.) & 0.5095$\pm$0.0061 & 0.4821$\pm$0.0047 & 0.7908 & 0.8455 & \textbf{0.7744} \\
+100\% & LightGBM (4-Class, bal.) & \textbf{0.7844$\pm$0.0109} & \textbf{0.6963$\pm$0.0203} & \textbf{0.9427} & \textbf{0.9650} & \textbf{0.8424} \\
+100\% & XGBoost (4-Class, bal.) & 0.7692$\pm$0.0087 & 0.6704$\pm$0.0128 & 0.9394 & 0.9640 & 0.8313 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Kết quả đối chiếu tại Bảng~\ref{tab:4class} cho thấy dù đã cân bằng trọng số mẫu (giúp \texttt{Withdrawn Recall} của XGBoost tăng từ $0.1147$ lên $0.3828$, còn LightGBM đạt $0.3684$), hiệu năng phân tách 4 lớp đầu khóa tại mốc 25\% vẫn chỉ đạt \texttt{Accuracy} $= 50.95\%$--$51.77\%$ và \texttt{Macro-F1} $= 0.4821$--$0.4864$ do trùng lấn mạnh giữa \texttt{Fail} và \texttt{Withdrawn} ($1{,}600$ ca \texttt{Fail} bị nhầm sang \texttt{Withdrawn} và $1{,}203$ ca \texttt{Withdrawn} bị nhầm sang \texttt{Fail} ở LightGBM). Khi gộp xác suất $P(\text{Fail}) + P(\text{Withdrawn})$, ROC-AUC nhị phân quy đổi ($0.8455$--$0.8473$) tương đương hoàn toàn bộ phân loại nhị phân chuyên dụng, khẳng định bài toán nhị phân \texttt{At-Risk} là lựa chọn tối ưu cho cảnh báo sớm.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{36_week7_hyperparameter_tuning_and_4class_analysis.png}
+    \caption{Tác động Nested Tuning qua 5 Fold kiểm thử độc lập của XGBoost (Tuned) (A) và Ma trận nhầm lẫn 4-Class OOF của XGBoost tại mốc 25\% (B).}
+    \label{fig:36_tuning_4class}
+\end{figure}
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+%======================================================================
+\section{Tổng kết Thực nghiệm \& Định hướng Nghiên cứu Tuần 8}
+%======================================================================
+
+\begin{monobox}[Tổng kết Kiểm định Phương pháp luận \& Định hướng Tuần 8]
+\begin{itemize}[leftmargin=5mm, itemsep=2pt]
+    \item \textbf{Hoàn thiện Đối chuẩn 10 Mô hình trên 5-Fold CV qua 4 Mốc:} Triển khai đồng bộ 5 mô hình cơ sở (Baseline) và 5 mô hình nâng cao trên cả 4 mốc $25\% \rightarrow 100\%$, đảm bảo 0 sinh viên trùng lặp và hoàn tất kiểm định Out-of-Time \texttt{2014J} ($\text{AUC}=0.8218$ ở 25\%, $0.8807$ ở 50\%) cùng LOMO 7 học phần ($\text{mean AUC}=0.8220$).
+    \item \textbf{Tuyển chọn Kiến trúc Mô hình Tối ưu:} Xác lập \textbf{XGBoost (Tuned)} hiệu chuẩn (\texttt{scale\_\allowbreak pos\_\allowbreak weight=1.0}, $\text{Brier}=0.1510$, $\text{AUC}=0.8485$, $\text{Recall}=0.7750$, $\text{F1}=0.7244$) và lưu trọn gói 4 mốc cho Tuần 8.
+    \item \textbf{Kiểm thử Tự động 100\% PASS:} Vượt qua \textbf{20/20} kiểm thử đơn vị tự động.
+    \item \textbf{Định hướng Tuần 8 (SHAP / XAI \& Demo):} Khai thác \textbf{XGBoost (Tuned)} kết hợp Exact TreeSHAP~\cite{lundberg2017,lundberg2020}, Permutation Importance~\cite{breiman2001} và xây dựng ứng dụng Demo Cảnh báo Sớm trên toàn bộ 4 mốc.
+\end{itemize}
+\end{monobox}
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H.~Friedman, R.~A.~Olshen, and C.~J.~Stone (1984). \textit{Classification and Regression Trees}. Belmont, CA: Wadsworth International Group.
+
+\bibitem{breiman2001}
+L.~Breiman (2001). Random Forests. \textit{Machine Learning}, 45(1), 5--32. DOI: \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{chen2016}
+T.~Chen and C.~Guestrin (2016). XGBoost: A scalable tree boosting system. In \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)}, pp.~785--794. ACM. DOI: \url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem{cortes1995}
+C.~Cortes and V.~Vapnik (1995). Support-vector networks. \textit{Machine Learning}, 20(3), 273--297. DOI: \url{https://doi.org/10.1007/BF00994018}
+
+\bibitem{cover1967}
+T.~M.~Cover and P.~E.~Hart (1967). Nearest neighbor pattern classification. \textit{IEEE Transactions on Information Theory}, 13(1), 21--27. DOI: \url{https://doi.org/10.1109/TIT.1967.1053964}
+
+\bibitem{cox1958}
+D.~R.~Cox (1958). The regression analysis of binary sequences. \textit{Journal of the Royal Statistical Society: Series B (Methodological)}, 20(2), 215--242.
+
+\bibitem{davis2006}
+J.~Davis and M.~Goadrich (2006). The relationship between Precision-Recall and ROC curves. In \textit{Proceedings of the 23rd International Conference on Machine Learning (ICML '06)}, pp.~233--240. ACM. DOI: \url{https://doi.org/10.1145/1143844.1143874}
+
+\bibitem{dietterich1998}
+T.~G.~Dietterich (1998). Approximate statistical tests for comparing supervised classification learning algorithms. \textit{Neural Computation}, 10(7), 1895--1923. DOI: \url{https://doi.org/10.1162/089976698300017197}
+
+\bibitem{elkan2001}
+C.~Elkan (2001). The foundations of cost-sensitive learning. In \textit{Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI '01)}, pp.~973--978.
+
+\bibitem{fawcett2006}
+T.~Fawcett (2006). An introduction to ROC analysis. \textit{Pattern Recognition Letters}, 27(8), 861--874. DOI: \url{https://doi.org/10.1016/j.patrec.2005.10.010}
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{ke2017}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y.~Liu (2017). LightGBM: A highly efficient gradient boosting decision tree. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~3146--3154.
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{lundberg2017}
+S.~M.~Lundberg and S.-I.~Lee (2017). A unified approach to interpreting model predictions. In \textit{Advances in Neural Information Processing Systems 30 (NeurIPS 2017)}, pp.~4765--4774.
+
+\bibitem{lundberg2020}
+S.~M.~Lundberg, G.~Erion, H.~Chen, A.~DeGrave, J.~M.~Prutkin, B.~Nair, R.~Katz, J.~Himmelfarb, N.~Bansal, and S.-I.~Lee (2020). From local explanations to global understanding with explainable AI for trees. \textit{Nature Machine Intelligence}, 2(1), 56--67. DOI: \url{https://doi.org/10.1038/s42256-019-0138-9}
+
+\bibitem{mcnemar1947}
+Q.~McNemar (1947). Note on the sampling error of the difference between correlated proportions or percentages. \textit{Psychometrika}, 12(2), 153--157. DOI: \url{https://doi.org/10.1007/BF02295996}
+
+\bibitem{pedregosa2011}
+F.~Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{prokhorenkova2018}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V.~Dorogush, and A.~Gulin (2018). CatBoost: Unbiased boosting with categorical features. In \textit{Advances in Neural Information Processing Systems 31 (NeurIPS 2018)}, pp.~6638--6648.
+
+\bibitem{rumelhart1986}
+D.~E.~Rumelhart, G.~E.~Hinton, and R.~J.~Williams (1986). Learning representations by back-propagating errors. \textit{Nature}, 323(6088), 533--536. DOI: \url{https://doi.org/10.1038/323533a0}
+
+\bibitem{tukey1977}
+J.~W.~Tukey (1977). \textit{Exploratory Data Analysis}. Reading, MA: Addison-Wesley.
+
+\bibitem{varma2006}
+S.~Varma and R.~Simon (2006). Bias in error estimation when using cross-validation for model selection. \textit{BMC Bioinformatics}, 7, 91. DOI: \url{https://doi.org/10.1186/1471-2105-7-91}
+
+\bibitem{wolpert1992}
+D.~H.~Wolpert (1992). Stacked generalization. \textit{Neural Networks}, 5(2), 241--259. DOI: \url{https://doi.org/10.1016/S0893-6080(05)80023-1}
+
+\end{thebibliography}
+
+\end{document}

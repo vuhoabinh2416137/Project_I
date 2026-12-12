@@ -1,0 +1,1926 @@
+{
+  "TP": {
+    "milestone": "25%",
+    "quadrant": "TP",
+    "title_vi": "True Positive — Cảnh báo Đúng",
+    "row_idx": 12865,
+    "id_student": 399203,
+    "code_module": "DDD",
+    "code_presentation": "2014B",
+    "final_result": "Withdrawn",
+    "at_risk": 1,
+    "fold": 3,
+    "fold_tau": 0.36,
+    "oof_prob": 0.9,
+    "oof_pred": 1,
+    "base_value_log_odds": -0.3498,
+    "output_log_odds": 2.197,
+    "other_86_features_shap_sum": 0.5794,
+    "top8_shap_drivers": [
+      {
+        "feature": "weighted_avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "32.22",
+        "scaled_value": -1.831,
+        "shap_value": 1.1758
+      },
+      {
+        "feature": "avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "33.00",
+        "scaled_value": -1.9348,
+        "shap_value": 0.517
+      },
+      {
+        "feature": "code_module",
+        "sedl_dimension": "Demographic & Context",
+        "raw_value": "DDD",
+        "scaled_value": 0.0,
+        "shap_value": 0.3288
+      },
+      {
+        "feature": "max_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "40.00",
+        "scaled_value": -1.6667,
+        "shap_value": 0.2145
+      },
+      {
+        "feature": "highest_education",
+        "sedl_dimension": "Demographic & Context",
+        "raw_value": "HE Qualification (mã 3)",
+        "scaled_value": 1.0,
+        "shap_value": -0.187
+      },
+      {
+        "feature": "avg_days_before_deadline",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "-3.00",
+        "scaled_value": -0.7778,
+        "shap_value": 0.1612
+      },
+      {
+        "feature": "clicks_last_2_weeks",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "268.00",
+        "scaled_value": 0.6764,
+        "shap_value": -0.1335
+      },
+      {
+        "feature": "days_since_last_activity",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.00",
+        "scaled_value": -0.25,
+        "shap_value": -0.1095
+      }
+    ]
+  },
+  "FP": {
+    "milestone": "25%",
+    "quadrant": "FP",
+    "title_vi": "False Positive — Cảnh báo Nhầm",
+    "row_idx": 18090,
+    "id_student": 508068,
+    "code_module": "FFF",
+    "code_presentation": "2013B",
+    "final_result": "Pass",
+    "at_risk": 0,
+    "fold": 3,
+    "fold_tau": 0.36,
+    "oof_prob": 0.7199,
+    "oof_pred": 1,
+    "base_value_log_odds": -0.3498,
+    "output_log_odds": 0.9438,
+    "other_86_features_shap_sum": 0.6469,
+    "top8_shap_drivers": [
+      {
+        "feature": "avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "71.00",
+        "scaled_value": -0.2826,
+        "shap_value": 0.3084
+      },
+      {
+        "feature": "highest_education",
+        "sedl_dimension": "Demographic & Context",
+        "raw_value": "HE Qualification (mã 3)",
+        "scaled_value": 1.0,
+        "shap_value": -0.1836
+      },
+      {
+        "feature": "tma1_days_early",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "-4.00",
+        "scaled_value": -2.5,
+        "shap_value": 0.1766
+      },
+      {
+        "feature": "weighted_avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "71.00",
+        "scaled_value": -0.1712,
+        "shap_value": -0.1759
+      },
+      {
+        "feature": "course_progress_submission_rate",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.17",
+        "scaled_value": -0.5,
+        "shap_value": 0.1542
+      },
+      {
+        "feature": "last_minus_first_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "-26.00",
+        "scaled_value": -2.0,
+        "shap_value": 0.1306
+      },
+      {
+        "feature": "consistency_score",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.60",
+        "scaled_value": -0.5939,
+        "shap_value": 0.1281
+      },
+      {
+        "feature": "clicks_page",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "6.00",
+        "scaled_value": 1.9459,
+        "shap_value": 0.1083
+      }
+    ]
+  },
+  "TN": {
+    "milestone": "25%",
+    "quadrant": "TN",
+    "title_vi": "True Negative — An toàn Đúng",
+    "row_idx": 15824,
+    "id_student": 604378,
+    "code_module": "EEE",
+    "code_presentation": "2013J",
+    "final_result": "Pass",
+    "at_risk": 0,
+    "fold": 4,
+    "fold_tau": 0.33,
+    "oof_prob": 0.06,
+    "oof_pred": 0,
+    "base_value_log_odds": -0.3495,
+    "output_log_odds": -2.7515,
+    "other_86_features_shap_sum": -0.5923,
+    "top8_shap_drivers": [
+      {
+        "feature": "avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "89.50",
+        "scaled_value": 0.5141,
+        "shap_value": -0.4642
+      },
+      {
+        "feature": "weighted_avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "89.91",
+        "scaled_value": 0.6212,
+        "shap_value": -0.3205
+      },
+      {
+        "feature": "imd_was_missing",
+        "sedl_dimension": "Demographic & Context",
+        "raw_value": "1.00",
+        "scaled_value": 1.0,
+        "shap_value": -0.3149
+      },
+      {
+        "feature": "earned_weight_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "39.56",
+        "scaled_value": 1.9011,
+        "shap_value": -0.1798
+      },
+      {
+        "feature": "days_since_last_activity",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.00",
+        "scaled_value": -0.25,
+        "shap_value": -0.1511
+      },
+      {
+        "feature": "highest_education",
+        "sedl_dimension": "Demographic & Context",
+        "raw_value": "HE Qualification (mã 3)",
+        "scaled_value": 1.0,
+        "shap_value": -0.1496
+      },
+      {
+        "feature": "course_progress_submission_rate",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.50",
+        "scaled_value": 1.5,
+        "shap_value": -0.1257
+      },
+      {
+        "feature": "submission_rate",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "1.00",
+        "scaled_value": 0.0,
+        "shap_value": -0.1039
+      }
+    ]
+  },
+  "FN": {
+    "milestone": "25%",
+    "quadrant": "FN",
+    "title_vi": "False Negative — Bỏ sót Nguy cơ",
+    "row_idx": 8392,
+    "id_student": 294112,
+    "code_module": "CCC",
+    "code_presentation": "2014J",
+    "final_result": "Fail",
+    "at_risk": 1,
+    "fold": 1,
+    "fold_tau": 0.35,
+    "oof_prob": 0.1601,
+    "oof_pred": 0,
+    "base_value_log_odds": -0.3515,
+    "output_log_odds": -1.6577,
+    "other_86_features_shap_sum": -0.3987,
+    "top8_shap_drivers": [
+      {
+        "feature": "avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "88.50",
+        "scaled_value": 0.4894,
+        "shap_value": -0.4972
+      },
+      {
+        "feature": "weighted_avg_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "88.18",
+        "scaled_value": 0.5518,
+        "shap_value": -0.3523
+      },
+      {
+        "feature": "days_since_last_activity",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.00",
+        "scaled_value": -0.25,
+        "shap_value": -0.1816
+      },
+      {
+        "feature": "tma1_days_early",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.00",
+        "scaled_value": -0.5,
+        "shap_value": 0.1683
+      },
+      {
+        "feature": "highest_education",
+        "sedl_dimension": "Demographic & Context",
+        "raw_value": "A Level or Equivalent (mã 2)",
+        "scaled_value": 0.0,
+        "shap_value": -0.157
+      },
+      {
+        "feature": "submission_rate",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "0.67",
+        "scaled_value": -1.0,
+        "shap_value": 0.1471
+      },
+      {
+        "feature": "clicks_last_2_weeks",
+        "sedl_dimension": "Behavioural",
+        "raw_value": "320.00",
+        "scaled_value": 0.7521,
+        "shap_value": -0.1447
+      },
+      {
+        "feature": "earned_weight_score",
+        "sedl_dimension": "Cognitive",
+        "raw_value": "9.70",
+        "scaled_value": -0.3847,
+        "shap_value": 0.1099
+      }
+    ]
+  },
+  "by_milestone": {
+    "25%": {
+      "TP": {
+        "milestone": "25%",
+        "quadrant": "TP",
+        "title_vi": "True Positive — Cảnh báo Đúng",
+        "row_idx": 12865,
+        "id_student": 399203,
+        "code_module": "DDD",
+        "code_presentation": "2014B",
+        "final_result": "Withdrawn",
+        "at_risk": 1,
+        "fold": 3,
+        "fold_tau": 0.36,
+        "oof_prob": 0.9,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.3498,
+        "output_log_odds": 2.197,
+        "other_86_features_shap_sum": 0.5794,
+        "top8_shap_drivers": [
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "32.22",
+            "scaled_value": -1.831,
+            "shap_value": 1.1758
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "33.00",
+            "scaled_value": -1.9348,
+            "shap_value": 0.517
+          },
+          {
+            "feature": "code_module",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "DDD",
+            "scaled_value": 0.0,
+            "shap_value": 0.3288
+          },
+          {
+            "feature": "max_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "40.00",
+            "scaled_value": -1.6667,
+            "shap_value": 0.2145
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "HE Qualification (mã 3)",
+            "scaled_value": 1.0,
+            "shap_value": -0.187
+          },
+          {
+            "feature": "avg_days_before_deadline",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-3.00",
+            "scaled_value": -0.7778,
+            "shap_value": 0.1612
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "268.00",
+            "scaled_value": 0.6764,
+            "shap_value": -0.1335
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.25,
+            "shap_value": -0.1095
+          }
+        ]
+      },
+      "FP": {
+        "milestone": "25%",
+        "quadrant": "FP",
+        "title_vi": "False Positive — Cảnh báo Nhầm",
+        "row_idx": 18090,
+        "id_student": 508068,
+        "code_module": "FFF",
+        "code_presentation": "2013B",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 3,
+        "fold_tau": 0.36,
+        "oof_prob": 0.7199,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.3498,
+        "output_log_odds": 0.9438,
+        "other_86_features_shap_sum": 0.6469,
+        "top8_shap_drivers": [
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "71.00",
+            "scaled_value": -0.2826,
+            "shap_value": 0.3084
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "HE Qualification (mã 3)",
+            "scaled_value": 1.0,
+            "shap_value": -0.1836
+          },
+          {
+            "feature": "tma1_days_early",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-4.00",
+            "scaled_value": -2.5,
+            "shap_value": 0.1766
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "71.00",
+            "scaled_value": -0.1712,
+            "shap_value": -0.1759
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.17",
+            "scaled_value": -0.5,
+            "shap_value": 0.1542
+          },
+          {
+            "feature": "last_minus_first_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "-26.00",
+            "scaled_value": -2.0,
+            "shap_value": 0.1306
+          },
+          {
+            "feature": "consistency_score",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.60",
+            "scaled_value": -0.5939,
+            "shap_value": 0.1281
+          },
+          {
+            "feature": "clicks_page",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "6.00",
+            "scaled_value": 1.9459,
+            "shap_value": 0.1083
+          }
+        ]
+      },
+      "TN": {
+        "milestone": "25%",
+        "quadrant": "TN",
+        "title_vi": "True Negative — An toàn Đúng",
+        "row_idx": 15824,
+        "id_student": 604378,
+        "code_module": "EEE",
+        "code_presentation": "2013J",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 4,
+        "fold_tau": 0.33,
+        "oof_prob": 0.06,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.3495,
+        "output_log_odds": -2.7515,
+        "other_86_features_shap_sum": -0.5923,
+        "top8_shap_drivers": [
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "89.50",
+            "scaled_value": 0.5141,
+            "shap_value": -0.4642
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "89.91",
+            "scaled_value": 0.6212,
+            "shap_value": -0.3205
+          },
+          {
+            "feature": "imd_was_missing",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "1.00",
+            "scaled_value": 1.0,
+            "shap_value": -0.3149
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "39.56",
+            "scaled_value": 1.9011,
+            "shap_value": -0.1798
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.25,
+            "shap_value": -0.1511
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "HE Qualification (mã 3)",
+            "scaled_value": 1.0,
+            "shap_value": -0.1496
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.50",
+            "scaled_value": 1.5,
+            "shap_value": -0.1257
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.1039
+          }
+        ]
+      },
+      "FN": {
+        "milestone": "25%",
+        "quadrant": "FN",
+        "title_vi": "False Negative — Bỏ sót Nguy cơ",
+        "row_idx": 8392,
+        "id_student": 294112,
+        "code_module": "CCC",
+        "code_presentation": "2014J",
+        "final_result": "Fail",
+        "at_risk": 1,
+        "fold": 1,
+        "fold_tau": 0.35,
+        "oof_prob": 0.1601,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.3515,
+        "output_log_odds": -1.6577,
+        "other_86_features_shap_sum": -0.3987,
+        "top8_shap_drivers": [
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "88.50",
+            "scaled_value": 0.4894,
+            "shap_value": -0.4972
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "88.18",
+            "scaled_value": 0.5518,
+            "shap_value": -0.3523
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.25,
+            "shap_value": -0.1816
+          },
+          {
+            "feature": "tma1_days_early",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.5,
+            "shap_value": 0.1683
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "A Level or Equivalent (mã 2)",
+            "scaled_value": 0.0,
+            "shap_value": -0.157
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.67",
+            "scaled_value": -1.0,
+            "shap_value": 0.1471
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "320.00",
+            "scaled_value": 0.7521,
+            "shap_value": -0.1447
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "9.70",
+            "scaled_value": -0.3847,
+            "shap_value": 0.1099
+          }
+        ]
+      }
+    },
+    "50%": {
+      "TP": {
+        "milestone": "50%",
+        "quadrant": "TP",
+        "title_vi": "True Positive — Cảnh báo Đúng",
+        "row_idx": 23806,
+        "id_student": 631978,
+        "code_module": "GGG",
+        "code_presentation": "2014B",
+        "final_result": "Fail",
+        "at_risk": 1,
+        "fold": 3,
+        "fold_tau": 0.35,
+        "oof_prob": 0.9,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.5156,
+        "output_log_odds": 2.197,
+        "other_86_features_shap_sum": 0.122,
+        "top8_shap_drivers": [
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.50",
+            "scaled_value": -2.0,
+            "shap_value": 1.1654
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "29.00",
+            "scaled_value": 2.1667,
+            "shap_value": 0.5346
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "52.00",
+            "scaled_value": -1.0149,
+            "shap_value": 0.2815
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.8729,
+            "shap_value": 0.2798
+          },
+          {
+            "feature": "due_course_assessments",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "2.00",
+            "scaled_value": -2.0,
+            "shap_value": -0.2014
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "0.00",
+            "scaled_value": -1.1037,
+            "shap_value": 0.1986
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.11",
+            "scaled_value": -1.3788,
+            "shap_value": 0.1858
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "52.00",
+            "scaled_value": -1.189,
+            "shap_value": 0.1463
+          }
+        ]
+      },
+      "FP": {
+        "milestone": "50%",
+        "quadrant": "FP",
+        "title_vi": "False Positive — Cảnh báo Nhầm",
+        "row_idx": 12622,
+        "id_student": 633467,
+        "code_module": "DDD",
+        "code_presentation": "2014B",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 5,
+        "fold_tau": 0.35,
+        "oof_prob": 0.7186,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.5146,
+        "output_log_odds": 0.9375,
+        "other_86_features_shap_sum": -0.1111,
+        "top8_shap_drivers": [
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.75",
+            "scaled_value": -1.0,
+            "shap_value": 0.7879
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "2.00",
+            "scaled_value": -0.0833,
+            "shap_value": -0.2936
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "63.33",
+            "scaled_value": -0.6482,
+            "shap_value": 0.2869
+          },
+          {
+            "feature": "code_module",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "DDD",
+            "scaled_value": 0.0,
+            "shap_value": 0.2751
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "63.50",
+            "scaled_value": -0.4923,
+            "shap_value": 0.1836
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "Lower Than A Level (mã 1)",
+            "scaled_value": -1.0,
+            "shap_value": 0.1105
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-4.37",
+            "scaled_value": -0.8258,
+            "shap_value": 0.1092
+          },
+          {
+            "feature": "clicks_externalquiz",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "6.00",
+            "scaled_value": 1.9459,
+            "shap_value": 0.1036
+          }
+        ]
+      },
+      "TN": {
+        "milestone": "50%",
+        "quadrant": "TN",
+        "title_vi": "True Negative — An toàn Đúng",
+        "row_idx": 12836,
+        "id_student": 172965,
+        "code_module": "DDD",
+        "code_presentation": "2014J",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 1,
+        "fold_tau": 0.36,
+        "oof_prob": 0.06,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.5154,
+        "output_log_odds": -2.7511,
+        "other_86_features_shap_sum": -0.3012,
+        "top8_shap_drivers": [
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "92.50",
+            "scaled_value": 0.8057,
+            "shap_value": -0.4807
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.4066
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "91.75",
+            "scaled_value": 0.7002,
+            "shap_value": -0.3804
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "46.25",
+            "scaled_value": 0.4674,
+            "shap_value": -0.2993
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.25,
+            "shap_value": -0.28
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "Post Graduate Qualification (mã 4)",
+            "scaled_value": 2.0,
+            "shap_value": -0.137
+          },
+          {
+            "feature": "code_module",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "DDD",
+            "scaled_value": 0.0,
+            "shap_value": 0.1343
+          },
+          {
+            "feature": "avg_days_before_deadline",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "2.00",
+            "scaled_value": 0.2988,
+            "shap_value": -0.0848
+          }
+        ]
+      },
+      "FN": {
+        "milestone": "50%",
+        "quadrant": "FN",
+        "title_vi": "False Negative — Bỏ sót Nguy cơ",
+        "row_idx": 6016,
+        "id_student": 678777,
+        "code_module": "BBB",
+        "code_presentation": "2014J",
+        "final_result": "Withdrawn",
+        "at_risk": 1,
+        "fold": 3,
+        "fold_tau": 0.35,
+        "oof_prob": 0.16,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.5156,
+        "output_log_odds": -1.6581,
+        "other_86_features_shap_sum": -0.6015,
+        "top8_shap_drivers": [
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.4961
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "Lower Than A Level (mã 1)",
+            "scaled_value": -1.0,
+            "shap_value": 0.1658
+          },
+          {
+            "feature": "engagement_decay",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.36",
+            "scaled_value": 0.8563,
+            "shap_value": -0.1376
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "20.70",
+            "scaled_value": -0.3999,
+            "shap_value": 0.1334
+          },
+          {
+            "feature": "score_trend_slope",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "-15.00",
+            "scaled_value": -2.5,
+            "shap_value": 0.1105
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "7.00",
+            "scaled_value": 0.3333,
+            "shap_value": -0.1085
+          },
+          {
+            "feature": "total_course_assessments",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "5.00",
+            "scaled_value": -0.6667,
+            "shap_value": -0.1076
+          },
+          {
+            "feature": "max_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "100.00",
+            "scaled_value": 0.4348,
+            "shap_value": -0.1009
+          }
+        ]
+      }
+    },
+    "75%": {
+      "TP": {
+        "milestone": "75%",
+        "quadrant": "TP",
+        "title_vi": "True Positive — Cảnh báo Đúng",
+        "row_idx": 21680,
+        "id_student": 609837,
+        "code_module": "GGG",
+        "code_presentation": "2013J",
+        "final_result": "Fail",
+        "at_risk": 1,
+        "fold": 4,
+        "fold_tau": 0.42,
+        "oof_prob": 0.9,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.689,
+        "output_log_odds": 2.1968,
+        "other_86_features_shap_sum": 0.2884,
+        "top8_shap_drivers": [
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "39.00",
+            "scaled_value": 1.5217,
+            "shap_value": 0.8986
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.67",
+            "scaled_value": -1.6667,
+            "shap_value": 0.7537
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.22",
+            "scaled_value": -1.3571,
+            "shap_value": 0.4022
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "0.00",
+            "scaled_value": -0.976,
+            "shap_value": 0.3075
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.10",
+            "scaled_value": 0.4268,
+            "shap_value": -0.2618
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.6353,
+            "shap_value": 0.1742
+          },
+          {
+            "feature": "active_span_days",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "149.00",
+            "scaled_value": -1.075,
+            "shap_value": 0.1734
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "Lower Than A Level (mã 1)",
+            "scaled_value": -1.0,
+            "shap_value": 0.1496
+          }
+        ]
+      },
+      "FP": {
+        "milestone": "75%",
+        "quadrant": "FP",
+        "title_vi": "False Positive — Cảnh báo Nhầm",
+        "row_idx": 6473,
+        "id_student": 387009,
+        "code_module": "CCC",
+        "code_presentation": "2014B",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 4,
+        "fold_tau": 0.42,
+        "oof_prob": 0.7189,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.689,
+        "output_log_odds": 0.939,
+        "other_86_features_shap_sum": -0.1154,
+        "top8_shap_drivers": [
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "46.21",
+            "scaled_value": -1.2266,
+            "shap_value": 0.8368
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "32.35",
+            "scaled_value": -0.3538,
+            "shap_value": 0.4551
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.3486
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-6.60",
+            "scaled_value": -3.194,
+            "shap_value": 0.3436
+          },
+          {
+            "feature": "engagement_decay",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.4307,
+            "shap_value": 0.3239
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "22.00",
+            "scaled_value": 0.7826,
+            "shap_value": -0.2512
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "53.50",
+            "scaled_value": -1.0952,
+            "shap_value": 0.2405
+          },
+          {
+            "feature": "min_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "10.00",
+            "scaled_value": -1.6129,
+            "shap_value": 0.1433
+          }
+        ]
+      },
+      "TN": {
+        "milestone": "75%",
+        "quadrant": "TN",
+        "title_vi": "True Negative — An toàn Đúng",
+        "row_idx": 18352,
+        "id_student": 313756,
+        "code_module": "FFF",
+        "code_presentation": "2014B",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 1,
+        "fold_tau": 0.49,
+        "oof_prob": 0.06,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.6844,
+        "output_log_odds": -2.7512,
+        "other_86_features_shap_sum": 0.0989,
+        "top8_shap_drivers": [
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "84.75",
+            "scaled_value": 0.6584,
+            "shap_value": -0.7529
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "3.00",
+            "scaled_value": -0.0435,
+            "shap_value": -0.5568
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "84.75",
+            "scaled_value": 0.4764,
+            "shap_value": -0.4518
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.3428
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "87.57",
+            "scaled_value": 0.5224,
+            "shap_value": -0.1945
+          },
+          {
+            "feature": "last_minus_first_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "-35.00",
+            "scaled_value": -1.6667,
+            "shap_value": 0.192
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "81.00",
+            "scaled_value": 0.3998,
+            "shap_value": -0.152
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-0.84",
+            "scaled_value": -0.0888,
+            "shap_value": 0.0931
+          }
+        ]
+      },
+      "FN": {
+        "milestone": "75%",
+        "quadrant": "FN",
+        "title_vi": "False Negative — Bỏ sót Nguy cơ",
+        "row_idx": 13425,
+        "id_student": 559551,
+        "code_module": "EEE",
+        "code_presentation": "2013J",
+        "final_result": "Fail",
+        "at_risk": 1,
+        "fold": 4,
+        "fold_tau": 0.42,
+        "oof_prob": 0.1601,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.689,
+        "output_log_odds": -1.6572,
+        "other_86_features_shap_sum": -0.0526,
+        "top8_shap_drivers": [
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "43.00",
+            "scaled_value": 1.6957,
+            "shap_value": 0.9272
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "78.40",
+            "scaled_value": 0.5317,
+            "shap_value": -0.9035
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.6967
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "scaled_value": 0.6429,
+            "shap_value": -0.4954
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "78.40",
+            "scaled_value": 0.2007,
+            "shap_value": -0.17
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "Lower Than A Level (mã 1)",
+            "scaled_value": -1.0,
+            "shap_value": 0.1609
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.6353,
+            "shap_value": 0.1541
+          },
+          {
+            "feature": "active_span_days",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "156.00",
+            "scaled_value": -0.9,
+            "shap_value": 0.1078
+          }
+        ]
+      }
+    },
+    "100%": {
+      "TP": {
+        "milestone": "100%",
+        "quadrant": "TP",
+        "title_vi": "True Positive — Cảnh báo Đúng",
+        "row_idx": 690,
+        "id_student": 186988,
+        "code_module": "BBB",
+        "code_presentation": "2013B",
+        "final_result": "Fail",
+        "at_risk": 1,
+        "fold": 5,
+        "fold_tau": 0.36,
+        "oof_prob": 0.8994,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.7749,
+        "output_log_odds": 2.191,
+        "other_86_features_shap_sum": 0.6244,
+        "top8_shap_drivers": [
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "53.00",
+            "scaled_value": 1.0286,
+            "shap_value": 0.7203
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "30.93",
+            "scaled_value": -0.5306,
+            "shap_value": 0.6744
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "49.10",
+            "scaled_value": -1.102,
+            "shap_value": 0.4619
+          },
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "53.00",
+            "scaled_value": 0.6098,
+            "shap_value": -0.218
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.73",
+            "scaled_value": -1.0,
+            "shap_value": 0.1895
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-0.88",
+            "scaled_value": -0.2253,
+            "shap_value": 0.1801
+          },
+          {
+            "feature": "active_span_days",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "188.00",
+            "scaled_value": -1.234,
+            "shap_value": 0.1752
+          },
+          {
+            "feature": "module_presentation_length",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "240.00",
+            "scaled_value": -0.8148,
+            "shap_value": 0.1581
+          }
+        ]
+      },
+      "FP": {
+        "milestone": "100%",
+        "quadrant": "FP",
+        "title_vi": "False Positive — Cảnh báo Nhầm",
+        "row_idx": 7986,
+        "id_student": 625067,
+        "code_module": "CCC",
+        "code_presentation": "2014J",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 3,
+        "fold_tau": 0.36,
+        "oof_prob": 0.7194,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.773,
+        "output_log_odds": 0.9413,
+        "other_86_features_shap_sum": -0.0724,
+        "top8_shap_drivers": [
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "46.64",
+            "scaled_value": -1.2141,
+            "shap_value": 0.99
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "36.38",
+            "scaled_value": -0.4402,
+            "shap_value": 0.6975
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "49.86",
+            "scaled_value": -1.3078,
+            "shap_value": 0.6833
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "6.54",
+            "scaled_value": 5.0203,
+            "shap_value": -0.4031
+          },
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "28.00",
+            "scaled_value": 0.0,
+            "shap_value": -0.3089
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "28.00",
+            "scaled_value": 0.3143,
+            "shap_value": -0.1898
+          },
+          {
+            "feature": "engagement_decay",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.02",
+            "scaled_value": -0.2882,
+            "shap_value": 0.1746
+          },
+          {
+            "feature": "click_std",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "70.19",
+            "scaled_value": 1.3418,
+            "shap_value": 0.143
+          }
+        ]
+      },
+      "TN": {
+        "milestone": "100%",
+        "quadrant": "TN",
+        "title_vi": "True Negative — An toàn Đúng",
+        "row_idx": 12270,
+        "id_student": 656496,
+        "code_module": "DDD",
+        "code_presentation": "2014J",
+        "final_result": "Pass",
+        "at_risk": 0,
+        "fold": 2,
+        "fold_tau": 0.42,
+        "oof_prob": 0.0601,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.7731,
+        "output_log_odds": -2.7503,
+        "other_86_features_shap_sum": -0.2051,
+        "top8_shap_drivers": [
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "22.00",
+            "scaled_value": -0.1429,
+            "shap_value": -0.8312
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.67",
+            "scaled_value": -1.2222,
+            "shap_value": 0.5233
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "22.00",
+            "scaled_value": 0.1429,
+            "shap_value": -0.5078
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "80.75",
+            "scaled_value": 0.2066,
+            "shap_value": -0.4363
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "81.15",
+            "scaled_value": 0.3165,
+            "shap_value": -0.3599
+          },
+          {
+            "feature": "active_span_days",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "266.00",
+            "scaled_value": 0.4348,
+            "shap_value": -0.2126
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.67",
+            "scaled_value": -1.2222,
+            "shap_value": 0.1633
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "A Level or Equivalent (mã 2)",
+            "scaled_value": 0.0,
+            "shap_value": -0.1109
+          }
+        ]
+      },
+      "FN": {
+        "milestone": "100%",
+        "quadrant": "FN",
+        "title_vi": "False Negative — Bỏ sót Nguy cơ",
+        "row_idx": 1285,
+        "id_student": 536726,
+        "code_module": "BBB",
+        "code_presentation": "2013B",
+        "final_result": "Fail",
+        "at_risk": 1,
+        "fold": 5,
+        "fold_tau": 0.36,
+        "oof_prob": 0.1617,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.7749,
+        "output_log_odds": -1.6455,
+        "other_86_features_shap_sum": -0.3862,
+        "top8_shap_drivers": [
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "27.00",
+            "scaled_value": -0.0244,
+            "shap_value": -0.6441
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "86.70",
+            "scaled_value": 0.497,
+            "shap_value": -0.5113
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-15.96",
+            "scaled_value": -10.9559,
+            "shap_value": 0.4361
+          },
+          {
+            "feature": "engagement_decay",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "scaled_value": -0.3825,
+            "shap_value": 0.3309
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "27.00",
+            "scaled_value": 0.2857,
+            "shap_value": -0.2351
+          },
+          {
+            "feature": "module_presentation_length",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "240.00",
+            "scaled_value": -0.8148,
+            "shap_value": 0.1521
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.91",
+            "scaled_value": -0.3333,
+            "shap_value": -0.1487
+          },
+          {
+            "feature": "active_span_days",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "222.00",
+            "scaled_value": -0.5106,
+            "shap_value": 0.1357
+          }
+        ]
+      }
+    }
+  },
+  "longitudinal_trajectory": {
+    "id_student": 604918,
+    "code_module": "FFF",
+    "code_presentation": "2013J",
+    "final_result": "Fail",
+    "at_risk": 1,
+    "trajectory": [
+      {
+        "milestone": "25%",
+        "fold": 5,
+        "fold_tau": 0.35,
+        "oof_prob": 0.3017,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.3487,
+        "output_log_odds": -0.8392,
+        "total_clicks": 462.0,
+        "days_since_last_activity": 0.0,
+        "max_inactivity_streak": 11.0,
+        "submission_rate": 1.0,
+        "avg_score": 81.0,
+        "weighted_avg_score": 81.0,
+        "top5_shap_drivers": [
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "81.00",
+            "shap_value": -0.2314
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "20.25",
+            "shap_value": -0.1527
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "A Level or Equivalent (mã 2)",
+            "shap_value": -0.1447
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "81.00",
+            "shap_value": -0.1179
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "shap_value": -0.1156
+          }
+        ]
+      },
+      {
+        "milestone": "50%",
+        "fold": 3,
+        "fold_tau": 0.35,
+        "oof_prob": 0.9701,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.5156,
+        "output_log_odds": 3.4809,
+        "total_clicks": 477.0,
+        "days_since_last_activity": 60.0,
+        "max_inactivity_streak": 60.0,
+        "submission_rate": 0.5,
+        "avg_score": 81.0,
+        "weighted_avg_score": 81.0,
+        "top5_shap_drivers": [
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "60.00",
+            "shap_value": 1.1808
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.50",
+            "shap_value": 1.1493
+          },
+          {
+            "feature": "clicks_last_2_weeks",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "shap_value": 0.3999
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "20.25",
+            "shap_value": 0.3281
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.17",
+            "shap_value": 0.2509
+          }
+        ]
+      },
+      {
+        "milestone": "75%",
+        "fold": 4,
+        "fold_tau": 0.42,
+        "oof_prob": 0.9963,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.689,
+        "output_log_odds": 5.583,
+        "total_clicks": 477.0,
+        "days_since_last_activity": 127.0,
+        "max_inactivity_streak": 127.0,
+        "submission_rate": 0.4,
+        "avg_score": 81.0,
+        "weighted_avg_score": 81.0,
+        "top5_shap_drivers": [
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "127.00",
+            "shap_value": 2.5129
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.40",
+            "shap_value": 1.4571
+          },
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "127.00",
+            "shap_value": 0.4861
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "20.25",
+            "shap_value": 0.4652
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.17",
+            "shap_value": 0.4036
+          }
+        ]
+      },
+      {
+        "milestone": "100%",
+        "fold": 3,
+        "fold_tau": 0.36,
+        "oof_prob": 0.9976,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.773,
+        "output_log_odds": 6.0487,
+        "total_clicks": 477.0,
+        "days_since_last_activity": 194.0,
+        "max_inactivity_streak": 194.0,
+        "submission_rate": 0.1667,
+        "avg_score": 81.0,
+        "weighted_avg_score": 81.0,
+        "top5_shap_drivers": [
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "194.00",
+            "shap_value": 1.768
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "194.00",
+            "shap_value": 1.7654
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.17",
+            "shap_value": 1.7648
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.17",
+            "shap_value": 0.5058
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "20.25",
+            "shap_value": 0.3844
+          }
+        ]
+      }
+    ]
+  },
+  "fn_294112_trajectory": {
+    "id_student": 294112,
+    "code_module": "CCC",
+    "code_presentation": "2014J",
+    "final_result": "Fail",
+    "at_risk": 1,
+    "trajectory": [
+      {
+        "milestone": "25%",
+        "fold": 1,
+        "fold_tau": 0.35,
+        "oof_prob": 0.1601,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.3515,
+        "output_log_odds": -1.6577,
+        "total_clicks": 774.0,
+        "days_since_last_activity": 0.0,
+        "max_inactivity_streak": 4.0,
+        "submission_rate": 0.6667,
+        "avg_score": 88.5,
+        "weighted_avg_score": 88.18,
+        "top5_shap_drivers": [
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "88.50",
+            "shap_value": -0.4972
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "88.18",
+            "shap_value": -0.3523
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "shap_value": -0.1816
+          },
+          {
+            "feature": "tma1_days_early",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "shap_value": 0.1683
+          },
+          {
+            "feature": "highest_education",
+            "sedl_dimension": "Demographic & Context",
+            "raw_value": "A Level or Equivalent (mã 2)",
+            "shap_value": -0.157
+          }
+        ]
+      },
+      {
+        "milestone": "50%",
+        "fold": 1,
+        "fold_tau": 0.36,
+        "oof_prob": 0.2365,
+        "oof_pred": 0,
+        "base_value_log_odds": -0.5154,
+        "output_log_odds": -1.1722,
+        "total_clicks": 1017.0,
+        "days_since_last_activity": 0.0,
+        "max_inactivity_streak": 15.0,
+        "submission_rate": 1.0,
+        "avg_score": 79.75,
+        "weighted_avg_score": 71.97,
+        "top5_shap_drivers": [
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "1.00",
+            "shap_value": -0.3287
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.00",
+            "shap_value": -0.2553
+          },
+          {
+            "feature": "weighted_avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "71.97",
+            "shap_value": -0.1507
+          },
+          {
+            "feature": "avg_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "79.75",
+            "shap_value": -0.1413
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-3.06",
+            "shap_value": 0.1159
+          }
+        ]
+      },
+      {
+        "milestone": "75%",
+        "fold": 2,
+        "fold_tau": 0.38,
+        "oof_prob": 0.9716,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.6842,
+        "output_log_odds": 3.5329,
+        "total_clicks": 1017.0,
+        "days_since_last_activity": 67.0,
+        "max_inactivity_streak": 67.0,
+        "submission_rate": 0.6667,
+        "avg_score": 79.75,
+        "weighted_avg_score": 71.97,
+        "top5_shap_drivers": [
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "67.00",
+            "shap_value": 1.8137
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.67",
+            "shap_value": 0.725
+          },
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "67.00",
+            "shap_value": 0.519
+          },
+          {
+            "feature": "active_span_days",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "141.00",
+            "shap_value": 0.4714
+          },
+          {
+            "feature": "earned_weight_score",
+            "sedl_dimension": "Cognitive",
+            "raw_value": "28.79",
+            "shap_value": 0.33
+          }
+        ]
+      },
+      {
+        "milestone": "100%",
+        "fold": 2,
+        "fold_tau": 0.42,
+        "oof_prob": 0.8621,
+        "oof_pred": 1,
+        "base_value_log_odds": -0.7731,
+        "output_log_odds": 1.8328,
+        "total_clicks": 1042.0,
+        "days_since_last_activity": 30.0,
+        "max_inactivity_streak": 71.0,
+        "submission_rate": 0.5,
+        "avg_score": 79.75,
+        "weighted_avg_score": 71.97,
+        "top5_shap_drivers": [
+          {
+            "feature": "max_inactivity_streak",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "71.00",
+            "shap_value": 1.7522
+          },
+          {
+            "feature": "submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.50",
+            "shap_value": 0.6786
+          },
+          {
+            "feature": "clicks_trend",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "-2.39",
+            "shap_value": 0.414
+          },
+          {
+            "feature": "days_since_last_activity",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "30.00",
+            "shap_value": -0.3791
+          },
+          {
+            "feature": "course_progress_submission_rate",
+            "sedl_dimension": "Behavioural",
+            "raw_value": "0.50",
+            "shap_value": 0.306
+          }
+        ]
+      }
+    ]
+  }
+}

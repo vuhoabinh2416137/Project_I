@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[vietnamese]{babel}
+  \usepackage[T5,T1]{fontenc}
+  \usepackage{mathptmx}
+\fi\fi
+
+\AtBeginDocument{
+  \renewcommand{\contentsname}{Mục lục}
+  \renewcommand{\tablename}{Bảng}
+  \renewcommand{\figurename}{Hình}
+  \renewcommand{\refname}{Tài liệu tham khảo}
+}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+% Hyperref hoàn toàn đen trắng, không viền, không màu
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do.\do_\do:}
+
+% Cấu hình Header và Footer đen trắng
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Dự án LMS Tiên tiến \& Learning Analytics}}
+\fancyhead[R]{\small\textit{Báo cáo tuần 2}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% Định dạng tiêu đề hoàn toàn chữ đen chuẩn mực
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+
+% Hộp ghi chú / đóng khung thuần đen trắng
+\newtcolorbox{monobox}[1][]{
+  colback=white,
+  colframe=black,
+  fonttitle=\bfseries,
+  coltitle=black,
+  colbacktitle=white,
+  title=#1,
+  boxrule=0.8pt,
+  arc=0mm,
+  left=3mm, right=3mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+% Trang bìa / Tiêu đề học thuật đen trắng
+\begin{center}
+    
+    {\Large \textbf{BÁO CÁO NGHIÊN CỨU TUẦN 2}}\\[0.4cm]
+    {\LARGE \textbf{LMS TIÊN TIẾN VÀ LEARNING ANALYTICS:\\[0.2cm] PHÂN TÍCH DỮ LIỆU HỌC TẬP VÀ DỰ ĐOÁN NGUY CƠ}}\\[0.6cm]
+    
+    {\normalsize \textbf{Mục tiêu}: Thu thập, nạp và kiểm tra chất lượng bộ dữ liệu OULAD}\\[1cm]
+    
+    \begin{tabular}{rl}
+        \textbf{Sinh viên thực hiện:} & Vũ Hoà Bình \\
+        \textbf{Mã số sinh viên:} & 202416137 \\
+        \textbf{Bộ dữ liệu nghiên cứu:} & Open University Learning Analytics Dataset (OULAD) \\
+        \textbf{Thời gian hoàn thành:} & 24 / 10 / 2026 \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.5cm}
+
+\tableofcontents
+\vspace{0.5cm}
+\hrule
+\vspace{0.8cm}
+
+\newpage
+
+\section{Tổng quan tiến độ tuần 2}
+
+Trong tuần 2, trọng tâm chuyển từ cơ sở lý thuyết sang thực nghiệm dữ liệu thực tế.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.4cm} X >{\centering\arraybackslash}p{3cm}@{}}
+\toprule
+\textbf{STT} & \textbf{Nhiệm vụ nghiên cứu \& triển khai} & \textbf{Trạng thái} \\
+\midrule
+\textbf{T2.1} & Thu thập và chuẩn bị hoàn chỉnh 7 bảng dữ liệu gốc của bộ dữ liệu OULAD & HOÀN THÀNH \\
+\textbf{T2.2} & Thiết lập quy trình tiếp nhận, kiểm tra cấu trúc, miền giá trị và định dạng thuộc tính của từng bảng & HOÀN THÀNH \\
+\textbf{T2.3} & Kiểm định giá trị khuyết thiếu (Missing Values Audit) và phân tích nguyên nhân & HOÀN THÀNH \\
+\textbf{T2.4} & Kiểm tra tính toàn vẹn quan hệ (Referential Integrity) qua 4 phép đối chiếu & HOÀN THÀNH \\
+\textbf{T2.5} & Khảo sát phân bố biến mục tiêu (\texttt{final\_result}) và ánh xạ bài toán nhị phân & HOÀN THÀNH \\
+\textbf{T2.6} & Khảo sát ban đầu tương tác tài nguyên LMS theo Khung lý thuyết SEDL & HOÀN THÀNH \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng kết tiến độ hoàn thành các nhiệm vụ trong Tuần 2}
+\end{table}
+
+\section{Thống kê kỹ thuật 7 bảng OULAD}
+
+Dưới đây là bảng tổng hợp các thông số kỹ thuật, số lượng bản ghi, số chiều thuộc tính và dung lượng lưu trữ của 7 bảng dữ liệu gốc OULAD~\cite{kuzilek2017}:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l r r r X@{}}
+\toprule
+\textbf{Bảng dữ liệu} & \textbf{Số dòng} & \textbf{Số cột} & \textbf{Dung lượng dữ liệu} & \textbf{Nội dung nghiệp vụ} \\
+\midrule
+\texttt{courses} & 22 & 3 & 0.001 MB & 22 đợt mở lớp (7 module, mở từ 2 đến 4 đợt) \\
+\texttt{assessments} & 206 & 6 & 0.010 MB & Cấu trúc bài kiểm tra (TMA, CMA, Exam) \\
+\texttt{studentInfo} & 32,593 & 12 & 3.300 MB & Nhân khẩu học \& kết quả cuối kỳ \\
+\texttt{studentRegistration} & 32,593 & 5 & 1.060 MB & Nhật ký ngày đăng ký và hủy môn \\
+\texttt{studentAssessment} & 173,912 & 5 & 5.430 MB & Điểm số và ngày nộp bài thực tế \\
+\texttt{vle} & 6,364 & 6 & 0.250 MB & Danh mục tài nguyên Moodle \\
+\texttt{studentVle} & 10,655,280 & 6 & 432.810 MB & Log tương tác click chuột theo ngày \\
+\midrule
+\textbf{Tổng cộng} & \textbf{10,900,970} & \textbf{43} & \textbf{442.861 MB} & \textbf{Hệ thống 7 bảng liên kết} \\
+\bottomrule
+\end{tabularx}
+\caption{Thống kê quy mô và cấu trúc 7 bảng dữ liệu OULAD}
+\end{table}
+
+
+\newpage
+
+\section{Kiểm định chất lượng dữ liệu \& Missing Data Audit}
+
+\subsection{Kết quả kiểm tra giá trị khuyết thiếu}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}l r r r r Y@{}}
+\toprule
+\textbf{Bảng dữ liệu} & \textbf{Tổng số ô} & \textbf{Số ô Missing} & \textbf{Tỷ lệ (\% ô)} & \textbf{Dòng trùng} & \textbf{Đặc điểm dữ liệu} \\
+\midrule
+\texttt{courses} & 66 & 0 & 0.00\% & 0 & Đầy đủ, không khuyết thiếu \\
+\texttt{assessments} & 1,236 & 11 & 0.89\% & 0 & Thiếu ngày thi Exam cuối kỳ \\
+\texttt{studentInfo} & 391,116 & 1,111 & 0.28\% & 0 & Thiếu chỉ số kinh tế vùng IMD \\
+\texttt{studentRegistration} & 162,965 & 22,566 & 13.85\% & 0 & Phần lớn do cấu trúc nghiệp vụ \\
+\texttt{studentAssessment} & 869,560 & 173 & 0.02\% & 0 & Thiếu điểm nộp bài của sinh viên \\
+\texttt{vle} & 38,184 & 10,486 & 27.46\% & 0 & Thiếu tuần bắt đầu/kết thúc \\
+\texttt{studentVle} & 63,931,680 & 0 & 0.00\% & 787,170$^*$ & Trùng lặp toàn phần (xem chú thích) \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng tổng hợp kiểm định giá trị khuyết thiếu (Missing Values Audit)}
+
+\vspace{0.15cm}
+\noindent\footnotesize$^*$\textit{Chú thích}: Trong bảng \texttt{studentVle}~\cite{kuzilek2017}, có 787,170 bản ghi trùng lặp hoàn toàn trên cả 6 trường dữ liệu (và sẽ tiếp tục đối chiếu số bản ghi trùng theo bộ khóa tổ hợp 5 trường \texttt{(code\_module, code\_presentation, id\_student, id\_site, date)} ở Tuần 3), nhiều khả năng phản ánh các phiên tương tác riêng biệt trong ngày trước khi cộng gộp theo $\sum \text{sum\_click}$ để tránh tính đôi.
+\end{table}
+
+\subsection{Phân tích bản chất và chiến lược xử lý dữ liệu khuyết thiếu}
+
+Để đảm bảo tính hợp lệ sư phạm và độ tin cậy của mô hình học máy, dựa trên phân loại cơ chế khuyết thiếu dữ liệu của Rubin (1976)~\cite{rubin1976} (MCAR/MAR/MNAR và khuyết thiếu cấu trúc) cùng đặc tả OULAD~\cite{kuzilek2017}, các biến khuyết thiếu được phân thành 4 nhóm bản chất:
+
+\begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Khuyết thiếu có ý nghĩa cấu trúc nghiệp vụ (Structural Missing) -- Cảnh báo rò rỉ dữ liệu}:
+    \begin{itemize}
+        \item Trường \texttt{date\_unregistration} trong bảng \texttt{studentRegistration} có \textbf{22,521 giá trị khuyết thiếu (69.1\% số dòng)}.
+        \item \textit{Bản chất}: Sinh viên không hủy môn học sẽ không có ngày hủy (22,521 lượt gồm 3,024 \texttt{Distinction}, 12,361 \texttt{Pass}, 7,043 \texttt{Fail} và 93 \texttt{Withdrawn}). Trong \textbf{10,072} lượt đăng ký có ghi nhận ngày hủy môn (\texttt{date\_\hspace{0pt}unregistration} khác rỗng), có \textbf{10,063} lượt mang nhãn \texttt{Withdrawn} và \textbf{9} lượt ngoại lệ mang nhãn \texttt{Fail}; đồng thời có \textbf{93} lượt \texttt{Withdrawn} còn lại (trong tổng số 10,156 lượt \texttt{Withdrawn}) bị khuyết ngày hủy môn, có thể do bỏ học ngang mà không làm thủ tục rút. 45 giá trị khuyết thiếu còn lại thuộc trường \texttt{date\_\hspace{0pt}registration} (0.14\%) sẽ được xử lý ở giai đoạn tiền xử lý.
+        \item\textit{Chiến lược xử lý}: Tuân thủ nguyên tắc chống rò rỉ dữ liệu (Data Leakage) của Kaufman et al. (2012)~\cite{kaufman2012}, thông tin hủy môn chỉ được dùng nếu xảy ra trước mốc dự đoán $t$, không sử dụng thông tin hủy môn sau mốc $t$.
+    \end{itemize}
+
+    \item \textbf{Khuyết thiếu do đặc thù lịch trình thi cử}:
+    \begin{itemize}
+        \item Trường \texttt{date} trong bảng \texttt{assessments} thiếu \textbf{11 giá trị (5.3\% số dòng)}.
+        \item \textit{Bản chất}: Toàn bộ 11 bài bị thiếu đều là bài thi kết thúc môn (loại đánh giá \texttt{Exam})~\cite{kuzilek2017}, do ngày thi cuối kỳ không cố định từ đầu khóa.
+        \item \textit{Chiến lược xử lý}: Gán hạn thi bằng độ dài khóa học \texttt{module\_presentation\_length} lấy từ bảng \texttt{courses}.
+    \end{itemize}
+
+    \item \textbf{Khuyết thiếu do chính sách mở của hệ thống LMS}:
+    \begin{itemize}
+        \item Mỗi trường trong hai trường \texttt{week\_from} và \texttt{week\_to} của bảng \texttt{vle} đều khuyết thiếu \textbf{5,243 giá trị (82.4\% số dòng)}, tương ứng tổng cộng 10,486 ô dữ liệu khuyết thiếu.
+        \item \textit{Bản chất}: Do các tài nguyên học tập (như tài liệu \texttt{oucontent}, diễn đàn \texttt{forumng}, trang chủ \texttt{homepage}) được mở tự do xuyên suốt khóa học cho sinh viên tra cứu, không giới hạn tuần bắt đầu/kết thúc~\cite{kuzilek2017}.
+        \item \textit{Chiến lược xử lý}: Sử dụng loại tài nguyên (\texttt{activity\_\hspace{0pt}type}) để phân nhóm đặc trưng SEDL~\cite{bergdahl2024}.
+    \end{itemize}
+
+    \pagebreak
+    \item \textbf{Khuyết thiếu thông tin cá nhân và điểm số}:
+    \begin{itemize}
+        \item Trường \texttt{imd\_band} trong bảng \texttt{studentInfo} thiếu \textbf{1,111 giá trị (3.4\% số dòng)}: Biến này phản ánh Chỉ số Thiếu thốn Đa chiều tại Anh Quốc (English Indices of Deprivation)~\cite{dclg2015}; giá trị thiếu có thể do sinh viên không cư trú tại Anh hoặc không kê khai mã bưu chính~\cite{kuzilek2017}. Xử lý bằng cách tạo nhóm danh mục riêng (\texttt{Missing}).
+        \item Trường \texttt{score} trong bảng \texttt{studentAssessment} thiếu \textbf{173 giá trị (0.1\% số dòng)}: Có thể do sinh viên nộp bài nhưng gặp sự cố kỹ thuật hoặc bài thi chưa hoàn tất quy trình chấm. Xử lý bằng cách điền trung vị điểm của chính bài kiểm tra đó, vì điền 0 sẽ ngầm coi sinh viên trượt bài.
+    \end{itemize}
+\end{enumerate}
+
+\section{Kiểm tra tính toàn vẹn quan hệ}
+
+\subsection{Kiểm tra liên kết khóa ngoại giữa các bảng}
+
+Một hệ thống phân tích học tập đòi hỏi dữ liệu phải có tính nhất quán quan hệ chặt chẽ. Kết quả kiểm tra đối chiếu tập hợp khóa ngoại trên 7 bảng OULAD~\cite{kuzilek2017}:
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
+    \item \textbf{Kiểm tra 1}: Sinh viên trong bảng log tương tác \texttt{studentVle} không tồn tại trong bảng thông tin trung tâm \texttt{studentInfo}: $\mathbf{0}$ \textbf{sinh viên (100\% hợp lệ)}.
+    \item \textbf{Kiểm tra 2}: Sinh viên có bài nộp trong \texttt{studentAssessment} không tồn tại trong \texttt{studentInfo}: $\mathbf{0}$ \textbf{sinh viên (100\% hợp lệ)}.
+    \item \textbf{Kiểm tra 3}: Mã bài kiểm tra trong bảng \texttt{studentAssessment} không nằm trong danh mục bài thi của \texttt{assessments}: $\mathbf{0}$ \textbf{bài (100\% hợp lệ)}.
+    \item \textbf{Kiểm tra 4}: Mã tài nguyên \texttt{id\_site} trong log tương tác không nằm trong danh mục tài nguyên \texttt{vle}: $\mathbf{0}$ \textbf{tài nguyên (100\% hợp lệ)}.
+\end{itemize}
+
+
+\subsection{Sơ đồ luồng nạp và kiểm định dữ liệu}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.1cm, auto,
+    block/.style={rectangle, draw=black, fill=white, inner sep=4.5pt, text width=2.9cm, font=\scriptsize, align=center},
+    decision/.style={diamond, draw=black, fill=white, inner sep=1.5pt, text width=1.9cm, font=\tiny, align=center},
+    edge/.style={draw=black, thick, -latex}]
+
+    \node[block] (raw) {\textbf{Dữ liệu gốc OULAD}\\\tiny 7 bảng quan hệ (442.861 MB)};
+    \node[block, right=1.0cm of raw] (load) {\textbf{Nạp \& Chuẩn hóa}\\\tiny Kiểm tra cấu trúc \& kiểu dữ liệu};
+    \node[decision, right=1.0cm of load] (check) {\textbf{Kiểm tra Khóa}\\Tính toàn vẹn \& Missing};
+    \node[block, above right=0.2cm and 1.0cm of check] (clean) {\textbf{Dữ liệu Hợp chuẩn}\\\tiny Missing kiểm soát};
+    \node[block, below right=0.2cm and 1.0cm of check] (log) {\textbf{Cảnh báo rò rỉ dữ liệu}\\\tiny Chỉ dùng dữ liệu trước mốc $t$\\\texttt{date\_unregistration}};
+
+    \path[edge] (raw) -- (load);
+    \path[edge] (load) -- (check);
+    \path[edge] (check) |- node[above, font=\tiny]{0 bản ghi mồ côi (4 phép thử)} (clean);
+    \path[edge] (check) |- node[below, font=\tiny]{Khuyết thiếu cấu trúc} (log);
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\section{Phân tích phân bố biến mục tiêu (Target Distribution)}
+
+\subsection{Phân bố 4 lớp kết quả học tập gốc}
+
+Biến mục tiêu \texttt{final\_result} trong bảng \texttt{studentInfo} phản ánh kết quả học tập cuối cùng của 32,593 lượt đăng ký môn học (thuộc 28,785 sinh viên duy nhất):
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l c c X@{}}
+\toprule
+\textbf{Kết quả gốc (\texttt{final\_result})} & \textbf{Số lượt đăng ký} & \textbf{Tỷ trọng (\%)} & \textbf{Ý nghĩa sư phạm trong giáo dục từ xa} \\
+\midrule
+\textbf{Pass} (Đỗ môn học) & 12,361 & 37.93\% & Đạt yêu cầu tất cả bài kiểm tra và điểm thi \\
+\textbf{Withdrawn} (Bỏ học giữa chừng) & 10,156 & 31.16\% & Rút môn học trước hoặc trong quá trình học \\
+\textbf{Fail} (Trượt môn học) & 7,052 & 21.64\% & Hoàn thành khóa học nhưng điểm không đạt chuẩn \\
+\textbf{Distinction} (Đỗ xuất sắc) & 3,024 & 9.28\% & Đạt điểm số xuất sắc ở toàn bộ các cấu phần \\
+\midrule
+\textbf{Tổng số} & \textbf{32,593} & \textbf{100.00\%} & \textbf{Quy mô toàn bộ 32,593 lượt đăng ký OULAD} \\
+\bottomrule
+\end{tabularx}
+\caption{Phân bố chi tiết 4 lớp kết quả học tập gốc trong OULAD}
+\end{table}
+
+\subsection{Ánh xạ và phân tích bài toán phân loại nhị phân}
+
+Nhằm phục vụ bài toán can thiệp sớm của cố vấn học tập theo định hướng của Jayaprakash et al. (2014)~\cite{jayaprakash2014}, 4 lớp gốc được ánh xạ thành bài toán nhị phân chuẩn:
+\begin{itemize}
+    \item \textbf{Lớp 0 -- Not At-Risk (An toàn)}: Gồm \texttt{Pass} và \texttt{Distinction} với tổng số \textbf{15,385 lượt đăng ký (chiếm 47.20\%)}.
+    \item \textbf{Lớp 1 -- At-Risk (Nguy cơ)}: Gồm \texttt{Fail} và \texttt{Withdrawn} với tổng số \textbf{17,208 lượt đăng ký (chiếm 52.80\%, lớp đa số nhẹ)}.
+\end{itemize}
+
+
+\subsection{Giả thuyết về sự phân hóa hành vi giữa Withdrawn và Fail}
+
+Phù hợp với các quan sát theo lát cắt thời gian của Hlosta et al. (2017)~\cite{hlosta2017} và Adnan et al. (2021)~\cite{adnan2021}, dù cùng được gán nhãn \textbf{At-Risk}, hai phân nhóm này có thể biểu hiện quỹ đạo hành vi khác biệt:
+\begin{enumerate}
+    \item \textbf{Nhóm Withdrawn (Bỏ học giữa kỳ -- 31.16\%)}: Giả thuyết sinh viên ngừng tương tác trên hệ thống LMS từ sớm, dẫn đến khoảng cách ngưng hoạt động (\texttt{inactivity\_gap}) kéo dài.
+    \item \textbf{Nhóm Fail (Thi trượt -- 21.64\%)}: Giả thuyết sinh viên vẫn duy trì đăng nhập và click chuột đến cuối kỳ nhưng điểm số bài tập (\texttt{score}) thấp và thời gian nộp bài bị trễ hạn thường xuyên (\texttt{avg\_submit\_delay}).
+\end{enumerate}
+Nếu giả thuyết được xác nhận, việc kết hợp đặc trưng đa chiều theo khung Adapted SEDL + Context (Behavioural, Cognitive, Social và Demographic)~\cite{bergdahl2024} sẽ vượt trội hơn cách đếm click đơn thuần~\cite{fincham2019}.
+
+\section{Phân tích tương tác tài nguyên học tập theo Khung SEDL}
+
+\subsection{Tỷ trọng tương tác các loại tài nguyên VLE}
+Bảng log \texttt{studentVle} ghi nhận tổng cộng \textbf{10,655,280 dòng log tương tác} (tương ứng với \textbf{39,605,099 lượt click} $\sum \texttt{sum\_click}$) trên 20 danh mục tài nguyên trực tuyến. Thống kê tỷ lệ phân bổ click cho thấy sự tập trung rõ rệt vào các nhóm tài nguyên chủ lực:
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l c c X@{}}
+\toprule
+\textbf{Loại tài nguyên (\texttt{activity\_type})} & \textbf{Tỷ lệ lượt click} & \textbf{Chiều tương tác SEDL} & \textbf{Vai trò sư phạm trong hệ thống VLE} \\
+\midrule
+\texttt{oucontent} & 28.30\% & Cognitive & Tài liệu bài giảng số hóa chính thống của môn học \\
+\texttt{forumng} & 20.13\% & Social & Diễn đàn trao đổi thảo luận giữa SV và giảng viên \\
+\texttt{quiz} & 17.63\% & Cognitive & Bài tập trắc nghiệm kiểm tra kiến thức \\
+\texttt{homepage} & 17.55\% & Behavioural & Trang chủ môn học, kiểm tra thông báo và lịch trình \\
+\texttt{subpage} & 8.61\% & Cognitive & Trang nội dung phụ và điều hướng cấu trúc bài học \\
+15 loại còn lại (\texttt{resource}, \texttt{ouwiki}, \texttt{url}, \ldots) & 7.78\% & Support/Social & Tài liệu đọc thêm, wiki, liên kết ngoài \\
+\bottomrule
+\end{tabularx}
+\caption{Phân bố lượt click theo loại tài nguyên VLE và ánh xạ theo Khung SEDL}
+
+\vspace{0.15cm}
+\noindent\footnotesize\textit{Ghi chú:} Tỷ lệ phần trăm được tính dựa trên tổng số lượt click thực tế ($\sum \texttt{sum\_click} = 39{,}605{,}099$) của 10,655,280 dòng log tương tác trong bảng \texttt{studentVle} kết hợp bảng \texttt{vle}~\cite{kuzilek2017}; ánh xạ chiều dựa trên Khung SEDL~\cite{bergdahl2024} (không gán biến tĩnh vào chiều \textit{Emotional}).
+\end{table}
+
+\subsection{Ý nghĩa đối với quá trình trích xuất đặc trưng (Feature Engineering)}
+Kết quả phân tích tương tác tài nguyên cho thấy sự tương thích bước đầu của OULAD~\cite{kuzilek2017} với Khung lý thuyết SEDL của Bergdahl et al. (2024)~\cite{bergdahl2024}:
+\begin{itemize}
+    \item Tài nguyên học tập (\texttt{oucontent} và \texttt{subpage}) chiếm khoảng 36.9\% tổng số click (trong đó \texttt{subpage} được xếp vào chiều Nhận thức do đóng vai trò điều hướng cấu trúc nội dung bài học), phản ánh tương tác với học liệu (\textit{Cognitive Engagement}).
+    \item Diễn đàn trao đổi chiếm hơn \textbf{20\%} tổng số tương tác, cung cấp dữ liệu để đo lường mức độ tham gia cộng đồng (\textit{Social Engagement}), dù như Fincham et al. (2019)~\cite{fincham2019} lưu ý, số click diễn đàn mới phản ánh tần suất truy cập.
+    \item Tỷ lệ click quiz chiếm 17.6\% trên toàn hệ thống; đặc trưng sẽ được tính theo từng sinh viên (tỷ lệ click quiz trên tổng click của sinh viên đó) và là chỉ báo gián tiếp cho tự điều chỉnh học tập (\textit{self-regulated learning})~\cite{zimmerman2000}.
+\end{itemize}
+
+\newpage
+
+\section{Kế hoạch triển khai tuần 3}
+
+Bước sang tuần 3, đề tài sẽ tiến hành khai phá dữ liệu học tập (Exploratory Data Analysis - EDA) để trả lời định lượng cho các Giả thuyết H1a, H1b, H1c trong Câu hỏi nghiên cứu RQ1:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\centering\arraybackslash}p{1.4cm} X@{}}
+\toprule
+\textbf{STT} & \textbf{Nội dung công việc tuần 3} \\
+\midrule
+\textbf{T3.1} & Phân tích phân bố số lượt click giữa nhóm At-Risk vs Not At-Risk \\
+\textbf{T3.2} & Khảo sát chuỗi thời gian: Xu hướng click theo tuần học (Temporal Trends), tách riêng Withdrawn và Fail \\
+\textbf{T3.3} & Đánh giá mối quan hệ giữa điểm bài tập đầu tiên (\texttt{TMA1}) với kết quả môn \\
+\textbf{T3.4} & Kiểm định thống kê: Welch $t$-test~\cite{welch1947} và ANOVA~\cite{fisher1925} cho sự khác biệt mức độ tương tác \\
+\textbf{T3.5} & Phân tích ma trận tương quan giữa các nhóm đặc trưng nhân khẩu học và LMS \\
+\textbf{T3.6} & Kiểm tra bản ghi trùng lặp hoàn toàn trên cả 6 trường dữ liệu của bảng \texttt{studentVle} và hoàn tất các phép đối chiếu khóa ngoại mở rộng \\
+\textbf{T3.7} & Thiết lập và chạy đối chuẩn các mô hình dự đoán cơ sở (baseline) từ các công trình nghiên cứu trước \\
+\bottomrule
+\end{tabularx}
+\caption{Kế hoạch phân công nhiệm vụ nghiên cứu trong tuần 3}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{adnan2021}
+M.~Adnan, A.~Habib, J.~Ashraf, S.~Mussadiq, A.~A.~Raza, M.~Abid, M.~Bashir, and S.~U.~Khan (2021). Predicting at-risk students at different percentages of course length for early intervention using machine learning models. \textit{IEEE Access}, 9, 7519--7539. DOI: \url{https://doi.org/10.1109/ACCESS.2021.3049446}
+
+\bibitem{bergdahl2024}
+N.~Bergdahl, M.~Bond, J.~Sj\"oberg, M.~Dougherty, and E.~Oxley (2024). Unpacking student engagement in higher education learning analytics: a systematic review. \textit{International Journal of Educational Technology in Higher Education}, 21, 63. DOI: \url{https://doi.org/10.1186/s41239-024-00493-y}
+
+\bibitem{dclg2015}
+Department for Communities and Local Government (2015). \textit{The English Indices of Deprivation 2015: Statistical Release}. London, UK: UK Government.
+
+\bibitem{fincham2019}
+E.~Fincham, A.~Whitelock-Wainwright, V.~Kovanovi\'c, S.~Joksimovi\'c, J.-P.~van~Staalduinen, and D.~Ga\v{s}evi\'c (2019). Counting clicks is not enough. In \textit{Proceedings of the 9th International Conference on Learning Analytics \& Knowledge (LAK '19)}, pp.~501--510. ACM. DOI: \url{https://doi.org/10.1145/3303772.3303775}
+
+\bibitem{fisher1925}
+R.~A.~Fisher (1925). \textit{Statistical Methods for Research Workers}. Edinburgh and London: Oliver and Boyd.
+
+\bibitem{hlosta2017}
+M.~Hlosta, Z.~Zdrahal, and J.~Zendulka (2017). Ouroboros: Early identification of at-risk students without models based on legacy data. In \textit{Proceedings of the 7th International Learning Analytics \& Knowledge Conference (LAK '17)}, pp.~6--15. ACM. DOI: \url{https://doi.org/10.1145/3027385.3027449}
+
+\bibitem{jayaprakash2014}
+S.~M.~Jayaprakash, E.~W.~Moody, E.~J.~M.~Laur\'ia, J.~R.~Regan, and J.~D.~Baron (2014). Early alert of academically at-risk students: An open source analytics initiative. \textit{Journal of Learning Analytics}, 1(1), 6--47. DOI: \url{https://doi.org/10.18608/jla.2014.11.3}
+
+\bibitem{kaufman2012}
+S.~Kaufman, S.~Rosset, C.~Perlich, and O.~Stitelman (2012). Leakage in data mining: Formulation, detection, and avoidance. \textit{ACM Transactions on Knowledge Discovery from Data (TKDD)}, 6(4), Article~15, pp.~15:1--15:21. DOI: \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{kuzilek2017}
+J.~Kuzilek, M.~Hlosta, and Z.~Zdrahal (2017). Open University Learning Analytics dataset. \textit{Scientific Data}, 4, 170171. DOI: \url{https://doi.org/10.1038/sdata.2017.171}
+
+\bibitem{rubin1976}
+D.~B.~Rubin (1976). Inference and missing data. \textit{Biometrika}, 63(3), 581--592. DOI: \url{https://doi.org/10.1093/biomet/63.3.581}
+
+\bibitem{welch1947}
+B.~L.~Welch (1947). The generalization of `Student's' problem when several different population variances are involved. \textit{Biometrika}, 34(1--2), 28--35. DOI: \url{https://doi.org/10.1093/biomet/34.1-2.28}
+
+\bibitem{zimmerman2000}
+B.~J.~Zimmerman (2000). Attaining self-regulation: A social cognitive perspective. In M.~Boekaerts, P.~R.~Pintrich, and M.~Zeidner (Eds.), \textit{Handbook of Self-Regulation}, pp.~13--39. San Diego, CA: Academic Press.
+
+\end{thebibliography}
+
+\vspace{0.8cm}
+\begin{center}
+    \textbf{--- HẾT ---}
+\end{center}
+
+\end{document}

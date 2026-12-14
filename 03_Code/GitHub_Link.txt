@@ -24,7 +24,7 @@ Live Web Demo URL     : https://lms-early-warning-xai.streamlit.app/
 --------------------------------------------------------------------------------
 3. LIÊN KẾT LƯU TRỮ DỰ PHÒNG (GOOGLE DRIVE)
 --------------------------------------------------------------------------------
-Google Drive Backup Link : [Chưa điền — Sinh viên bổ sung link Google Drive lưu toàn bộ bản nộp trước khi nộp ĐAMH]
+Google Drive Backup Link : https://drive.google.com/drive/folders/1gjFh3slVE0TpSGGDdXIQwp2J8joz6-cA
 
 --------------------------------------------------------------------------------
 4. CẤU TRÚC THƯ MỤC TRONG 03_Code/

@@ -120,7 +120,7 @@
       "cohens_d_100": 2.4371080870764223,
       "mutual_info_100": 0.37283875373771114,
       "rf_gini_importance_100": 0.027846858106747665,
-      "rf_perm_importance_100": 0.0006783311828083338,
+      "rf_perm_importance_100": 0.0006783311828083116,
       "rank_overall_100": 11
     },
     {
@@ -131,7 +131,7 @@
       "cohens_d_100": 1.6364207008652942,
       "mutual_info_100": 0.31534319125657406,
       "rf_gini_importance_100": 0.022530179611662017,
-      "rf_perm_importance_100": 0.00026753590550161467,
+      "rf_perm_importance_100": 0.00026753590550163684,
       "rank_overall_100": 12
     },
     {
@@ -232,7 +232,7 @@
       "cohens_d_75": 2.2697891520071756,
       "mutual_info_75": 0.38535400314084645,
       "rf_gini_importance_75": 0.10485522586521893,
-      "rf_perm_importance_75": 0.005671668687678965,
+      "rf_perm_importance_75": 0.005671668687678988,
       "rank_overall_75": 1
     },
     {
@@ -287,7 +287,7 @@
       "cohens_d_75": 1.989622145639743,
       "mutual_info_75": 0.3321247151974409,
       "rf_gini_importance_75": 0.0524220795837741,
-      "rf_perm_importance_75": 0.0054919237829798686,
+      "rf_perm_importance_75": 0.005491923782979935,
       "rank_overall_75": 6
     },
     {
@@ -331,7 +331,7 @@
       "cohens_d_75": 1.7948208701805817,
       "mutual_info_75": 0.3362580193422795,
       "rf_gini_importance_75": 0.031957061090523306,
-      "rf_perm_importance_75": 0.0006851953474655171,
+      "rf_perm_importance_75": 0.0006851953474654726,
       "rank_overall_75": 10
     },
     {
@@ -441,7 +441,7 @@
       "cohens_d_75": 0.5698356585766522,
       "mutual_info_75": 0.3058799427027128,
       "rf_gini_importance_75": 0.01413007915399574,
-      "rf_perm_importance_75": 0.0001463121674071699,
+      "rf_perm_importance_75": 0.0001463121674071255,
       "rank_overall_75": 20
     }
   ],
@@ -454,7 +454,7 @@
       "cohens_d_50": 1.8152112135973084,
       "mutual_info_50": 0.3001245020948484,
       "rf_gini_importance_50": 0.09521205571537816,
-      "rf_perm_importance_50": 0.008425734363858562,
+      "rf_perm_importance_50": 0.008425734363858494,
       "rank_overall_50": 1
     },
     {
@@ -465,7 +465,7 @@
       "cohens_d_50": -1.7018468139912402,
       "mutual_info_50": 0.30654910531763946,
       "rf_gini_importance_50": 0.08803839273693566,
-      "rf_perm_importance_50": 0.00608362957785209,
+      "rf_perm_importance_50": 0.006083685083226697,
       "rank_overall_50": 2
     },
     {
@@ -520,7 +520,7 @@
       "cohens_d_50": -1.6531881007180405,
       "mutual_info_50": 0.2729537416780825,
       "rf_gini_importance_50": 0.04172278176704023,
-      "rf_perm_importance_50": 0.0014325197108836507,
+      "rf_perm_importance_50": 0.0014325197108836728,
       "rank_overall_50": 7
     },
     {
@@ -542,7 +542,7 @@
       "cohens_d_50": 1.4457621673318357,
       "mutual_info_50": 0.26010891896318244,
       "rf_gini_importance_50": 0.03286944373411746,
-      "rf_perm_importance_50": 0.0009737677899350983,
+      "rf_perm_importance_50": 0.0009737677899350761,
       "rank_overall_50": 9
     },
     {
@@ -597,7 +597,7 @@
       "cohens_d_50": 1.442696886645472,
       "mutual_info_50": 0.2591235714559037,
       "rf_gini_importance_50": 0.022863550445039883,
-      "rf_perm_importance_50": 0.0008199994005420042,
+      "rf_perm_importance_50": 0.0008199994005420486,
       "rank_overall_50": 14
     },
     {
@@ -1075,7 +1075,7 @@
       "cohens_d_50": -1.7018468139912402,
       "mutual_info_50": 0.30654910531763946,
       "rf_gini_importance_50": 0.08803839273693566,
-      "rf_perm_importance_50": 0.00608362957785209,
+      "rf_perm_importance_50": 0.006083685083226697,
       "rank_overall_50": 2
     },
     {
@@ -1095,7 +1095,7 @@
       "cohens_d_50": -1.6531881007180405,
       "mutual_info_50": 0.2729537416780825,
       "rf_gini_importance_50": 0.04172278176704023,
-      "rf_perm_importance_50": 0.0014325197108836507,
+      "rf_perm_importance_50": 0.0014325197108836728,
       "rank_overall_50": 7
     },
     {
@@ -1155,7 +1155,7 @@
       "cohens_d_50": -0.10842479052717365,
       "mutual_info_50": 0.10498069144827848,
       "rf_gini_importance_50": 0.009496252767312065,
-      "rf_perm_importance_50": 0.0005859517377068135,
+      "rf_perm_importance_50": 0.0005859517377068358,
       "rank_overall_50": 24
     },
     {
@@ -1439,7 +1439,7 @@
       "cohens_d_100": 2.4371080870764223,
       "mutual_info_100": 0.37283875373771114,
       "rf_gini_importance_100": 0.027846858106747665,
-      "rf_perm_importance_100": 0.0006783311828083338,
+      "rf_perm_importance_100": 0.0006783311828083116,
       "rank_overall_100": 11
     },
     {
@@ -1499,7 +1499,7 @@
       "cohens_d_100": 1.440279634277483,
       "mutual_info_100": 0.23851945912099493,
       "rf_gini_importance_100": 0.003543145105521793,
-      "rf_perm_importance_100": 1.7539698368840285e-05,
+      "rf_perm_importance_100": 1.7539698368862488e-05,
       "rank_overall_100": 35
     },
     {

@@ -103,7 +103,7 @@
         "cohens_d_100": 2.7837566005935037,
         "mutual_info_100": 0.44829687082220704,
         "rf_gini_importance_100": 0.1383004506751553,
-        "rf_perm_importance_100": 0.007661536366566324
+        "rf_perm_importance_100": 0.00766153636656639
       },
       {
         "feature_name": "active_span_days",
@@ -143,7 +143,7 @@
         "cohens_d_100": 1.96085611595912,
         "mutual_info_100": 0.36490858741956544,
         "rf_gini_importance_100": 0.06237653092209205,
-        "rf_perm_importance_100": 0.0017359120883674972
+        "rf_perm_importance_100": 0.0017359120883674527
       },
       {
         "feature_name": "num_submissions",
@@ -203,7 +203,7 @@
         "cohens_d_100": 1.6078080996510213,
         "mutual_info_100": 0.29082405376113196,
         "rf_gini_importance_100": 0.022405667878546785,
-        "rf_perm_importance_100": 0.0007197936976237162
+        "rf_perm_importance_100": 0.0007197936976237384
       },
       {
         "feature_name": "clicks_per_day",
@@ -213,7 +213,7 @@
         "cohens_d_100": 1.08073226071998,
         "mutual_info_100": 0.2490841982024441,
         "rf_gini_importance_100": 0.022299457249939363,
-        "rf_perm_importance_100": 0.0006569616135930101
+        "rf_perm_importance_100": 0.0006569616135929657
       },
       {
         "feature_name": "score_std",
@@ -365,7 +365,7 @@
         "cohens_d_75": 1.516646574859527,
         "mutual_info_75": 0.2868437301820166,
         "rf_gini_importance_75": 0.04044438205374066,
-        "rf_perm_importance_75": 0.0009013147743096583
+        "rf_perm_importance_75": 0.0009013147743096361
       },
       {
         "feature_name": "weighted_avg_score",
@@ -507,7 +507,7 @@
         "cohens_d_50": 1.66630819541328,
         "mutual_info_50": 0.2691255949957667,
         "rf_gini_importance_50": 0.09510341526642768,
-        "rf_perm_importance_50": 0.01159455470073174
+        "rf_perm_importance_50": 0.011594554700731763
       },
       {
         "feature_name": "earned_weight_score",
@@ -527,7 +527,7 @@
         "cohens_d_50": 1.8152112135973084,
         "mutual_info_50": 0.29955982496881384,
         "rf_gini_importance_50": 0.07609081047281428,
-        "rf_perm_importance_50": 0.009722691448213028
+        "rf_perm_importance_50": 0.009722691448213005
       },
       {
         "feature_name": "course_progress_submission_rate",

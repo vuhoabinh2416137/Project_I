@@ -5,11 +5,11 @@
     "top_gbdt_by_auc": "XGBoost (Tuned)",
     "selected_tree_model": "XGBoost (Tuned)",
     "auc_gap_xgb_vs_top_gbdt": 0.0,
-    "paired_ttest_auc_xgb_vs_catboost_p": 0.8032,
-    "paired_ttest_brier_xgb_vs_catboost_p": 0.0003,
-    "xgb_brier_mean": 0.151,
-    "catboost_brier_mean": 0.1548,
-    "rationale": "XGBoost (Tuned) được chọn làm mô hình cây giải thích chuẩn (ΔAUC so với top GBDT 'XGBoost (Tuned)' = 0.0000, paired t-test p=0.8032, Brier=0.1510 vs 0.1548, tương thích trực tiếp Exact C++ TreeSHAP pred_contribs=True với sai số cộng tính <= 1e-6)."
+    "paired_ttest_auc_xgb_vs_catboost_p": 0.2738,
+    "paired_ttest_brier_xgb_vs_catboost_p": 0.001,
+    "xgb_brier_mean": 0.1509,
+    "catboost_brier_mean": 0.1549,
+    "rationale": "XGBoost (Tuned) được chọn làm mô hình cây giải thích chuẩn (ΔAUC so với top GBDT 'XGBoost (Tuned)' = 0.0000, paired t-test p=0.2738, Brier=0.1509 vs 0.1549, tương thích trực tiếp Exact C++ TreeSHAP pred_contribs=True với sai số cộng tính <= 1e-6)."
   },
   "xgb_unweighted_calibrated": true,
   "catboost_status": "Native CatBoostClassifier loaded successfully.",
@@ -170,23 +170,23 @@
     }
   },
   "fold_thresholds": [
-    0.35,
-    0.33,
+    0.37,
+    0.31,
     0.36,
     0.33,
-    0.35
+    0.37
   ],
-  "mean_threshold": 0.344,
+  "mean_threshold": 0.348,
   "cv_5fold_performance_25pct_dynamic": {
-    "roc_auc_mean": 0.8485,
-    "roc_auc_sd": 0.0043,
-    "pr_auc_mean": 0.8288,
-    "recall_mean": 0.775,
-    "recall_sd": 0.0161,
-    "f1_mean": 0.7244,
-    "f1_sd": 0.0069,
-    "precision_mean": 0.6803,
-    "accuracy_mean": 0.756,
-    "brier_mean": 0.151
+    "roc_auc_mean": 0.8488,
+    "roc_auc_sd": 0.0038,
+    "pr_auc_mean": 0.8287,
+    "recall_mean": 0.7716,
+    "recall_sd": 0.0249,
+    "f1_mean": 0.7241,
+    "f1_sd": 0.0074,
+    "precision_mean": 0.6832,
+    "accuracy_mean": 0.7565,
+    "brier_mean": 0.1509
   }
 }
